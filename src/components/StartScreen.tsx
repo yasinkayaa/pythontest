@@ -137,9 +137,10 @@ export function StartScreen({
               <span className="block text-sm font-semibold text-slate-800 mb-2">
                 Sınıf Seçimi <span className="text-red-600">*</span>
               </span>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {CLASS_LIST.map((cls) => {
                   const isActive = selectedClass === cls.id;
+                  const count = getQuestionsForClass(cls.id).length;
                   return (
                     <button
                       key={cls.id}
@@ -152,8 +153,8 @@ export function StartScreen({
                       }`}
                     >
                       <span className="block text-sm font-semibold">{cls.label}</span>
-                      <span className="block text-xs text-slate-500 mt-0.5 truncate">
-                        33 Soru
+                      <span className="block text-xs text-slate-500 mt-0.5 tabular-nums">
+                        {count} Soru
                       </span>
                     </button>
                   );

@@ -85,7 +85,7 @@ export function AdminDashboard() {
 
   const [activeTab, setActiveTab] = useState<AdminTab>('classes');
   const [classFilter, setClassFilter] = useState<ClassId | 'Tümü'>('Tümü');
-  const [questionClass, setQuestionClass] = useState<ClassId>('10/F');
+  const [questionClass, setQuestionClass] = useState<ClassId>('10/G');
 
   const [searchQuery, setSearchQuery] = useState('');
   const [studentSort, setStudentSort] = useState<StudentSort>('newest');
@@ -588,7 +588,7 @@ export function AdminDashboard() {
             Yönetici Paneli
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            10/F ve 10/B sınıflarının sınav sonuçlarını, öğrenci bazlı cevaplarını ve soru
+            10/G, 10/B ve 10/F sınıflarının sınav sonuçlarını, öğrenci bazlı cevaplarını ve soru
             zorluk analizlerini inceleyin.
           </p>
         </div>
@@ -660,8 +660,8 @@ export function AdminDashboard() {
         </div>
 
         {activeTab !== 'questions' ? (
-          <div className="flex items-center gap-1.5">
-            {(['Tümü', '10/F', '10/B'] as const).map((cls) => (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(['Tümü', ...CLASS_LIST.map((c) => c.id)] as const).map((cls) => (
               <button
                 key={cls}
                 type="button"
@@ -677,9 +677,9 @@ export function AdminDashboard() {
             ))}
           </div>
         ) : (
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-xs text-slate-500 mr-1">Sınıf soru seti:</span>
-            {(['10/F', '10/B'] as const).map((cls) => (
+            {CLASS_LIST.map((c) => c.id).map((cls) => (
               <button
                 key={cls}
                 type="button"
@@ -770,7 +770,7 @@ export function AdminDashboard() {
 
       {/* TAB 1: CLASS OVERVIEW */}
       {!loading && activeTab === 'classes' && (
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {classSummaries
             .filter((s) => classFilter === 'Tümü' || s.meta.id === classFilter)
             .map((summary) => {
@@ -1154,7 +1154,7 @@ export function AdminDashboard() {
               >
                 <option value="hardest_accuracy">En Çok Yanlış Yapılan</option>
                 <option value="most_zor">En Zor Oylanan</option>
-                <option value="id_asc">Soru Numarasına Göre (1–33)</option>
+                <option value="id_asc">Soru Numarasına Göre</option>
                 <option value="easiest_accuracy">En Yüksek Başarı</option>
               </select>
             </div>

@@ -1,4 +1,4 @@
-export type ClassId = '10/B' | '10/F';
+export type ClassId = '10/G' | '10/B' | '10/F';
 
 export type QuestionCategory =
   | 'Döngüler'
@@ -26,6 +26,12 @@ export interface ClassMeta {
 }
 
 export const CLASS_LIST: ClassMeta[] = [
+  {
+    id: '10/G',
+    label: '10/G Sınıfı',
+    subtitle: '36 Soru · Koşullar, Döngüler ve Temel Operatörler',
+    categories: ['Koşul İfadeleri', 'Döngüler', 'Temel Girdi/Çıktı ve Operatörler'],
+  },
   {
     id: '10/B',
     label: '10/B Sınıfı',
@@ -994,7 +1000,495 @@ export const QUESTIONS_10B: QuizQuestion[] = [
   },
 ];
 
+export const QUESTIONS_10G: QuizQuestion[] = [
+  {
+    id: 1,
+    author: 'Berra, Belo, Ceylin',
+    category: 'Koşul İfadeleri',
+    prompt: 'Aşağıdaki koda göre sıcaklık derecesi 17 girilirse ekrana ne yazdırılır?',
+    code: 'derece = int(input("sıcaklık derecesi giriniz"))\nif derece < 0:\n    print("hava soğuk")\nif derece > 0 and derece < 20:\n    print("hava ılık")\nif derece > 20:\n    print("hava sıcak")',
+    options: ['hava soğuk', 'hava ılık', 'hava sıcak', 'Hiçbir şey yazmaz'],
+    correctIndex: 1,
+    explanation:
+      '17 değeri 0’dan büyük ve 20’den küçük olduğu için ikinci if koşulu sağlanır ve ekrana "hava ılık" yazdırılır.',
+  },
+  {
+    id: 2,
+    author: 'Berra, Belo, Ceylin',
+    category: 'Koşul İfadeleri',
+    prompt: 'Aşağıdaki kodda ortalaması 9 olan bir öğrenci için ekrana ne yazdırılır?',
+    code: 'ortalama = int(input("ortalamayı giriniz"))\nif ortalama < 50:\n    print("kaldı")\nif ortalama > 50 and ortalama < 70:\n    print("düz geçti")\nif ortalama > 70 and ortalama < 85:\n    print("teşekkürle geçti")\nif ortalama > 85:\n    print("takdirle geçti")',
+    options: ['düz geçti', 'teşekkürle geçti', 'kaldı', 'takdirle geçti'],
+    correctIndex: 2,
+    explanation:
+      '9 değeri 50’den küçük olduğu için ilk if koşulu (ortalama < 50) sağlanır ve ekrana "kaldı" yazdırılır.',
+  },
+  {
+    id: 3,
+    author: 'Berra, Belo, Ceylin',
+    category: 'Koşul İfadeleri',
+    prompt: 'Aşağıdaki kodda parola olarak 19 girilirse ekrana ne yazdırılır?',
+    code: 'parola = int(input("parolayı giriniz"))\nif parola == 59:\n    print("parola dogru")\nelse:\n    print("parola yanlıs")',
+    options: ['parola dogru', '59', '19', 'parola yanlıs'],
+    correctIndex: 3,
+    explanation:
+      'Girilen 19 değeri beklenen 59 parolasına eşit olmadığı için else bloğu çalışır ve "parola yanlıs" yazdırılır.',
+  },
+  {
+    id: 4,
+    author: 'Hasan ve Umut',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'Aşağıdaki programda birinci sayı olarak 9, ikinci sayı olarak 11 girilirse ekrana ne yazdırılır?',
+    code: 'sayi1 = input("birinci sayıyı giriniz")\nsayi2 = input("ikinci sayıyı giriniz")\ncarpim = int(sayi1) * int(sayi2)\nprint("çarpım", carpim)',
+    options: ['çarpım 99', 'çarpım 20', 'çarpım 911', 'çarpım 88'],
+    correctIndex: 0,
+    explanation:
+      'int() ile tam sayıya çevrilen 9 ve 11 çarpılır (9 × 11 = 99) ve ekrana "çarpım 99" yazdırılır.',
+  },
+  {
+    id: 5,
+    author: 'Hasan ve Umut',
+    category: 'Koşul İfadeleri',
+    prompt: 'Aşağıdaki kodda sıcaklık derecesi 22 girilirse ekrana ne yazdırılır?',
+    code: 'derece = int(input("sıcaklık derecesi giriniz"))\nif derece < 0:\n    print("hava soguk")\nif derece > 0 and derece < 20:\n    print("hava ılık")\nif derece > 20:\n    print("hava sıcaktır")',
+    options: ['hava soguk', 'hava sıcaktır', 'hava ılık', '22'],
+    correctIndex: 1,
+    explanation:
+      '22 sayısı 20’den büyük olduğu için son if bloğu çalışır ve ekrana "hava sıcaktır" yazdırılır.',
+  },
+  {
+    id: 6,
+    author: 'Hasan ve Umut',
+    category: 'Döngüler',
+    prompt: 'Aşağıdaki döngüde noktalı yere yazılması gereken Python fonksiyonu hangisidir?',
+    code: 'for k in ............(0, 100, 4):\n    print(k)',
+    options: ['print', 'input', 'range', 'while'],
+    correctIndex: 2,
+    isCodeOptions: true,
+    explanation:
+      'for döngüsünde belirli başlangıç, bitiş ve artış adımıyla sayı dizisi üretmek için range() fonksiyonu kullanılır.',
+  },
+  {
+    id: 7,
+    author: 'Kuzey G, Ali G',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'Aşağıdaki programda kullanıcı sırasıyla 4 ve 7 sayılarını girerse ekrana ne yazdırılır?',
+    code: 'sayi1 = input("1. sayıyı giriniz")\nsayi2 = input("2. sayıyı giriniz")\ncarpim = int(sayi1) * int(sayi2)\nprint("çarpım", carpim)',
+    options: ['çarpım 11', 'çarpım 47', 'çarpım 21', 'çarpım 28'],
+    correctIndex: 3,
+    explanation:
+      '4 ile 7 sayılarının çarpımı 28 olduğu için print("çarpım", carpim) ifadesi ekrana "çarpım 28" yazar.',
+  },
+  {
+    id: 8,
+    author: 'Kuzey G, Ali G',
+    category: 'Koşul İfadeleri',
+    prompt: 'Aşağıdaki kodda derece 24 girilirse ekrana ne yazdırılır?',
+    code: 'derece = int(input("sıcaklık derecesi giriniz"))\nif derece < 0:\n    print("hava soğuk")\nif derece > 0 and derece < 20:\n    print("hava ılık")\nif derece > 20:\n    print("hava sıcak")',
+    options: ['hava sıcak', 'hava ılık', 'hava soğuk', 'Hata verir'],
+    correctIndex: 0,
+    explanation:
+      '24 > 20 koşulu doğru olduğundan ekrana "hava sıcak" yazdırılır.',
+  },
+  {
+    id: 9,
+    author: 'Kuzey G, Ali G',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'Aşağıdaki programa sırasıyla 45, 77, 47 ve 69 sayıları girildiğinde ekrana ne yazdırılır?',
+    code: 'sayi1 = input("1. sayıyı giriniz")\nsayi2 = input("2. sayıyı giriniz")\nsayi3 = input("3. sayıyı giriniz")\nsayi4 = input("4. sayıyı giriniz")\nortalama = (int(sayi1) + int(sayi2) + int(sayi3) + int(sayi4)) / int(4)\nprint("ortalama", ortalama)',
+    options: ['ortalama 58.5', 'ortalama 59.5', 'ortalama 60.0', 'ortalama 238'],
+    correctIndex: 1,
+    explanation:
+      '45 + 77 + 47 + 69 = 238 eder. 238 / 4 işleminin sonucu 59.5 olduğundan ekrana "ortalama 59.5" yazdırılır.',
+  },
+  {
+    id: 10,
+    author: 'Emir, M.Emin, Baran Kılıç',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt: 'Ekrana "hoş geldin" yazdırmak için boşluğa hangi komut gelmelidir?',
+    code: '........("hoş geldin")',
+    options: ['input', 'range', 'print', 'int'],
+    correctIndex: 2,
+    isCodeOptions: true,
+    explanation:
+      'Python’da ekrana metin veya değişken değeri yazdırmak için print() fonksiyonu kullanılır.',
+  },
+  {
+    id: 11,
+    author: 'Emir, M.Emin, Baran Kılıç',
+    category: 'Döngüler',
+    prompt: 'Aşağıdaki döngü ekrana kaç defa "muhammet emir baran" yazdırır?',
+    code: 'while True:\n    print("muhammet emir baran")',
+    options: [
+      '1 defa',
+      '10 defa',
+      'Hiç yazdırmaz',
+      'Sonsuz defa (program durdurulana kadar)',
+    ],
+    correctIndex: 3,
+    explanation:
+      'while True koşulu her zaman doğru kalacağı için döngü durdurulana kadar sonsuz kez tekrarlanır.',
+  },
+  {
+    id: 12,
+    author: 'Emir, M.Emin, Baran Kılıç',
+    category: 'Döngüler',
+    prompt: 'Aşağıdaki for döngüsü hangi sayının katlarıyla ilerler?',
+    code: 'for k in range(0, 100, 4):\n    print(k)',
+    options: ['4', '2', '10', '100'],
+    correctIndex: 0,
+    explanation:
+      'range(0, 100, 4) ifadesindeki 3. parametre olan 4 artış miktarını belirler; döngü 0, 4, 8, ... şeklinde 4’ün katlarıyla ilerler.',
+  },
+  {
+    id: 13,
+    author: 'Ecrin ve Lina',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'Kullanıcının girdiği iki sayının toplamını hesaplayıp ekrana yazdıran doğru Python kodu hangisidir?',
+    options: [
+      'sayi1 = input("birinci sayıyı giriniz")\nsayi2 = input("ikinci sayıyı giriniz")\ntoplam = sayi1 + sayi2\nprint(toplam)',
+      'sayi1 = input("birinci sayıyı giriniz")\nsayi2 = input("ikinci sayıyı giriniz")\ntoplam = int(sayi1) + int(sayi2)\nprint(toplam)',
+      'sayi1 = print("birinci sayıyı giriniz")\nsayi2 = print("ikinci sayıyı giriniz")\ntoplam = int(sayi1) + int(sayi2)\ninput(toplam)',
+      'sayi1 = input("birinci sayıyı giriniz")\nsayi2 = input("ikinci sayıyı giriniz")\ntoplam = int(sayi1) * int(sayi2)\nprint(toplam)',
+    ],
+    correctIndex: 1,
+    isCodeOptions: true,
+    explanation:
+      'input() ile alınan metin değerleri int() ile tam sayıya dönüştürülüp toplandıktan sonra print() ile ekrana yazdırılır.',
+  },
+  {
+    id: 14,
+    author: 'Ecrin ve Lina',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'Python programlama dilindeki temel veri türleri aşağıdaki seçeneklerin hangisinde doğru listelenmiştir?',
+    options: [
+      'Yalnızca tam sayı ve metin',
+      'if, elif, else, while, for, range',
+      'Sayısal, Metinsel, Mantıksal, Sıralama, Küme ve Sözlük veri türleri',
+      'Toplama, Çıkarma, Çarpma, Bölme, Mod ve Üs alma',
+    ],
+    correctIndex: 2,
+    explanation:
+      'Python’da veriler sayısal (int, float), metinsel (str), mantıksal (bool), sıralama (list, tuple, range), küme (set) ve sözlük (dict) türlerinde saklanır.',
+  },
+  {
+    id: 15,
+    author: 'Ecrin ve Lina',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'Aşağıdaki aritmetik operatör örneklerinde sırasıyla a + b, a // b, a % b ve a ** b işlemlerinin sonuçları nelerdir?',
+    code: 'a = 10\nb = 3\nprint("toplam=", a + b)\nprint("çıkarma=", a - b)\nprint("çarpma=", a * b)\nprint("tam bölme=", a // b)\nprint("mod alma=", a % b)\nprint("üs alma=", a ** b)',
+    options: [
+      '13, 3.33, 3, 30',
+      '13, 3, 0, 100',
+      '7, 3, 1, 30',
+      '13, 3, 1, 1000',
+    ],
+    correctIndex: 3,
+    explanation:
+      '10 + 3 = 13, tam bölme 10 // 3 = 3, mod alma (kalan) 10 % 3 = 1 ve üs alma 10 ** 3 = 1000 sonuçlarını verir.',
+  },
+  {
+    id: 16,
+    author: 'Ahmed Kadir',
+    category: 'Koşul İfadeleri',
+    prompt:
+      'Hava 18 derece olduğuna göre aşağıdaki kod çalıştırıldığında ekrana ne yazdırılır?',
+    code: 'derece = int(input("sıcaklık derecesi giriniz"))\nif derece < 0:\n    print("hava soğuk")\nif derece > 0 and derece < 20:\n    print("hava ılık")\nif derece > 20:\n    print("hava sıcak")',
+    options: ['hava ılık', 'hava soğuk', 'hava sıcak', '18'],
+    correctIndex: 0,
+    explanation:
+      '18 değeri 0 ile 20 arasında yer aldığı için ikinci if koşulu sağlanır ve "hava ılık" yazdırılır.',
+  },
+  {
+    id: 17,
+    author: 'Ahmed Kadir',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'Aşağıdaki kodda ilk sayı 6, ikinci sayı 5 olarak girilirse ekrana ne yazdırılır?',
+    code: 'sayi1 = input("birinci sayiyi giriniz")\nsayi2 = input("ikinci sayiyi giriniz")\ncarpim = int(sayi1) * int(sayi2)\nprint("çarpım", carpim)',
+    options: ['çarpım 11', 'çarpım 30', 'çarpım 65', 'çarpım 1'],
+    correctIndex: 1,
+    explanation:
+      '6 ve 5 tam sayıya çevrilip çarpıldığında sonuç 30 olur ve ekrana "çarpım 30" yazdırılır.',
+  },
+  {
+    id: 18,
+    author: 'Ahmed Kadir',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'Aşağıdaki kodda birinci sayı 40, ikinci sayı 68 olarak girildiğinde ekrana hangi değer yazdırılır?',
+    code: 'sayi1 = input("birinci sayıyı giriniz")\nsayi2 = input("ikinci sayıyı giriniz")\ntoplam = int(sayi1) + int(sayi2)\nprint(toplam)',
+    options: ['4068', '28', '108', '2720'],
+    correctIndex: 2,
+    explanation:
+      'int(40) + int(68) = 108 olduğundan ekrana 108 yazdırılır.',
+  },
+  {
+    id: 19,
+    author: 'Barana, Elifsu',
+    category: 'Koşul İfadeleri',
+    prompt: 'Not ortalaması 80 olan bir öğrenci aşağıdaki programa göre hangi çıktıyı alır?',
+    code: 'if ortalama < 50:\n    print("Sınıfta Kaldınız")\nif ortalama >= 50 and ortalama < 75:\n    print("Düz Geçti")\nif ortalama > 75 and ortalama < 85:\n    print("Teşekkür Aldınız")\nif ortalama > 85:\n    print("Takdir Aldınız")',
+    options: [
+      'Sınıfta Kaldınız',
+      'Düz Geçti',
+      'Takdir Aldınız',
+      'Teşekkür Aldınız',
+    ],
+    correctIndex: 3,
+    explanation:
+      '80 ortalaması 75’ten büyük ve 85’ten küçük olduğu için üçüncü if koşulu sağlanır ve "Teşekkür Aldınız" yazdırılır.',
+  },
+  {
+    id: 20,
+    author: 'Barana, Elifsu',
+    category: 'Döngüler',
+    prompt: 'Aşağıdaki program ekrana hangi sayıları yazdırır?',
+    code: 'for k in range(101, 200, 2):\n    print(k)',
+    options: [
+      '101’den 200’e kadar olan tek sayıları (101, 103, 105 ... 199)',
+      '100’den 200’e kadar olan çift sayıları (100, 102, 104 ... 200)',
+      '101’den 200’e kadar tüm tam sayıları birer birer',
+      'Sadece 101 ve 200 sayılarını',
+    ],
+    correctIndex: 0,
+    explanation:
+      'range(101, 200, 2) ifadesi 101’den başlayıp 2’şer artarak 200’den küçük tek sayıları (199’a kadar) yazdırır.',
+  },
+  {
+    id: 21,
+    author: 'Barana, Elifsu',
+    category: 'Koşul İfadeleri',
+    prompt: 'Aşağıdaki programa göre yaş olarak 35 girildiğinde ekrana ne yazdırılır?',
+    code: 'yas = int(input("yaşı giriniz"))\nif yas < 50:\n    print("yetişkin")\nif yas >= 50:\n    print("Yaşlı")\nif yas < 18:\n    print("Çocuk")\nif yas > 18 and yas < 30:\n    print("genç")',
+    options: ['genç', 'yetişkin', 'Yaşlı', 'Çocuk'],
+    correctIndex: 1,
+    explanation:
+      '35 değeri yalnızca yas < 50 koşulunu sağlar (35 < 30 yanlış olduğu için "genç" bloğu çalışmaz) ve ekrana "yetişkin" yazdırılır.',
+  },
+  {
+    id: 22,
+    author: 'Barbod',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt: 'Aşağıdaki kod çalıştırıldığında ekranda hangi çıktı görünür?',
+    code: 'A = 10\nB = 3\nprint("toplam = ", A + B)',
+    options: ['toplam =  103', 'toplam =  7', 'toplam =  13', 'toplam =  30'],
+    correctIndex: 2,
+    explanation:
+      'A + B işlemi 10 + 3 = 13 sonucunu verir ve print ifadesi bunu "toplam =  13" şeklinde ekrana yazar.',
+  },
+  {
+    id: 23,
+    author: 'Barbod',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt: 'Aşağıdaki mantıksal karşılaştırma işleminin sonucu True mu yoksa False mı olur?',
+    code: 'A = 10\nB = 5\nC = 7\nD = 8\nprint("soru.3", 10 == 5 or 7 == 8)',
+    options: ['True', '10', '5', 'False'],
+    correctIndex: 3,
+    explanation:
+      '10 == 5 ifadesi False, 7 == 8 ifadesi de False’tur. İki tarafı da False olan "or" işleminin sonucu False olur.',
+  },
+  {
+    id: 24,
+    author: 'Barbod',
+    category: 'Döngüler',
+    prompt: '0 ile 100 arasındaki 3’ün katlarını ekrana yazdıran for döngüsü hangisidir?',
+    options: [
+      'for A in range(0, 100, 3):\n    print(A)',
+      'for A in range(0, 3, 100):\n    print(A)',
+      'for A in range(1, 100, 1):\n    print(A)',
+      'while A in range(0, 100, 3):\n    print(A)',
+    ],
+    correctIndex: 0,
+    isCodeOptions: true,
+    explanation:
+      'range(0, 100, 3) 0’dan başlayıp 3’er artarak 100’den küçük tüm 3’ün katlarını üretir ve print(A) ile ekrana yazar.',
+  },
+  {
+    id: 25,
+    author: 'DİVALAR',
+    category: 'Döngüler',
+    prompt:
+      'Kullanıcıdan 5 sayı alıp toplamını bulan bu döngüde boşluğa hangi komut gelmelidir?',
+    code: 'toplam = 0\nk = 0\nwhile k < 5:\n    sayi = int(..................("sayı giriniz"))\n    toplam += sayi\n    k += 1\nprint(toplam)',
+    options: ['print', 'input', 'range', 'while'],
+    correctIndex: 1,
+    isCodeOptions: true,
+    explanation:
+      'Klavyeden kullanıcı girişi almak için input() fonksiyonu kullanılır; alınan değer int() ile sayıya çevrilir.',
+  },
+  {
+    id: 26,
+    author: 'DİVALAR',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'Python’da birden fazla satırlık bir kod veya açıklama bloğunu yorum haline getirip kapatmak için başına ve sonuna hangi işaret konulur?',
+    code: '"""\nyas = int(input("yaşı giriniz"))\nif yas < 18:\n    print("çocuk")\n...\n"""',
+    options: [
+      'İki nokta üst üste (:)',
+      'Noktalı virgül (;)',
+      'Üç tırnak (""" veya \'\'\')',
+      'Süslü parantez ({ })',
+    ],
+    correctIndex: 2,
+    explanation:
+      'Python’da çok satırlı açıklama veya geçici olarak devre dışı bırakılan kod blokları üç tırnak (""" ... """ veya \'\'\' ... \'\'\') ile açılıp kapatılır.',
+  },
+  {
+    id: 27,
+    author: 'DİVALAR',
+    category: 'Döngüler',
+    prompt:
+      '0 ile 100 arasındaki 4’ün katlarını ekrana yazdırmak için range parantezinin içine hangi değerler gelmelidir?',
+    code: 'for k in range(.................):\n    print(k)',
+    options: ['4, 100, 1', '0, 4, 100', '1, 100, 4', '0, 100, 4'],
+    correctIndex: 3,
+    isCodeOptions: true,
+    explanation:
+      'range(başlangıç, bitiş, artış) yapısına göre 0’dan başlayıp 100’e kadar 4’er artmak için (0, 100, 4) yazılmalıdır.',
+  },
+  {
+    id: 28,
+    author: 'Tuana Altuntaş, Aleyna Demirel',
+    category: 'Koşul İfadeleri',
+    prompt:
+      'Kullanıcının girdiği sıcaklık derecesine göre "hava soğuk", "hava ılık" veya "hava sıcak" yazdıran doğru Python kodu hangisidir?',
+    options: [
+      'derece = int(input("sıcaklık derecesi giriniz"))\nif derece < 0:\n    print("hava soğuk")\nif derece > 0 and derece < 20:\n    print("hava ılık")\nif derece > 20:\n    print("hava sıcak")',
+      'derece = input("sıcaklık derecesi giriniz")\nif derece < 0:\n    print("hava sıcak")\nif derece > 20:\n    print("hava soğuk")',
+      'for derece in range(0, 20):\n    print("hava soğuk")\n    print("hava sıcak")',
+      'derece = int(input("sıcaklık derecesi giriniz"))\nif derece > 0:\n    print("hava soğuk")\nif derece < 0:\n    print("hava sıcak")',
+    ],
+    correctIndex: 0,
+    isCodeOptions: true,
+    explanation:
+      'Girilen derece int() ile sayıya dönüştürülür; 0’dan küçükse soğuk, 0–20 arasındaysa ılık, 20’den büyükse sıcak yazdırılır.',
+  },
+  {
+    id: 29,
+    author: 'Tuana Altuntaş, Aleyna Demirel',
+    category: 'Koşul İfadeleri',
+    prompt:
+      'Kullanıcının girdiği ortalamaya göre "kaldı", "düz geçti", "teşekkürle geçti" veya "takdirle geçti" yazdıran doğru Python kodu hangisidir?',
+    options: [
+      'ortalama = int(input("ortalamayı giriniz"))\nif ortalama > 50:\n    print("kaldı")\nif ortalama < 50:\n    print("takdirle geçti")',
+      'ortalama = int(input("ortalamayı giriniz"))\nif ortalama < 50:\n    print("kaldı")\nif ortalama > 50 and ortalama < 70:\n    print("düz geçti")\nif ortalama > 70 and ortalama < 85:\n    print("teşekkürle geçti")\nif ortalama > 85:\n    print("takdirle geçti")',
+      'for ortalama in range(50, 85):\n    print("takdirle geçti")',
+      'ortalama = print("ortalamayı giriniz")\nif ortalama == 100:\n    input("kaldı")',
+    ],
+    correctIndex: 1,
+    isCodeOptions: true,
+    explanation:
+      'Not aralıkları (< 50, 50–70, 70–85 ve > 85) doğru karşılaştırma operatörleri ve and bağlacı ile kontrol edilmelidir.',
+  },
+  {
+    id: 30,
+    author: 'Tuana Altuntaş, Aleyna Demirel',
+    category: 'Koşul İfadeleri',
+    prompt:
+      'Kullanıcının girdiği yaşa göre çocuk, genç, yetişkin veya yaşlı bilgisini ekrana yazdıran doğru Python kodu hangisidir?',
+    options: [
+      'yas = int(input("yaşı giriniz"))\nif yas > 65:\n    print("o çocuk")\nif yas < 16:\n    print("o yaşlı")',
+      'for yas in range(16, 65):\n    print("o genç")',
+      'yas = int(input("yaşı giriniz"))\nif yas < 16:\n    print("o çocuk")\nif yas > 16 and yas < 24:\n    print("o genç")\nif yas > 25 and yas < 65:\n    print("o yetişkin")\nif yas > 65:\n    print("o yaşlı")',
+      'yas = input("yaşı giriniz")\nwhile yas < 16:\n    print("o yetişkin")',
+    ],
+    correctIndex: 2,
+    isCodeOptions: true,
+    explanation:
+      'Yaş değeri int(input(...)) ile alındıktan sonra her yaş aralığı ayrı if koşullarıyla doğru gruba eşlenir.',
+  },
+  {
+    id: 31,
+    author: 'Ebrar, Cemre',
+    category: 'Döngüler',
+    prompt:
+      'Aşağıdaki range(5, ..., 3) ifadesinde ortadaki boşluk hangi parametreyi temsil eder ve döngünün en az bir sayı yazdırması için buraya hangisi yazılabilir?',
+    code: 'for k in range(5, ..., 3):\n    print(k)',
+    options: [
+      'Artış miktarını temsil eder; 4 yazılabilir',
+      'Başlangıç değerini temsil eder; 0 yazılabilir',
+      'Döngü değişkenini temsil eder; k yazılabilir',
+      'Bitiş değerini temsil eder; 5’ten büyük bir sayı (örneğin 15) yazılabilir',
+    ],
+    correctIndex: 3,
+    explanation:
+      'range(başlangıç, bitiş, artış) yapısında ikinci parametre bitiş değeridir. Artış (+3) pozitif olduğu için döngünün çalışması adına bitiş değeri başlangıçtan (5) büyük olmalıdır.',
+  },
+  {
+    id: 32,
+    author: 'Ebrar, Cemre',
+    category: 'Koşul İfadeleri',
+    prompt: 'Yukarıdaki kodda numaralandırılmış 4 boşluğa sırasıyla hangi ifadeler gelmelidir?',
+    code: 'ortalama = int(input("ortalamayı giriniz"))\nif ortalama < 50:\n    print("...(1)...")\nif ortalama > 50 and ortalama < 70:\n    print("...(2)...")\nif ortalama > 70 and ortalama < 85:\n    print("...(3)...")\nif ortalama > 85:\n    print("...(4)...")',
+    options: [
+      '1: kaldı · 2: düz geçti · 3: teşekkür aldı · 4: takdir aldı',
+      '1: takdir aldı · 2: teşekkür aldı · 3: düz geçti · 4: kaldı',
+      '1: düz geçti · 2: kaldı · 3: takdir aldı · 4: teşekkür aldı',
+      '1: kaldı · 2: teşekkür aldı · 3: düz geçti · 4: takdir aldı',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Ortalamalar küçükten büyüğe sıralandığı için 50 altı "kaldı", 50–70 "düz geçti", 70–85 "teşekkür aldı" ve 85 üstü "takdir aldı" şeklinde doldurulur.',
+  },
+  {
+    id: 33,
+    author: 'Ebrar, Cemre',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'Doğum yılı 2010 ve şimdiki yıl 2026 olarak girildiğinde kullanıcının yaşını hesaplayan bu kod ekrana kaç yazdırır?',
+    code: 'dogum_yili = int(input("Doğum yılınızı giriniz: "))\nsimdiki_yil = int(input("Şimdiki yılı giriniz: "))\nyas = simdiki_yil - dogum_yili\nprint(yas)',
+    options: ['14', '16', '18', '20'],
+    correctIndex: 1,
+    explanation:
+      '2026 - 2010 = 16 işlemi yapıldığı için ekrana 16 yazdırılır.',
+  },
+  {
+    id: 34,
+    author: 'Nisa ve Rasta',
+    category: 'Koşul İfadeleri',
+    prompt: 'Yukarıdaki koda göre yaş 22 girilirse ekranda ne yazar?',
+    code: 'yas = int(input("yaşınızı giriniz "))\nif yas >= 18:\n    print("oy kullanılabilir")\nelse:\n    print("oy kullanılamaz")',
+    options: ['oy kullanılamaz', '22', 'oy kullanılabilir', '18'],
+    correctIndex: 2,
+    explanation:
+      '22 >= 18 koşulu True olduğundan if bloğu çalışır ve ekranda "oy kullanılabilir" yazar.',
+  },
+  {
+    id: 35,
+    author: 'Nisa ve Rasta',
+    category: 'Döngüler',
+    prompt:
+      '1’den 100’e kadar olan sayıların toplamını bulan bu kodda boş bırakılan yere hangi ifade gelmelidir?',
+    code: 'toplam = 0\nfor k in ........(1, 101, 1):\n    toplam = toplam + k\nprint(toplam)',
+    options: ['print', 'input', 'while', 'range'],
+    correctIndex: 3,
+    isCodeOptions: true,
+    explanation:
+      '1’den 100’e kadar (101 hariç) birer birer artan sayıları üretmek için for döngüsünde range(1, 101, 1) kullanılır.',
+  },
+  {
+    id: 36,
+    author: 'Nisa ve Rasta',
+    category: 'Döngüler',
+    prompt:
+      '0 ile 100 arasındaki 3’ün katlarını ekrana yazdırmak için noktalı yere hangi rakam yazılmalıdır?',
+    code: 'for k in range(0, 100, .....):\n    print(k)',
+    options: ['3', '1', '0', '100'],
+    correctIndex: 0,
+    explanation:
+      'range() fonksiyonunun üçüncü parametresi adım (artış) değeridir; 3’ün katları için bu değer 3 olmalıdır.',
+  },
+];
+
 export const QUESTIONS_BY_CLASS: Record<ClassId, QuizQuestion[]> = {
+  '10/G': QUESTIONS_10G,
   '10/B': QUESTIONS_10B,
   '10/F': QUESTIONS_10F,
 };
@@ -1014,6 +1508,7 @@ export function inferClassId(
   responseCategories?: string[]
 ): ClassId {
   const scope = scopeLabel.toLowerCase();
+  if (scope.startsWith('10/g') || scope.startsWith('10-g')) return '10/G';
   if (scope.startsWith('10/b') || scope.startsWith('10-b')) return '10/B';
   if (scope.startsWith('10/f') || scope.startsWith('10-f')) return '10/F';
 
@@ -1027,6 +1522,7 @@ export function inferClassId(
   }
 
   const name = studentName.toLowerCase();
+  if (/\b10[\s/-]*g\b/.test(name)) return '10/G';
   if (/\b10[\s/-]*b\b/.test(name)) return '10/B';
   if (/\b10[\s/-]*f\b/.test(name)) return '10/F';
 

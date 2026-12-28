@@ -1,0 +1,289 @@
+Zaman damgası,Gönderen Kişiler,1. Gönderdiğin Soru:,2. Gönderdiğin Soru:,3. Gönderdiğin Soru:
+28.12.2026 14:33:25,berra belo ceylin,"derece=int(input(""sıcaklık derecesi giriniz""))
+if derece<0:
+    print(""hava soğuk"")
+if derece>0 and derece<20:
+    print(""hava ılık"")
+if derece>20:
+ print(""hava sıcak"")
+
+cevap: sıcaklık derecesi 17 ise havası nasıldır ekrana nasl yazılır","ortalama=int(input(""ortalamayı giriniz""))
+if ortalama<50:
+    print(""kaldı"")
+if ortalama>50 and ortalama<70:
+    print(""düz geçti"")
+if ortalama>70 and ortalama<85:
+    print(""teşekkürle geçti"")
+if ortalama>85:
+    print(""takdirle geçti"")
+
+
+cevap:ortalaması 9 olan çocuk hangi belge ile geçmiştir ekrana ne yazılır","parola=int(input(""parolayı giriniz""))
+if parola==59:
+    print(""parola dogru"")
+else:
+    print(""parola yanlıs"")
+
+cevap: parolayı 19 giren kızın parolası ekrana nasıl yazılır"
+28.12.2026 14:34:07,hasan ve umut,"sayi1=input(""birinci sayıyı giriniz"")
+sayi2=input(""ikinci sayıyı giriniz"")
+carpim=int(sayi1)*int(sayi2)
+print(""çarpım"",carpim)
+
+soru: bu program koduna girilen hangi iki sayı en büyük çift sayıyı yapar
+
+cevap: 9*11","derece=int(input(""sıcaklık derecesi giriniz""))
+if derece<0:
+   print(""hava soguk"")
+if derece>0 and derece<20:
+    print(""hava ılık"")
+if derece>20:
+    print(""hava sıcaktır"")
+
+soru: sıcaklık derecesini 22 girersek ekrana ne yazar
+
+cevap:hava sıcaktır","for k in ............(0,100,4):
+    print(k)
+ 
+soru:noktalı yere yazılması gereken kodu yazınız
+
+cevap:range"
+28.12.2026 14:36:11,KUZEY G ALİ G,"sayi1=input(""1. sayıyı giriniz"")
+sayi2=input(""2.sayıyı giriniz"")
+carpim=int(sayi1)*int(sayi2)
+print(""çarpım"",carpim)
+
+4 İLE 7NİN ÇARPIMININ EKRANA NE YAZAR
+CEVAP:28","derece=int(input(""sıcaklık derecesi giriniz""))
+if derece<0:
+    print(""hava soğuk"")
+if derece>0 and derece<20:
+    print(""hava ılık"")
+if derece>20:
+    print(""hava sıcak"")
+
+DERECE 24 GİRİLİRSE EKRANA NE YAZAR
+CEVAP:hava sıcak","sayi1=input(""1. sayıy giriniz"")
+sayi2=input(""2.sayıyı giriniz"")
+sayi3=input(""3. sayıyı giriniz"")
+sayi4=input(""4.sayıyı giriniz"")
+ortalama=(int(sayi1)+int(sayi2)+int(sayi3)+int(sayi4))/int(4)
+print(""ortalama"",ortalama)
+
+1.SAYI:45
+2.SAYI:77
+3.SAYI:47
+4.SAYI69
+GİRİLDİĞİNDE SONUC NE ÇIKAR
+CEVAP:ortalama=59.5"
+28.12.2026 14:36:26,"Emir, M.Emin, Baran Kılıç","........(""hoş geldin"")
+
+
+ekrana hoş geldin yazdıran komut nedir?
+
+cevap:print","while True:
+    print(""muhammet emir baran"")
+
+bu komut kaç defa ""muhammet emir baran"" diyerek tekrarlar
+
+cevap:sonsuz","for k in range(0,100,4):
+    print(k)
+
+bu komut hangi sayının katıyla ilerler?
+
+cevap:4"
+28.12.2026 14:39:24,ecrin ve lina,"kullanıcının girdiği iki sayının toplamını bulan programın kodları yazınız
+
+cevap:
+sayi1=input(""birinci sayıyı giriniz"")
+sayi2=input(""ikinci sayıyı giriniz"")
+toplam=int(sayi1)+int(sayi2)
+print(toplam)
+","veri türlerini yazınız
+   
+cevap:
+1.sayısal veri
+2.metinsel veri
+3.mantıksal veri
+4.sıralama veri türü
+5.küme veri türü
+6.sözlük veri türü ","ARİTMETİKSEL OPERATÖRLER
+a=10
+b=3
+print(""toplam="",a+b)
+print(""çıkarma="",a-b)
+print(""çarpma="",a*b)
+print(""virgüllü bölme="",a/b)
+print(""tam bölme="",a//b)
+print(""mod alma="",a%b)
+print(""üs alma="",a**b)
+bu işlemleri yapınız"
+28.12.2026 14:39:41,ahmed kadir,"derece=int(input(""sıcaklık derecesi giriniz""))
+if derece<0:
+    print(""hava soğuk"")
+if derece>0 and derece<20:
+    print(""hava ılık"")   
+if derece>20:
+    print(""hava sıcak"")
+
+hava 18 derece olduğuna göre hava nasıldır?
+cevap=ılık
+","sayi1=input(""birinci sayiyi giriniz"")
+sayi2=input(""ikinci sayiyi giriniz"")
+carpim=int(sayi1)*int(sayi2)
+print(""çarpım"",carpim)
+
+ilk sayı 6 ikinci sayı 5 olduğuna göre sonuç kaçtır?
+cevap=30","sayi1=input(""birinci sayıyı giriniz"")
+sayi2=input(""ikinci sayıyı giriniz"")
+toplam=int(sayi1)+int(sayi2)
+print(toplam)
+
+birinci sayı 40 ikinci sayı 68 olduguna göre cevap kaçtır?
+cevap=108"
+28.12.2026 14:43:02,barana elifsu,"
+if ortalama < 50: 
+""""    print(""Sınıfta Kaldınız"")
+if ortalama >= 50 and ortalama <75:
+    print(""Düz Geçti"")
+if ortalama > 75 and ortalama <85 :
+   print(""Teşekkür Aldınız"")
+if ortalama > 85:
+    print(""Takdir Aldınız"")
+
+not ortalaması 80 olan biri bu programa göre hangi belgeyi alır?
+cevap: teşekkür aldı","for k in range(101,200,2):
+    print(k)
+
+bu program ekrana ne yazdırır?
+cevap: 100 ile 200 arasındaki sayıları ekrana yazdırır","yas=int(input(""yaşı giriniz""))
+if yas < 50:    
+    print(""yetişkin"")
+if yas >= 50:
+    print(""Yaşlı"")
+if yas < 18 :
+   print(""Çocuk"")
+if yas > 18 and yas <30: 
+    print(""genç"")
+
+bu programa göre  35 yaşındaki biri hangi yaş grubundan sayılır?
+cevap: genç grubundan sayılır"
+28.12.2026 14:43:07,barbod,"A = 10 
+B = 3
+
+print(""toplam = "", A + B)
+cevap kaç olur.
+
+cevap: 13","A = 10
+B = 5
+C = 7
+D = 8
+
+print(""soru.3"", 10 == 5 or 7 == 8)
+işlemin sonucu true mu false mı
+cevap: false
+","bir ile yüz arası üçün katlarını ekrana yazınız
+
+cevap: A in range (0,100,3):
+    print(A)"
+28.12.2026 14:43:20,DİVALAR,"toplam=0
+k=0
+while k<5:
+    sayi=int(..................(""sayı giriniz""))
+    toplam+=sayi
+    k+=1
+print(toplam)
+
+YUKARIDAKİ BOŞLUĞA HANGİ KOMUT GELMELİDİR
+CEVAP :İNPUT","yaş=int(input(""yaşı giriniz""))
+if yaş<18:
+    print(""çocuk"")
+if yaş>18 and yaş<30:
+    print(""genç"")
+if yaş>30 and yaş<65:
+    print(""yetişkin"")
+if yaş>65:
+    print(""yaşlı"")
+KODU ÇALIŞTIRDIKTAN SONRA EN SON BİTİRMEK İÇİN NE YAPILALIDIR
+CEVAP:ÜÇ TIRNAK KONULMALIDIR","bir ile yüz arası dördün katlarını ekrana yazma 
+for k in range(.................):
+    print(k)
+BU BOŞLUĞA HANGİ SAYILAR GELMELİDİR YAZINIZ
+CEVAP:(0,100,4)"
+28.12.2026 14:44:29,Tuana altuntaş Aleyna demirel,"#kullanıcının girdiği sıcaklık derecesine göre hava soğuk, hava ılık veya hava sıcak ekrana yazan programın kodu bulunuz
+cevap:
+
+derece=int(input('sıcaklık derecesi giriniz'))
+if derece<0:
+    print('hava soğuk')
+if derece>0 and derece<20:
+    print('hava ılık')
+if derece>20:
+    print('hava sıcak')","#kullanıcının girdiği ortalamaya göre kaldı, düz geçti, teşekkür aldı veya takdir aldı ekrana yazan programın kodunu bulunuz
+cevap:
+""""""ortalama=int(input('ortalamayı giriniz'))
+if ortalama<50:
+    print('kaldı')
+if ortalama>50 and ortalama<70:
+    print('düz geçti')
+if ortalama>70 and ortalama<85:
+    print('teşekkürle geçti')
+if ortalama>85:
+    print('takdirle geçti')""""""","#kullanıcının girdiği yaşa göre çocuk genç yetişkin veya yaşlı ekrana yazan programın kodunu yazınız
+cevap:
+yas=int(input('yaşı giriniz'))
+if yas<16:
+    print('o çocuk')
+if yas>16 and yas<24:
+    print('o genç')
+if yas>25 and yas<65:
+    print('o yetişkin')
+if yas>65:
+    print('o yaşlı')"""""""
+28.12.2026 14:45:43,ebrar cemre,"for k in range (5,...,3):
+    print (k)'''
+
+
+range parantezi içerisindeki başlangıç ve bitiş değerlerine göre boşluğu doldurunuz
+
+
+cevap:4","ortalama=int (input('ortalamayı giriniz'))
+if ortalama < 50:
+    print('......')
+if ortalama  > 50 and ortalama < 70:
+    print('.......')
+if ortalama > 70 and ortalama < 85:
+    print('........')
+if ortalama > 85:
+    print('........')""""""
+
+
+yukarıdaki ortalamalara göre kaldı,düz geçti,teşekkür aldı,taktir aldı boşluklara yazınız
+
+cevap:1-kaldı
+2-düz geçti
+3-teşekkür aldı
+4-takdir aldı","dogumyili=input(""2010"")
+şimdikizaman=input(""2026"")
+toplam=int(dogumyili)-int(şimdikizaman)
+print(toplam)
+
+kullanıcının girdiği doğum yılına ve şimdiki zamana göre yaşını hesaplayıp ekrana yazınız
+
+cevap:16"
+28.12.2026 14:45:44,nisa ve rasta<<<33333,"yas=int(input( ""yaşınızı giriniz ""))
+if yas >=18:
+    print( ""oy kullanılabilir "")
+ else:
+      print( ""oy kullanılamaz "")
+ yukardaki koda göre yaş 22 girilirse  ekranda ne yazar?
+ cevap=oy kullanılabilir","toplam=0
+for k in........(1,101,1):
+  toplam=toplam+k
+print(toplam)
+ yukarıda boş bırakıln yere hangiifade gelmeli?
+cevap=range","for  k in  range (0,100,.....):
+   print(k)
+
+1 ile 100 arası 3 ün katları istendiğine göre noktalı yere hangi rakam yazılmalı?
+cevap=3"

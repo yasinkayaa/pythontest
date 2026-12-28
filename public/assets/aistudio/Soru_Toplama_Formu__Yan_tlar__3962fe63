@@ -1,0 +1,248 @@
+Zaman damgası,Gönderen Kişiler,1. Gönderdiğin Soru:,2. Gönderdiğin Soru:,3. Gönderdiğin Soru:
+28.12.2026 09:36:29,Hüseyin Gedik 10/F 874,"Range fonksiyonu 2 sayıdan oluşuyorsa bunlar ne değerleridir?
+
+Cevap: Başlangıç ve bitiş.","for k in range (0,100,2):
+    print(k)
+
+Bu kod ne yapar?
+
+Cevap: 1'den 100'e kadar olan çift sayıları ekrana yazar.","Ekrana while döngüsü ile 10 defa Merhaba yazıcak kodu yazınız.
+
+Cevap:
+k=0
+while k<10:
+    print(""Merhaba"")"
+28.12.2026 09:38:55,Kerem Talha Temur,"""""""if ortalama <50:
+        print(.......)
+Boş bırakılan yere ne gelir?
+
+cevap:""""""if ortalama <50:
+        print(""kaldı"")","""""""a==5
+b=3
+c=10
+d=7
+
+a*b+c
+c%d
+b**a
+d==a
+c/a and c+d
+not a-b>d
+b*c>a*d or a>b
+"""""" 
+değerlere göre yukarıdaki işlemlerini yapınız.
+cevap:
+a==5
+b=3
+c=10
+d=7
+","derece = int(input(""sıcaklik derecesini giriniz.""))
+yukarıdaki program kodunu hangi kod çalıştırır?
+cevap:
+if derece<0:
+         print(""hava çok soğuk."")
+if derece>0 and derece<20:"
+28.12.2026 09:41:14,aras 10/F,"birden yüze kadar tek sayıları for  döngüsüyle ekrana yazdıran programın kodu
+cevap: for k in range (1,100,1):
+    print (k)","Kullanıcıdan yaşını isteyen ve yaşını ekrana yazdıran programı yazınız.
+cevap: yil=input(""yılı giriniz"")
+sonuc=int(yil)
+print (sonuc,""yılı giriniz"")
+","while döngüsüne.............yazarak sonsuz döngü elde ederiz
+cevap: true"
+28.12.2026 09:42:25,Hazal/Azra,"yas= int(..............(""yasınızı giriniz""))
+if yas<=18 and yas>0:
+    print(""ücret 100 tl"")
+elif yas<=50:
+    print(""ücret 300 tl"")
+elif yas>50:
+    print(""ücret 200 tl"")
+else:
+    print(""hatalı giriş yaptınz"")
+
+
+yukarıdaki noktalı bölüme hangi kodlar kullanılır
+cevap:input","yil=input('yılı giriniz')
+sonuc=int(yil)-1923
+print(sonuc,'yıl geçmiştir')
+
+kulannıcının girdiği yıla göre cumhuriyetin kuruluşu üzerinden kaç yıl geçtiğini gösteren kodu yazınız
+cevap: 103","print(""............................."")
+
+print komutunun içine ne yazılır
+cevap: merhaba dünya"
+28.12.2026 09:43:19,"Ali Altun,Eyüb Kerem Kopan","Aşağıdaki kod çalıştırıldığında ekrana ne yazdırılır?
+yas = 15
+if yas >= 18:
+    print(""Ehliyet alabilirsin"")
+else:
+    print(""Ehliyet alamazsın"")
+Cevap:Ehliyet alamazsın
+","Python programlama dilinde, kullanıcıdan klavye yoluyla veri (girdi) almak için hangi fonksiyon kullanılır?
+Cevap:input()","Aşağıdaki Python kodunun ekran çıktısı nedir?
+sayac = 1
+while sayac <= 3:
+    print(sayac)
+    sayac = sayac + 1
+Cevap:1 2 3"
+28.12.2026 09:44:00,"alya kaplan,simla paycu","kullanıcının girdiği yıla göre cumhuriyetin kurulumundan itibaren kaç yıl geçtiğini hesaplayan kodları yazınız
+yil=input(""yılı giriniz"")
+sonuc=int(yil)-1923
+print(sonuc,""yıl geçmiştir"")
+
+
+bu işlemin sonucu nedir? programın kodunu yazınız.
+cevap:
+0 yıl geçmiştir
+","ullanıcının girdiği yaş değerine göre ekranda çoçuk,genç,yetişkin ve yaşlı yazan programın kodunu yazınız
+yas=int(.....)(""yasınızı giriniz""))
+if yas<7:
+    print(""çocuk"")
+if yas>7 and yas<18:
+    print(""genç"")
+if yas>18 and yas<60:
+    print(""yetişkin"")
+
+yukarıda ki kodda ... yazan boşluğa ne yazılıcaktır?
+cevap: input","metinsel ifadenin karakterlerini for döngüsü ile tek tek ekrana yazma
+for harfler in ""hamza"":
+    print(harfler)
+işlemin sonucunu yazınız.
+
+cevap:
+H
+A
+M
+Z
+A
+"
+28.12.2026 09:45:04,gökçe,"1-100 arası sayıları while döngüsüyle ekrana yazma 
+
+cevap: k=1
+while k<101:
+    print(k)
+    k+=1","en çok kullanılan python İDEleri nelerdir:
+
+cevap:Visual Studio Code,Microsoft Visual Studio,IntelliJ IDEA,Cursor,Eclipse","sıcaklık değerine göre ekranda hava soğuk,hava ılık veya hava sıcak yazan programın kodu 
+if derece<0:
+
+cevap: print(""hava çok soğuk"")
+if derece>0 and derece<20:
+    print(""hava çok ılık"")
+if derece>20:
+    print(""hava çok sıcak"")"
+28.12.2026 09:46:23,eren,"
+#for döngüsü ile birden ona kadar tek sayıları ekrana yazma 
+for k in ""2468"":
+    print (int(k))""""""","for döngüsünün range fokiyonu ile kullanımı 
+cevap: for k in range(10):
+   print(k)
+for k in range(0,10):
+   print(k)
+for k in range (0,10,1):
+   print(k)","#klavyeden girilen beş sayıyı toplayan programın kodunu yazınız 
+cevap:
+    k+=2""""""
+
+""""""k=1
+toplam=0
+while k<6: 
+   k+=1
+   sayi= int(input(""sayıyı giriniz""))
+   toplam+=sayi 
+print(toplam)"""""""
+28.12.2026 09:49:54,"arda alp ,cesur yabaş","if ortalama>50:
+    print(""geçti"")
+
+yukarıdaki kodu ekrana nasıl olumsuz yazdırırız
+cevap: 
+if ortalama<50
+print(""kaldı"")","yas=int(input(""yaşını giriniz""))
+if yas<7:
+    ..........(""çoçuk"")
+if yas>7 and yas<18:
+    ...........(""genç"")
+
+yukarıdaki boşluklara ne gelir?
+cevap: print","kullanıcının girdiği iki sınav notunun ortalamasını ekrana yazdıran kodları yazınız 
+sinavnotu1=input(""birinci notu gir"")
+sinavnotu2=input(""ikinci notu gir"")
+toplam=int(sinavnotu1)+int(sinavnotu2)
+...........................................................
+yukarıdaki kodu nasıl tamamlarız?
+cevap: print(toplam/2)"
+28.12.2026 09:52:17,hanifeelazeynep,"yas=int(input(""yaşınızı giriniz"")) 
+if yas<7 and yas<15:
+    print(""çocuk"") 
+if yas>....... and yas>.......:
+    print(""........."")   
+if yas>26 and yas>35:
+    print(""yetişkin"") 
+if yas>36 and yas>80:
+    print(""yaşlı"") 
+
+
+   bosluğa ne gelmeli?
+cevap:16,25,genç","derece=int(input(""sıcaklık derecesini giriniz""))
+if derece<0:
+    print(""hava çok soğuk"")
+if derece>0 and derece<20:
+    print("".............."")
+if derece>25:
+    print(""hava çok sıcak"")
+
+
+
+boşluğa ne gelmeli?
+cevap:hava ılık+","a=10
+b=3
+print(""toplam"",a+b)
+
+
+cevap nedir?
+cevap:13"
+28.12.2026 09:54:06,tuğba tusem,"yil=input('yılı giriniz')
+sonuç=int(yil)-1923
+print(sonuç,""yilgeçmiştir"")
+
+yukarıdaki koda göre yılı 2026 girersek ekrana ne yazar ?
+cevap:103 yilgeçmiştir","
+""""""ortalama=int(input(""ortalama değerini giriniz ""))
+if ortalama <50:
+    print('kaldı')
+if ortalama >50 and ortalama<85:
+    print('geçti')    
+if ortalama>75 and ortalama<85:
+    print(""teşekkür aldı"")
+    if ortalama>85:
+        print(""takdir aldı"")""""""
+
+
+yukarıdaki koda göre ortalaması 55 olan birisi ekranda ne görür?
+cevap:geçti","for döngüsü ile 1 den 10 a kadar çift sayıları ekrana yazma 
+for sayılar in '246810':
+    print(int(sayılar))
+
+yukarıdaki koda göre 1 den 10 a kadar çift sayılar nelerdir 
+cevap:2 4 6 8 10
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"

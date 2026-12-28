@@ -1,0 +1,6 @@
+{
+  "name": "Python 10/F Sınavı",
+  "description": "Öğrencilerin Python programlama sorularını tek tek cevaplayabileceği ve test sonunda doğru-yanlış analizini görebileceği etkileşimli sınav uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

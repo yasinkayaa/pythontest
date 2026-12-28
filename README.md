@@ -1,36 +1,25 @@
-# Python 10/F Değerlendirme Testi
+# Python 10/B & 10/F Değerlendirme Platformu
 
-10/F sınıfı soru toplama tablosundaki 33 Python sorusunun tek tek çözülebileceği, her soru için **Kolay / Orta / Zor** değerlendirmesi alınabilen ve sonuçların **Supabase** veritabanına kaydedildiği web uygulaması.
+10/B ve 10/F sınıflarının soru toplama tablolarındaki 33’er sorunun tek tek çözülebileceği, her soru için **Kolay / Orta / Zor** değerlendirmesi alınabilen, sonuçların **Supabase** veritabanına kaydedildiği ve yalnızca yetkili öğretmenin erişebildiği **Yönetici Paneli** içeren web uygulaması.
 
 ## Özellikler
 
-- **Zorunlu öğrenci adı girişi:** Öğrenciler ad-soyad girmeden teste başlayamaz.
-- **Tek tek soru çözme ve zorluk oylaması:** Her soruda şık seçimi yanında **Kolay / Orta / Zor** zorluk derecesi seçimi zorunludur.
-- **Test sonu analiz karnesi:** 100 üzerinden puan, doğru/yanlış/boş dağılımı, konu bazlı başarı yüzdeleri, soru bazlı çözüm açıklamaları, zorluk değerlendirme özeti ve yazdırma desteği.
-- **Supabase veritabanı kaydı:** Öğrenci adı, toplam puan, doğru/yanlış/boş sayıları, süre, her soruya verilen cevap ve zorluk değerlendirmesi `quiz_attempts` ve `question_responses` tablolarına kaydedilir.
+- **Çift sınıf desteği:** 10/B ve 10/F sınıfları için ayrı 33’er soruluk havuzlar.
+- **Zorunlu öğrenci adı ve zorluk oylaması:** Öğrenciler ad-soyad girmeden başlayamaz ve her soruyu **Kolay / Orta / Zor** olarak değerlendirir.
+- **Korumalı Yönetici Paneli (`/yonetici`):** Yalnızca Supabase Authentication ile oluşturulan öğretmen hesabıyla giriş yapılarak sınıf durumları, öğrenci sonuçları ve soru bazlı doğruluk/zorluk analizleri görüntülenebilir.
 
-## Supabase Kurulumu
+## Supabase Kurulumu ve Yönetici Hesabı
 
-1. [supabase.com](https://supabase.com) üzerinde yeni bir proje oluşturun.
-2. **SQL Editor** ekranını açın ve bu projedeki [`supabase/schema.sql`](supabase/schema.sql) dosyasının içeriğini yapıştırıp **Run** butonuna basın.
-   - Bu komut `quiz_attempts` ve `question_responses` tablolarını, veri doğrulama kurallarını ve Row Level Security (RLS) politikalarını oluşturur.
-3. **Project Settings → API** bölümünden şu iki değeri kopyalayın:
-   - `Project URL` → `VITE_SUPABASE_URL`
-   - `anon public` key → `VITE_SUPABASE_ANON_KEY`
+1. **Veritabanı ve RLS kuralları:** Supabase Dashboard → **SQL Editor** ekranında [`supabase/schema.sql`](supabase/schema.sql) dosyasını çalıştırın.
+   - Bu şema öğrencilerin (`anon`) yalnızca yeni sınav sonucu eklemesine (`INSERT`) izin verir; diğer öğrencilerin sonuçlarını okumalarını engeller.
+   - Yalnızca giriş yapmış öğretmen (`authenticated`) kayıtları okuyabilir (`SELECT`).
+2. **Yönetici hesabı oluşturma:**
+   - Supabase Dashboard → **Authentication → Users → Add user → Create new user** yolunu izleyin.
+   - Kendi e-posta adresinizi ve şifrenizi girin, **Auto Confirm User** seçeneğini işaretleyip kaydedin.
+   - Uygulamada kayıt (sign-up) ekranı kapalıdır; bu nedenle sizden başka kimse yönetici hesabı oluşturamaz.
+3. **Ortam değişkenleri (Vercel):**
+   - **Project Settings → API** bölümünden `Project URL` ve `anon public` anahtarını alıp Vercel **Environment Variables** bölümüne `VITE_SUPABASE_URL` ve `VITE_SUPABASE_ANON_KEY` olarak ekleyin.
 
-## Yerel Geliştirme
+## Yönetici Paneline Erişim
 
-`.env.example` dosyasını `.env` olarak kopyalayıp Supabase bilgilerinizi girin, ardından çalıştırın:
-
-```bash
-npm install
-npm run dev
-```
-
-## GitHub Üzerinden Vercel'de Yayınlama
-
-1. Değişiklikleri GitHub deponuza gönderin.
-2. Vercel projenizde **Settings → Environment Variables** bölümüne şu iki değişkeni ekleyin:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-3. **Deployments** ekranından yeniden dağıtım (**Redeploy**) yapın.
+- Doğrudan `https://siteniz.vercel.app/yonetici` adresine giderek veya sayfa altındaki **Yönetici** bağlantısına tıklayarak öğretmen e-postanız ve şifrenizle giriş yapabilirsiniz.

@@ -1,39 +1,54 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Eye, EyeOff, ArrowRight } from 'lucide-react';
 import {
-  CATEGORIES,
-  QUIZ_QUESTIONS,
+  CLASS_LIST,
+  getCategoriesForClass,
+  getQuestionsForClass,
+  type ClassId,
   type QuestionCategory,
 } from '../data/questions';
 import { CodeBlock } from './CodeBlock';
 
 interface QuestionBankViewProps {
-  onStartWithCategory: (category: QuestionCategory | 'Tümü') => void;
+  selectedClass: ClassId;
+  onSelectClass: (classId: ClassId) => void;
+  onStartWithCategory: (classId: ClassId, category: QuestionCategory | 'Tümü') => void;
 }
 
-export function QuestionBankView({ onStartWithCategory }: QuestionBankViewProps) {
+export function QuestionBankView({
+  selectedClass,
+  onSelectClass,
+  onStartWithCategory,
+}: QuestionBankViewProps) {
   const [selectedCategory, setSelectedCategory] = useState<QuestionCategory | 'Tümü'>(
     'Tümü'
   );
   const [showAnswers, setShowAnswers] = useState(false);
 
+  const classQuestions = getQuestionsForClass(selectedClass);
+  const classCategories = getCategoriesForClass(selectedClass);
+
+  useEffect(() => {
+    setSelectedCategory('Tümü');
+  }, [selectedClass]);
+
   const visibleQuestions =
     selectedCategory === 'Tümü'
-      ? QUIZ_QUESTIONS
-      : QUIZ_QUESTIONS.filter((q) => q.category === selectedCategory);
+      ? classQuestions
+      : classQuestions.filter((q) => q.category === selectedCategory);
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10 space-y-6">
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-6 border-b border-slate-200">
         <div>
           <div className="text-xs text-slate-500 font-medium mb-1.5">
-            Soru Havuzu · Toplam {QUIZ_QUESTIONS.length} Soru
+            Soru Havuzu · {selectedClass} · Toplam {classQuestions.length} Soru
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            Tablodaki Tüm Sorular
+            {selectedClass} Tablosundaki Sorular
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Öğrencilerin gönderdiği tüm Python sorularını konu bazlı inceleyebilirsiniz.
+            Her iki sınıfın gönderdiği tüm soruları sınıf ve konu bazlı inceleyebilirsiniz.
           </p>
         </div>
 
@@ -58,7 +73,7 @@ export function QuestionBankView({ onStartWithCategory }: QuestionBankViewProps)
 
           <button
             type="button"
-            onClick={() => onStartWithCategory(selectedCategory)}
+            onClick={() => onStartWithCategory(selectedClass, selectedCategory)}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer"
           >
             <span>Bu Sorularla Teste Başla</span>
@@ -67,46 +82,66 @@ export function QuestionBankView({ onStartWithCategory }: QuestionBankViewProps)
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setSelectedCategory('Tümü')}
-          className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-            selectedCategory === 'Tümü'
-              ? 'bg-slate-900 text-white border-slate-900'
-              : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-          }`}
-        >
-          Tümü ({QUIZ_QUESTIONS.length})
-        </button>
-        {CATEGORIES.map((cat) => {
-          const count = QUIZ_QUESTIONS.filter((q) => q.category === cat).length;
-          return (
+      {/* Class + Category Controls */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg self-start">
+          {CLASS_LIST.map((cls) => (
             <button
-              key={cat}
+              key={cls.id}
               type="button"
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                selectedCategory === cat
-                  ? 'bg-slate-900 text-white border-slate-900'
-                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+              onClick={() => onSelectClass(cls.id)}
+              className={`px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                selectedClass === cls.id
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              {cat} ({count})
+              {cls.label}
             </button>
-          );
-        })}
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSelectedCategory('Tümü')}
+            className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              selectedCategory === 'Tümü'
+                ? 'bg-slate-900 text-white border-slate-900'
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+            }`}
+          >
+            Tümü ({classQuestions.length})
+          </button>
+          {classCategories.map((cat) => {
+            const count = classQuestions.filter((q) => q.category === cat).length;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  selectedCategory === cat
+                    ? 'bg-slate-900 text-white border-slate-900'
+                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                }`}
+              >
+                {cat} ({count})
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <div className="space-y-4">
         {visibleQuestions.map((question) => (
           <article
-            key={question.id}
+            key={`${selectedClass}-${question.id}`}
             className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6"
           >
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-2.5">
               <span className="font-mono font-semibold text-slate-800 tabular-nums">
-                #{question.id}
+                {selectedClass} · #{question.id}
               </span>
               <span aria-hidden="true">·</span>
               <span>{question.category}</span>

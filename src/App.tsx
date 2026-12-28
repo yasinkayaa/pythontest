@@ -1,29 +1,25 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
-  QUIZ_QUESTIONS,
+  getQuestionsForClass,
+  type ClassId,
   type QuestionCategory,
   type QuizQuestion,
 } from './data/questions';
-import {
-  StartScreen,
-  type QuizConfig,
-  type SavedAttempt,
-} from './components/StartScreen';
+import { StartScreen, type QuizConfig } from './components/StartScreen';
 import { QuizStage, type ActiveQuizItem } from './components/QuizStage';
 import { ResultsReport, type SaveStatus } from './components/ResultsReport';
 import { QuestionBankView } from './components/QuestionBankView';
+import { AdminDashboard } from './components/AdminDashboard';
 import {
-  fetchRecentAttempts,
-  isSupabaseConfigured,
   saveQuizSubmission,
   type DifficultyRating,
   type QuizSubmissionPayload,
 } from './lib/supabase';
 
-type AppView = 'start' | 'quiz' | 'results' | 'bank';
+type AppView = 'start' | 'quiz' | 'results' | 'bank' | 'admin';
 
-const STORAGE_KEY_HISTORY = 'python_10f_quiz_history_v1';
 const STORAGE_KEY_STUDENT = 'python_10f_student_name_v1';
+const STORAGE_KEY_CLASS = 'python_selected_class_v1';
 
 function shuffleArray<T>(list: T[]): T[] {
   const copy = [...list];
@@ -49,29 +45,6 @@ function buildActiveItems(
   });
 }
 
-function formatDateTime(dateInput: Date | string): string {
-  const d = typeof dateInput === 'string' ? new Date(dateInput) : dateInput;
-  if (Number.isNaN(d.getTime())) return '';
-  return d.toLocaleDateString('tr-TR', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-}
-
-function loadHistory(): SavedAttempt[] {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY_HISTORY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
 function loadStudentName(): string {
   try {
     return window.localStorage.getItem(STORAGE_KEY_STUDENT) || '';
@@ -80,50 +53,68 @@ function loadStudentName(): string {
   }
 }
 
+function loadSelectedClass(): ClassId {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY_CLASS);
+    if (saved === '10/F' || saved === '10/B') return saved;
+  } catch {
+    // Ignore storage errors
+  }
+  return '10/B';
+}
+
+function isAdminPath(): boolean {
+  const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  return path === '/yonetici' || path === '/admin';
+}
+
 export default function App() {
-  const [view, setView] = useState<AppView>('start');
+  const [view, setView] = useState<AppView>(() => (isAdminPath() ? 'admin' : 'start'));
+  const [selectedClass, setSelectedClass] = useState<ClassId>(() => loadSelectedClass());
   const [studentName, setStudentName] = useState<string>(() => loadStudentName());
   const [externalNameError, setExternalNameError] = useState<string | null>(null);
 
-  const [localHistory, setLocalHistory] = useState<SavedAttempt[]>(() => loadHistory());
-  const [remoteHistory, setRemoteHistory] = useState<SavedAttempt[] | null>(null);
-
+  const [activeClass, setActiveClass] = useState<ClassId>(selectedClass);
   const [activeItems, setActiveItems] = useState<ActiveQuizItem[]>([]);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [ratings, setRatings] = useState<Record<number, DifficultyRating>>({});
   const [currentIndex, setCurrentIndex] = useState(0);
   const [elapsedSec, setElapsedSec] = useState(0);
-  const [scopeLabel, setScopeLabel] = useState('Tüm Sorular');
+  const [scopeLabel, setScopeLabel] = useState('10/B · Tüm Sorular');
   const [hasCompletedSession, setHasCompletedSession] = useState(false);
 
   const [saveStatus, setSaveStatus] = useState<SaveStatus>({ state: 'idle' });
   const [lastPayload, setLastPayload] = useState<QuizSubmissionPayload | null>(null);
 
-  const refreshRemoteHistory = useCallback(async () => {
-    if (!isSupabaseConfigured()) return;
-    const rows = await fetchRecentAttempts(8);
-    if (rows) {
-      setRemoteHistory(
-        rows.map((row) => ({
-          id: row.id,
-          studentName: row.student_name,
-          completedAt: formatDateTime(row.created_at),
-          score: row.score,
-          correct: row.correct_count,
-          wrong: row.wrong_count,
-          blank: row.blank_count,
-          total: row.total_questions,
-          durationSec: row.duration_sec,
-          scopeLabel: row.scope_label,
-          source: 'supabase',
-        }))
-      );
+  const navigateView = useCallback((nextView: AppView) => {
+    setView(nextView);
+    const targetPath = nextView === 'admin' ? '/yonetici' : '/';
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState(null, '', targetPath);
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   useEffect(() => {
-    void refreshRemoteHistory();
-  }, [refreshRemoteHistory]);
+    const handlePopState = () => {
+      if (isAdminPath()) {
+        setView('admin');
+      } else {
+        setView((prev) => (prev === 'admin' ? 'start' : prev));
+      }
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const handleSelectClass = (cls: ClassId) => {
+    setSelectedClass(cls);
+    try {
+      window.localStorage.setItem(STORAGE_KEY_CLASS, cls);
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   // Live timer while quiz is active
   useEffect(() => {
@@ -137,6 +128,7 @@ export default function App() {
   const startQuizSession = (
     questions: QuizQuestion[],
     options: {
+      classId: ClassId;
       name: string;
       shuffleQuestions: boolean;
       shuffleOptions: boolean;
@@ -148,13 +140,13 @@ export default function App() {
       setExternalNameError(
         'Teste başlamak için adınızı ve soyadınızı girmeniz zorunludur.'
       );
-      setView('start');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      navigateView('start');
       return;
     }
 
     setExternalNameError(null);
     setStudentName(cleanName);
+    setActiveClass(options.classId);
     try {
       window.localStorage.setItem(STORAGE_KEY_STUDENT, cleanName);
     } catch {
@@ -171,21 +163,22 @@ export default function App() {
     setRatings({});
     setCurrentIndex(0);
     setElapsedSec(0);
-    setScopeLabel(options.label);
+    setScopeLabel(`${options.classId} · ${options.label}`);
     setHasCompletedSession(false);
     setSaveStatus({ state: 'idle' });
     setLastPayload(null);
-    setView('quiz');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigateView('quiz');
   };
 
   const handleStartFromConfig = (config: QuizConfig) => {
+    const classBank = getQuestionsForClass(config.classId);
     const filtered =
       config.category === 'Tümü'
-        ? QUIZ_QUESTIONS
-        : QUIZ_QUESTIONS.filter((q) => q.category === config.category);
+        ? classBank
+        : classBank.filter((q) => q.category === config.category);
 
     startQuizSession(filtered, {
+      classId: config.classId,
       name: config.studentName,
       shuffleQuestions: config.shuffleQuestions,
       shuffleOptions: config.shuffleOptions,
@@ -193,13 +186,18 @@ export default function App() {
     });
   };
 
-  const handleStartFromCategory = (category: QuestionCategory | 'Tümü') => {
+  const handleStartFromCategory = (
+    classId: ClassId,
+    category: QuestionCategory | 'Tümü'
+  ) => {
+    const classBank = getQuestionsForClass(classId);
     const filtered =
       category === 'Tümü'
-        ? QUIZ_QUESTIONS
-        : QUIZ_QUESTIONS.filter((q) => q.category === category);
+        ? classBank
+        : classBank.filter((q) => q.category === category);
 
     startQuizSession(filtered, {
+      classId,
       name: studentName,
       shuffleQuestions: false,
       shuffleOptions: true,
@@ -229,21 +227,17 @@ export default function App() {
     });
   };
 
-  const persistSubmission = useCallback(
-    async (payload: QuizSubmissionPayload) => {
-      setSaveStatus({ state: 'saving' });
-      const result = await saveQuizSubmission(payload);
-      if (result.ok) {
-        setSaveStatus({ state: 'saved' });
-        void refreshRemoteHistory();
-      } else if (result.reason === 'not_configured') {
-        setSaveStatus({ state: 'not_configured', message: result.message });
-      } else {
-        setSaveStatus({ state: 'error', message: result.message });
-      }
-    },
-    [refreshRemoteHistory]
-  );
+  const persistSubmission = useCallback(async (payload: QuizSubmissionPayload) => {
+    setSaveStatus({ state: 'saving' });
+    const result = await saveQuizSubmission(payload);
+    if (result.ok) {
+      setSaveStatus({ state: 'saved' });
+    } else if (result.reason === 'not_configured') {
+      setSaveStatus({ state: 'not_configured', message: result.message });
+    } else {
+      setSaveStatus({ state: 'error', message: result.message });
+    }
+  }, []);
 
   const handleFinishQuiz = () => {
     const total = activeItems.length;
@@ -279,28 +273,6 @@ export default function App() {
 
     const score = total > 0 ? Math.round((correct / total) * 100) : 0;
 
-    const newLocalAttempt: SavedAttempt = {
-      id: `${Date.now()}`,
-      studentName,
-      completedAt: formatDateTime(new Date()),
-      score,
-      correct,
-      wrong,
-      blank,
-      total,
-      durationSec: elapsedSec,
-      scopeLabel,
-      source: 'local',
-    };
-
-    const updatedLocal = [newLocalAttempt, ...localHistory].slice(0, 20);
-    setLocalHistory(updatedLocal);
-    try {
-      window.localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(updatedLocal));
-    } catch {
-      // Ignore storage quota errors
-    }
-
     const submissionPayload: QuizSubmissionPayload = {
       studentName,
       scopeLabel,
@@ -315,8 +287,7 @@ export default function App() {
 
     setLastPayload(submissionPayload);
     setHasCompletedSession(true);
-    setView('results');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigateView('results');
 
     void persistSubmission(submissionPayload);
   };
@@ -327,17 +298,9 @@ export default function App() {
     }
   };
 
-  const handleClearHistory = () => {
-    setLocalHistory([]);
-    try {
-      window.localStorage.removeItem(STORAGE_KEY_HISTORY);
-    } catch {
-      // Ignore storage errors
-    }
-  };
-
   const handleRetryMissed = (missedQuestions: QuizQuestion[]) => {
     startQuizSession(missedQuestions, {
+      classId: activeClass,
       name: studentName,
       shuffleQuestions: false,
       shuffleOptions: true,
@@ -346,38 +309,35 @@ export default function App() {
   };
 
   const handlePrimaryHeaderAction = () => {
-    if (view === 'quiz') {
-      setView('start');
+    if (view === 'quiz' || view === 'admin') {
+      navigateView('start');
     } else {
-      handleStartFromCategory('Tümü');
+      handleStartFromCategory(selectedClass, 'Tümü');
     }
   };
 
-  const displayedHistory = remoteHistory !== null ? remoteHistory : localHistory;
-  const isRemoteHistory = remoteHistory !== null;
-
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
-      {/* 3-Zone Top Navigation Bar */}
+      {/* 3-Zone Top Navigation Bar (Student-facing) */}
       <header className="sticky top-0 z-20 bg-white/95 backdrop-blur-xs border-b border-slate-200 no-print">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
-            onClick={() => setView('start')}
+            onClick={() => navigateView('start')}
             className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer hover:text-sky-800 transition-colors"
           >
-            Python 10/B Sınavı
+            Python Sınavı
           </button>
 
           {/* Zone 2: Clean Single-Line Nav Links */}
           <nav
             aria-label="Ana gezinme"
-            className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600"
+            className="flex items-center gap-5 sm:gap-6 text-xs sm:text-sm font-medium text-slate-600"
           >
             <button
               type="button"
-              onClick={() => setView('start')}
+              onClick={() => navigateView('start')}
               className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer py-1 ${
                 view === 'start'
                   ? 'text-slate-900 underline underline-offset-8 decoration-2 decoration-sky-700'
@@ -388,7 +348,7 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => setView('bank')}
+              onClick={() => navigateView('bank')}
               className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer py-1 ${
                 view === 'bank'
                   ? 'text-slate-900 underline underline-offset-8 decoration-2 decoration-sky-700'
@@ -400,8 +360,8 @@ export default function App() {
             {activeItems.length > 0 && (
               <button
                 type="button"
-                onClick={() => setView(hasCompletedSession ? 'results' : 'quiz')}
-                className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer py-1 ${
+                onClick={() => navigateView(hasCompletedSession ? 'results' : 'quiz')}
+                className={`hidden md:inline-block whitespace-nowrap shrink-0 transition-colors cursor-pointer py-1 ${
                   view === 'quiz' || view === 'results'
                     ? 'text-slate-900 underline underline-offset-8 decoration-2 decoration-sky-700'
                     : 'hover:text-slate-900'
@@ -417,9 +377,13 @@ export default function App() {
             <button
               type="button"
               onClick={handlePrimaryHeaderAction}
-              className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-3.5 sm:px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              {view === 'quiz' ? 'Sınavdan Çık' : 'Hızlı Başla'}
+              {view === 'quiz'
+                ? 'Sınavdan Çık'
+                : view === 'admin'
+                  ? 'Öğrenci Ekranı'
+                  : 'Hızlı Başla'}
             </button>
           </div>
         </div>
@@ -429,13 +393,12 @@ export default function App() {
       <main className="flex-1">
         {view === 'start' && (
           <StartScreen
+            selectedClass={selectedClass}
+            onSelectClass={handleSelectClass}
             initialStudentName={studentName}
             externalNameError={externalNameError}
-            history={displayedHistory}
-            isRemoteHistory={isRemoteHistory}
             onStart={handleStartFromConfig}
-            onClearHistory={handleClearHistory}
-            onOpenBank={() => setView('bank')}
+            onOpenBank={() => navigateView('bank')}
             onClearExternalError={() => setExternalNameError(null)}
           />
         )}
@@ -447,7 +410,7 @@ export default function App() {
             ratings={ratings}
             currentIndex={currentIndex}
             elapsedSec={elapsedSec}
-            studentName={studentName}
+            studentName={`${studentName} (${activeClass})`}
             onSelectAnswer={handleSelectAnswer}
             onSelectRating={handleSelectRating}
             onClearAnswer={handleClearAnswer}
@@ -464,25 +427,41 @@ export default function App() {
             items={activeItems}
             answers={answers}
             ratings={ratings}
-            studentName={studentName}
+            studentName={`${studentName} (${activeClass})`}
             durationSec={elapsedSec}
             saveStatus={saveStatus}
             onRetrySave={handleRetrySave}
-            onRestartAll={() => setView('start')}
+            onRestartAll={() => navigateView('start')}
             onRetryMissed={handleRetryMissed}
           />
         )}
 
         {view === 'bank' && (
-          <QuestionBankView onStartWithCategory={handleStartFromCategory} />
+          <QuestionBankView
+            selectedClass={selectedClass}
+            onSelectClass={handleSelectClass}
+            onStartWithCategory={handleStartFromCategory}
+          />
         )}
+
+        {view === 'admin' && <AdminDashboard />}
       </main>
 
-      {/* Quiet Footer */}
+      {/* Quiet Footer with Discreet Teacher Access */}
       <footer className="border-t border-slate-200 bg-white mt-12 no-print">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <span>Python 10/B Öğrenci Soru Toplama Formu Değerlendirme Testi</span>
-          <span className="tabular-nums">33 Soru · Koşullar, Döngüler ve Temel Bilişim</span>
+          <span>Python 10/B &amp; 10/F Öğrenci Değerlendirme Platformu</span>
+          <div className="flex items-center gap-3">
+            <span className="tabular-nums">2 Sınıf · 66 Soru</span>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => navigateView('admin')}
+              className="text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
+            >
+              Yönetici
+            </button>
+          </div>
         </div>
       </footer>
     </div>

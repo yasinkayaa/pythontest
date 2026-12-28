@@ -1,4 +1,4 @@
--- Python 10/F Sınav Uygulaması - Supabase Veritabanı Şeması
+-- Python 10/B & 10/F Sınav Uygulaması - Supabase Veritabanı Şeması
 -- Bu SQL kodunu Supabase Dashboard -> SQL Editor bölümünde çalıştırın.
 
 create table if not exists public.quiz_attempts (
@@ -37,16 +37,29 @@ create index if not exists idx_question_responses_attempt_id
 create index if not exists idx_question_responses_question_id
   on public.question_responses (question_id);
 
--- Tablo yetkileri (anon ve authenticated roller için yalnızca SELECT ve INSERT)
+-- Tablo yetkileri:
+-- Öğrenciler (anon) yalnızca yeni sınav sonucu EKLEYEBİLİR (INSERT), diğer sonuçları OKUYAMAZ.
+-- Yalnızca giriş yapmış yönetici (authenticated) tüm sonuçları OKUYABİLİR (SELECT).
 grant usage on schema public to anon, authenticated;
-grant select, insert on table public.quiz_attempts to anon, authenticated;
-grant select, insert on table public.question_responses to anon, authenticated;
+
+revoke all on table public.quiz_attempts from anon, authenticated;
+revoke all on table public.question_responses from anon, authenticated;
+
+grant insert on table public.quiz_attempts to anon, authenticated;
+grant insert on table public.question_responses to anon, authenticated;
+
+grant select on table public.quiz_attempts to authenticated;
+grant select on table public.question_responses to authenticated;
 
 -- Row Level Security (RLS) Politikaları
 alter table public.quiz_attempts enable row level security;
 alter table public.question_responses enable row level security;
 
--- Öğrenciler yeni sınav kaydı ekleyebilir ve sonuçları okuyabilir; silme/güncelleme kapalıdır.
+-- Eski herkese açık okuma politikalarını kaldır
+drop policy if exists "Allow anonymous read on quiz_attempts" on public.quiz_attempts;
+drop policy if exists "Allow anonymous read on question_responses" on public.question_responses;
+
+-- Öğrenciler yeni sınav kaydı ekleyebilir
 drop policy if exists "Allow anonymous insert on quiz_attempts" on public.quiz_attempts;
 create policy "Allow anonymous insert on quiz_attempts"
   on public.quiz_attempts
@@ -58,13 +71,6 @@ create policy "Allow anonymous insert on quiz_attempts"
     and total_questions > 0
   );
 
-drop policy if exists "Allow anonymous read on quiz_attempts" on public.quiz_attempts;
-create policy "Allow anonymous read on quiz_attempts"
-  on public.quiz_attempts
-  for select
-  to anon, authenticated
-  using (true);
-
 drop policy if exists "Allow anonymous insert on question_responses" on public.question_responses;
 create policy "Allow anonymous insert on question_responses"
   on public.question_responses
@@ -75,11 +81,19 @@ create policy "Allow anonymous insert on question_responses"
     and question_id between 1 and 1000
   );
 
-drop policy if exists "Allow anonymous read on question_responses" on public.question_responses;
-create policy "Allow anonymous read on question_responses"
+-- Yalnızca giriş yapmış yönetici (authenticated) kayıtları okuyabilir
+drop policy if exists "Allow authenticated read on quiz_attempts" on public.quiz_attempts;
+create policy "Allow authenticated read on quiz_attempts"
+  on public.quiz_attempts
+  for select
+  to authenticated
+  using (true);
+
+drop policy if exists "Allow authenticated read on question_responses" on public.question_responses;
+create policy "Allow authenticated read on question_responses"
   on public.question_responses
   for select
-  to anon, authenticated
+  to authenticated
   using (true);
 
 -- PostgREST şema önbelleğini yenile

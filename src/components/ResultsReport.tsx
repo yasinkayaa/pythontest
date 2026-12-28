@@ -10,7 +10,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { CodeBlock } from './CodeBlock';
-import { CATEGORIES, type QuizQuestion } from '../data/questions';
+import { type QuizQuestion } from '../data/questions';
 import { DIFFICULTY_LABELS, type DifficultyRating } from '../lib/supabase';
 import type { ActiveQuizItem } from './QuizStage';
 
@@ -93,7 +93,11 @@ export function ResultsReport({
     return item.status === filter;
   });
 
-  const categoryStats = CATEGORIES.map((cat) => {
+  const activeCategories = Array.from(
+    new Set(evaluated.map((e) => e.question.category))
+  );
+
+  const categoryStats = activeCategories.map((cat) => {
     const catItems = evaluated.filter((e) => e.question.category === cat);
     const catCorrect = catItems.filter((e) => e.status === 'correct').length;
     return {
@@ -102,7 +106,7 @@ export function ResultsReport({
       correct: catCorrect,
       pct: catItems.length > 0 ? Math.round((catCorrect / catItems.length) * 100) : 0,
     };
-  }).filter((s) => s.total > 0);
+  });
 
   let evaluationSummary = 'Konu tekrarı yaparak yanlış sorulara göz atmanız faydalı olur.';
   if (score >= 85) {

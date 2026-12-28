@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { CodeBlock } from './CodeBlock';
 import type { QuizQuestion } from '../data/questions';
+import type { DifficultyRating } from '../lib/supabase';
 
 export interface ActiveQuizItem {
   question: QuizQuestion;
@@ -19,16 +20,40 @@ export interface ActiveQuizItem {
 interface QuizStageProps {
   items: ActiveQuizItem[];
   answers: Record<number, number>; // question.id -> selected original option index
+  ratings: Record<number, DifficultyRating>; // question.id -> 'kolay' | 'orta' | 'zor'
   currentIndex: number;
   elapsedSec: number;
   studentName: string;
   onSelectAnswer: (questionId: number, originalOptionIndex: number) => void;
+  onSelectRating: (questionId: number, rating: DifficultyRating) => void;
   onClearAnswer: (questionId: number) => void;
   onNavigate: (index: number) => void;
   onFinish: () => void;
 }
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+
+const DIFFICULTY_OPTIONS: {
+  value: DifficultyRating;
+  label: string;
+  activeClass: string;
+}[] = [
+  {
+    value: 'kolay',
+    label: 'Kolay',
+    activeClass: 'border-emerald-700 bg-emerald-50 text-emerald-900 font-semibold',
+  },
+  {
+    value: 'orta',
+    label: 'Orta',
+    activeClass: 'border-amber-600 bg-amber-50 text-amber-900 font-semibold',
+  },
+  {
+    value: 'zor',
+    label: 'Zor',
+    activeClass: 'border-red-700 bg-red-50 text-red-900 font-semibold',
+  },
+];
 
 function formatClock(sec: number): string {
   const m = Math.floor(sec / 60);
@@ -39,26 +64,46 @@ function formatClock(sec: number): string {
 export function QuizStage({
   items,
   answers,
+  ratings,
   currentIndex,
   elapsedSec,
   studentName,
   onSelectAnswer,
+  onSelectRating,
   onClearAnswer,
   onNavigate,
   onFinish,
 }: QuizStageProps) {
   const [confirmingFinish, setConfirmingFinish] = useState(false);
+  const [missingRatingAlert, setMissingRatingAlert] = useState(false);
 
   const currentItem = items[currentIndex];
   const { question, optionOrder } = currentItem;
   const selectedOriginalIdx = answers[question.id];
+  const selectedRating = ratings[question.id];
+
   const answeredCount = items.reduce(
     (acc, item) => (answers[item.question.id] !== undefined ? acc + 1 : acc),
     0
   );
+  const ratedCount = items.reduce(
+    (acc, item) => (ratings[item.question.id] !== undefined ? acc + 1 : acc),
+    0
+  );
   const unansweredCount = items.length - answeredCount;
-  const progressPct = Math.round((answeredCount / items.length) * 100);
+  const unratedIndices = items
+    .map((item, idx) => (ratings[item.question.id] === undefined ? idx : -1))
+    .filter((idx) => idx !== -1);
+
+  const progressPct = Math.round((ratedCount / items.length) * 100);
   const isLast = currentIndex === items.length - 1;
+
+  // Clear missing-rating alert once all questions are rated
+  useEffect(() => {
+    if (missingRatingAlert && unratedIndices.length === 0) {
+      setMissingRatingAlert(false);
+    }
+  }, [missingRatingAlert, unratedIndices.length]);
 
   // Keyboard shortcuts: 1-4 / A-D to pick option, Left/Right arrows to move
   useEffect(() => {
@@ -111,6 +156,12 @@ export function QuizStage({
   ]);
 
   const handleFinishClick = () => {
+    if (unratedIndices.length > 0) {
+      setMissingRatingAlert(true);
+      setConfirmingFinish(false);
+      return;
+    }
+
     if (unansweredCount > 0) {
       setConfirmingFinish(true);
     } else {
@@ -211,7 +262,73 @@ export function QuizStage({
             })}
           </div>
 
-          <div className="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          {/* Per-Question Difficulty Rating Section */}
+          <div className="mt-7 pt-6 border-t border-slate-200">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span className="text-sm font-semibold text-slate-900">
+                Bu sorunun zorluk derecesini değerlendirin{' '}
+                <span className="text-red-600">*</span>
+              </span>
+              <span className="text-xs text-slate-500">
+                {selectedRating ? 'Değerlendirildi' : 'Seçim zorunlu'}
+              </span>
+            </div>
+
+            <div
+              role="radiogroup"
+              aria-label={`Soru ${currentIndex + 1} zorluk değerlendirmesi`}
+              className="grid grid-cols-3 gap-3"
+            >
+              {DIFFICULTY_OPTIONS.map((opt) => {
+                const isActive = selectedRating === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    role="radio"
+                    aria-checked={isActive}
+                    onClick={() => onSelectRating(question.id, opt.value)}
+                    className={`min-h-[44px] px-4 py-2.5 rounded-lg border text-sm transition-colors flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-1 ${
+                      isActive
+                        ? opt.activeClass
+                        : 'border-slate-200 bg-slate-50/70 text-slate-700 hover:bg-slate-100 hover:border-slate-300 font-medium'
+                    }`}
+                  >
+                    {isActive && <Check className="w-4 h-4 shrink-0" />}
+                    <span>{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {missingRatingAlert && unratedIndices.length > 0 && (
+            <div
+              role="alert"
+              className="mt-5 rounded-lg border border-red-200 bg-red-50/70 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+            >
+              <div className="flex items-start gap-2.5">
+                <AlertCircle className="w-4 h-4 text-red-700 shrink-0 mt-0.5" />
+                <p className="text-xs sm:text-sm text-red-900 leading-relaxed">
+                  Testi tamamlamak için tüm soruları <strong>Kolay / Orta / Zor</strong>{' '}
+                  olarak değerlendirmelisiniz. Eksik kalan{' '}
+                  <strong className="tabular-nums">{unratedIndices.length}</strong> soru
+                  var.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  onNavigate(unratedIndices[0]);
+                }}
+                className="px-3.5 py-2 rounded-md bg-red-700 hover:bg-red-800 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              >
+                Soru {unratedIndices[0] + 1}&apos;e Git
+              </button>
+            </div>
+          )}
+
+          <div className="mt-7 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => onNavigate(Math.max(0, currentIndex - 1))}
@@ -233,7 +350,7 @@ export function QuizStage({
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer"
               >
                 <Flag className="w-4 h-4" />
-                <span>Testi Bitir</span>
+                <span>Testi Bitir ve Kaydet</span>
               </button>
             ) : (
               <button
@@ -252,18 +369,16 @@ export function QuizStage({
         <aside className="lg:col-span-4 space-y-5">
           <div className="bg-white border border-slate-200 rounded-xl p-5">
             <div className="flex items-center justify-between text-sm mb-3">
-              <span className="font-semibold text-slate-900 truncate">
-                {studentName || 'Sınav Oturumu'}
-              </span>
+              <span className="font-semibold text-slate-900 truncate">{studentName}</span>
               <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-600 tabular-nums shrink-0">
                 <Clock className="w-3.5 h-3.5 text-slate-400" />
                 {formatClock(elapsedSec)}
               </span>
             </div>
 
-            <div className="flex items-center justify-between text-xs text-slate-600 mb-2 tabular-nums">
+            <div className="flex flex-wrap items-center justify-between gap-1 text-xs text-slate-600 mb-2 tabular-nums">
               <span>
-                {answeredCount} / {items.length} cevaplandı
+                {answeredCount}/{items.length} cevap · {ratedCount}/{items.length} zorluk
               </span>
               <span className="font-semibold text-slate-900">%{progressPct}</span>
             </div>
@@ -277,7 +392,7 @@ export function QuizStage({
             <div className="mb-3 flex items-center justify-between">
               <h3 className="text-xs font-semibold text-slate-700">Soru Haritası</h3>
               <span className="text-xs text-slate-500 tabular-nums">
-                {unansweredCount} boş
+                {unratedIndices.length} değerlendirilmedi
               </span>
             </div>
 
@@ -285,15 +400,21 @@ export function QuizStage({
               {items.map((item, idx) => {
                 const isCurrent = idx === currentIndex;
                 const isAnswered = answers[item.question.id] !== undefined;
+                const isRated = ratings[item.question.id] !== undefined;
+                const isComplete = isAnswered && isRated;
+                const isPartial = (isAnswered && !isRated) || (!isAnswered && isRated);
 
                 let btnStyle =
                   'bg-white text-slate-600 border-slate-200 hover:border-slate-400';
                 if (isCurrent) {
                   btnStyle =
                     'bg-sky-700 text-white border-sky-700 ring-2 ring-sky-200 font-semibold';
-                } else if (isAnswered) {
+                } else if (isComplete) {
                   btnStyle =
                     'bg-slate-900 text-white border-slate-900 hover:bg-slate-800';
+                } else if (isPartial) {
+                  btnStyle =
+                    'bg-amber-50 text-amber-900 border-amber-400 hover:bg-amber-100 font-medium';
                 }
 
                 return (
@@ -304,7 +425,7 @@ export function QuizStage({
                       setConfirmingFinish(false);
                       onNavigate(idx);
                     }}
-                    aria-label={`Soru ${idx + 1}${isAnswered ? ' (Cevaplandı)' : ' (Boş)'}`}
+                    aria-label={`Soru ${idx + 1}${isComplete ? ' (Tamamlandı)' : isPartial ? ' (Eksik değerlendirme veya cevap)' : ' (Boş)'}`}
                     aria-current={isCurrent ? 'step' : undefined}
                     className={`h-9 rounded-md border font-mono text-xs tabular-nums transition-colors cursor-pointer ${btnStyle}`}
                   >
@@ -314,14 +435,18 @@ export function QuizStage({
               })}
             </div>
 
-            <div className="flex items-center gap-4 text-[11px] text-slate-500 pb-4 mb-4 border-b border-slate-100">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-500 pb-4 mb-4 border-b border-slate-100">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-sm bg-sky-700 inline-block" />
                 Aktif
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-sm bg-slate-900 inline-block" />
-                Cevaplı
+                Tamam
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-sm bg-amber-100 border border-amber-400 inline-block" />
+                Eksik
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-sm border border-slate-300 bg-white inline-block" />
@@ -345,7 +470,7 @@ export function QuizStage({
                   <p className="text-xs text-slate-800 leading-relaxed">
                     Henüz cevaplanmamış{' '}
                     <strong className="tabular-nums">{unansweredCount}</strong> soru var.
-                    Yine de testi bitirmek istiyor musunuz?
+                    Yine de testi bitirip kaydetmek istiyor musunuz?
                   </p>
                 </div>
                 <div className="flex items-center gap-2">

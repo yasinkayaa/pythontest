@@ -6,18 +6,31 @@ import {
   RotateCcw,
   Printer,
   RefreshCw,
+  Loader2,
+  AlertCircle,
 } from 'lucide-react';
 import { CodeBlock } from './CodeBlock';
 import { CATEGORIES, type QuizQuestion } from '../data/questions';
+import { DIFFICULTY_LABELS, type DifficultyRating } from '../lib/supabase';
 import type { ActiveQuizItem } from './QuizStage';
 
 type ReviewFilter = 'all' | 'wrong' | 'correct' | 'blank';
 
+export type SaveStatus =
+  | { state: 'idle' }
+  | { state: 'saving' }
+  | { state: 'saved' }
+  | { state: 'not_configured'; message: string }
+  | { state: 'error'; message: string };
+
 interface ResultsReportProps {
   items: ActiveQuizItem[];
   answers: Record<number, number>;
+  ratings: Record<number, DifficultyRating>;
   studentName: string;
   durationSec: number;
+  saveStatus: SaveStatus;
+  onRetrySave: () => void;
   onRestartAll: () => void;
   onRetryMissed: (missedQuestions: QuizQuestion[]) => void;
 }
@@ -31,8 +44,11 @@ function formatDuration(sec: number): string {
 export function ResultsReport({
   items,
   answers,
+  ratings,
   studentName,
   durationSec,
+  saveStatus,
+  onRetrySave,
   onRestartAll,
   onRetryMissed,
 }: ResultsReportProps) {
@@ -47,12 +63,14 @@ export function ResultsReport({
       : isCorrect
         ? 'correct'
         : 'wrong';
+    const rating: DifficultyRating = ratings[item.question.id] ?? 'orta';
 
     return {
       orderNumber: idx + 1,
       question: item.question,
       selectedIdx,
       status,
+      rating,
     };
   });
 
@@ -61,6 +79,10 @@ export function ResultsReport({
   const wrongCount = evaluated.filter((e) => e.status === 'wrong').length;
   const blankCount = evaluated.filter((e) => e.status === 'blank').length;
   const score = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+  const kolayCount = evaluated.filter((e) => e.rating === 'kolay').length;
+  const ortaCount = evaluated.filter((e) => e.rating === 'orta').length;
+  const zorCount = evaluated.filter((e) => e.rating === 'zor').length;
 
   const missedQuestions = evaluated
     .filter((e) => e.status !== 'correct')
@@ -84,9 +106,11 @@ export function ResultsReport({
 
   let evaluationSummary = 'Konu tekrarı yaparak yanlış sorulara göz atmanız faydalı olur.';
   if (score >= 85) {
-    evaluationSummary = 'Tebrikler! Python temel konularında çok güçlü bir performans gösterdiniz.';
+    evaluationSummary =
+      'Tebrikler! Python temel konularında çok güçlü bir performans gösterdiniz.';
   } else if (score >= 65) {
-    evaluationSummary = 'İyi bir sonuç! Eksik kaldığınız birkaç soruyu inceleyerek pekiştirebilirsiniz.';
+    evaluationSummary =
+      'İyi bir sonuç! Eksik kaldığınız birkaç soruyu inceleyerek pekiştirebilirsiniz.';
   }
 
   return (
@@ -98,7 +122,7 @@ export function ResultsReport({
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
               <span>Test Sonucu</span>
               <span aria-hidden="true">·</span>
-              <span>{studentName || 'Öğrenci Değerlendirmesi'}</span>
+              <span className="font-medium text-slate-700">{studentName}</span>
               <span aria-hidden="true">·</span>
               <span className="tabular-nums">Süre: {formatDuration(durationSec)}</span>
             </div>
@@ -143,6 +167,51 @@ export function ResultsReport({
           </div>
         </div>
 
+        {/* Submission Persistence Feedback Banner */}
+        {saveStatus.state !== 'idle' && (
+          <div className="mt-5 no-print">
+            {saveStatus.state === 'saving' && (
+              <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 flex items-center gap-2.5 text-xs sm:text-sm text-slate-700">
+                <Loader2 className="w-4 h-4 animate-spin text-sky-700 shrink-0" />
+                <span>
+                  Cevaplarınız, puanınız ve zorluk değerlendirmeleriniz veritabanına
+                  kaydediliyor...
+                </span>
+              </div>
+            )}
+            {saveStatus.state === 'saved' && (
+              <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 px-4 py-3 flex items-center gap-2.5 text-xs sm:text-sm text-emerald-900">
+                <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+                <span>
+                  Sonuçlarınız, tüm cevaplarınız ve soru zorluk değerlendirmeleriniz
+                  veritabanına başarıyla kaydedildi.
+                </span>
+              </div>
+            )}
+            {saveStatus.state === 'not_configured' && (
+              <div className="rounded-lg border border-amber-200 bg-amber-50/70 px-4 py-3 flex items-start gap-2.5 text-xs sm:text-sm text-amber-900">
+                <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                <span>{saveStatus.message}</span>
+              </div>
+            )}
+            {saveStatus.state === 'error' && (
+              <div className="rounded-lg border border-red-200 bg-red-50/70 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-red-900">
+                <div className="flex items-start gap-2.5">
+                  <AlertCircle className="w-4 h-4 text-red-700 shrink-0 mt-0.5" />
+                  <span>{saveStatus.message}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={onRetrySave}
+                  className="px-3 py-1.5 rounded-md bg-red-700 hover:bg-red-800 text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                >
+                  Tekrar Kaydet
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
         {/* 4-Column KPI Summary Strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 py-6 border-b border-slate-100">
           <div className="p-4 rounded-lg bg-slate-50 border border-slate-100">
@@ -162,7 +231,10 @@ export function ResultsReport({
             </span>
             <span className="block font-mono text-3xl font-bold text-emerald-800 tabular-nums">
               {correctCount}
-              <span className="text-base font-normal text-emerald-700/70"> / {total}</span>
+              <span className="text-base font-normal text-emerald-700/70">
+                {' '}
+                / {total}
+              </span>
             </span>
           </div>
 
@@ -189,36 +261,70 @@ export function ResultsReport({
           </div>
         </div>
 
-        {/* Category Performance Breakdown */}
-        <div className="pt-6">
-          <h2 className="text-sm font-semibold text-slate-900 mb-4">
-            Konu Bazlı Başarı Dağılımı
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {categoryStats.map((stat) => (
-              <div key={stat.category} className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-slate-800 truncate pr-2">
-                    {stat.category}
-                  </span>
-                  <span className="font-mono text-slate-600 tabular-nums shrink-0">
-                    {stat.correct}/{stat.total} (%{stat.pct})
-                  </span>
+        {/* Category Performance & Difficulty Ratings Summary */}
+        <div className="pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-8">
+            <h2 className="text-sm font-semibold text-slate-900 mb-4">
+              Konu Bazlı Başarı Dağılımı
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {categoryStats.map((stat) => (
+                <div key={stat.category} className="space-y-1.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-medium text-slate-800 truncate pr-2">
+                      {stat.category}
+                    </span>
+                    <span className="font-mono text-slate-600 tabular-nums shrink-0">
+                      {stat.correct}/{stat.total} (%{stat.pct})
+                    </span>
+                  </div>
+                  <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+                    <div
+                      className={`h-full rounded-full ${
+                        stat.pct >= 70
+                          ? 'bg-emerald-600'
+                          : stat.pct >= 45
+                            ? 'bg-amber-500'
+                            : 'bg-red-600'
+                      }`}
+                      style={{ width: `${stat.pct}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
-                  <div
-                    className={`h-full rounded-full ${
-                      stat.pct >= 70
-                        ? 'bg-emerald-600'
-                        : stat.pct >= 45
-                          ? 'bg-amber-500'
-                          : 'bg-red-600'
-                    }`}
-                    style={{ width: `${stat.pct}%` }}
-                  />
-                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 lg:border-l lg:border-slate-100 lg:pl-6">
+            <h2 className="text-sm font-semibold text-slate-900 mb-3">
+              Zorluk Değerlendirmelerin
+            </h2>
+            <div className="flex items-center gap-4 text-sm tabular-nums">
+              <div>
+                <span className="block text-xs text-slate-500">Kolay</span>
+                <span className="font-mono font-semibold text-emerald-700">
+                  {kolayCount} soru
+                </span>
               </div>
-            ))}
+              <span aria-hidden="true" className="text-slate-300">
+                /
+              </span>
+              <div>
+                <span className="block text-xs text-slate-500">Orta</span>
+                <span className="font-mono font-semibold text-amber-700">
+                  {ortaCount} soru
+                </span>
+              </div>
+              <span aria-hidden="true" className="text-slate-300">
+                /
+              </span>
+              <div>
+                <span className="block text-xs text-slate-500">Zor</span>
+                <span className="font-mono font-semibold text-red-700">
+                  {zorCount} soru
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -231,7 +337,8 @@ export function ResultsReport({
               Doğru ve Yanlış Cevap Analizi
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Her soru için verdiğiniz cevap, doğru cevap ve kısa çözüm notu aşağıda yer alır.
+              Her soru için verdiğiniz cevap, doğru cevap, zorluk değerlendirmeniz ve kısa
+              çözüm notu aşağıda yer alır.
             </p>
           </div>
 
@@ -266,7 +373,7 @@ export function ResultsReport({
           </div>
         ) : (
           <div className="space-y-4">
-            {filteredItems.map(({ orderNumber, question, selectedIdx, status }) => {
+            {filteredItems.map(({ orderNumber, question, selectedIdx, status, rating }) => {
               const userOptionText =
                 selectedIdx !== undefined ? question.options[selectedIdx] : null;
               const correctOptionText = question.options[question.correctIndex];
@@ -283,6 +390,13 @@ export function ResultsReport({
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>{question.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>
+                        Değerlendirmen:{' '}
+                        <strong className="text-slate-800 font-semibold">
+                          {DIFFICULTY_LABELS[rating]}
+                        </strong>
+                      </span>
                       <span aria-hidden="true">·</span>
                       <span>Hazırlayan: {question.author}</span>
                     </div>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   QUIZ_QUESTIONS,
   type QuestionCategory,
@@ -10,8 +10,15 @@ import {
   type SavedAttempt,
 } from './components/StartScreen';
 import { QuizStage, type ActiveQuizItem } from './components/QuizStage';
-import { ResultsReport } from './components/ResultsReport';
+import { ResultsReport, type SaveStatus } from './components/ResultsReport';
 import { QuestionBankView } from './components/QuestionBankView';
+import {
+  fetchRecentAttempts,
+  isSupabaseConfigured,
+  saveQuizSubmission,
+  type DifficultyRating,
+  type QuizSubmissionPayload,
+} from './lib/supabase';
 
 type AppView = 'start' | 'quiz' | 'results' | 'bank';
 
@@ -42,6 +49,18 @@ function buildActiveItems(
   });
 }
 
+function formatDateTime(dateInput: Date | string): string {
+  const d = typeof dateInput === 'string' ? new Date(dateInput) : dateInput;
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('tr-TR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
 function loadHistory(): SavedAttempt[] {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY_HISTORY);
@@ -64,14 +83,47 @@ function loadStudentName(): string {
 export default function App() {
   const [view, setView] = useState<AppView>('start');
   const [studentName, setStudentName] = useState<string>(() => loadStudentName());
-  const [history, setHistory] = useState<SavedAttempt[]>(() => loadHistory());
+  const [externalNameError, setExternalNameError] = useState<string | null>(null);
+
+  const [localHistory, setLocalHistory] = useState<SavedAttempt[]>(() => loadHistory());
+  const [remoteHistory, setRemoteHistory] = useState<SavedAttempt[] | null>(null);
 
   const [activeItems, setActiveItems] = useState<ActiveQuizItem[]>([]);
   const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [ratings, setRatings] = useState<Record<number, DifficultyRating>>({});
   const [currentIndex, setCurrentIndex] = useState(0);
   const [elapsedSec, setElapsedSec] = useState(0);
   const [scopeLabel, setScopeLabel] = useState('Tüm Sorular');
   const [hasCompletedSession, setHasCompletedSession] = useState(false);
+
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>({ state: 'idle' });
+  const [lastPayload, setLastPayload] = useState<QuizSubmissionPayload | null>(null);
+
+  const refreshRemoteHistory = useCallback(async () => {
+    if (!isSupabaseConfigured()) return;
+    const rows = await fetchRecentAttempts(8);
+    if (rows) {
+      setRemoteHistory(
+        rows.map((row) => ({
+          id: row.id,
+          studentName: row.student_name,
+          completedAt: formatDateTime(row.created_at),
+          score: row.score,
+          correct: row.correct_count,
+          wrong: row.wrong_count,
+          blank: row.blank_count,
+          total: row.total_questions,
+          durationSec: row.duration_sec,
+          scopeLabel: row.scope_label,
+          source: 'supabase',
+        }))
+      );
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshRemoteHistory();
+  }, [refreshRemoteHistory]);
 
   // Live timer while quiz is active
   useEffect(() => {
@@ -92,6 +144,16 @@ export default function App() {
     }
   ) => {
     const cleanName = options.name.trim();
+    if (cleanName.length < 2) {
+      setExternalNameError(
+        'Teste başlamak için adınızı ve soyadınızı girmeniz zorunludur.'
+      );
+      setView('start');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    setExternalNameError(null);
     setStudentName(cleanName);
     try {
       window.localStorage.setItem(STORAGE_KEY_STUDENT, cleanName);
@@ -106,10 +168,13 @@ export default function App() {
     );
     setActiveItems(built);
     setAnswers({});
+    setRatings({});
     setCurrentIndex(0);
     setElapsedSec(0);
     setScopeLabel(options.label);
     setHasCompletedSession(false);
+    setSaveStatus({ state: 'idle' });
+    setLastPayload(null);
     setView('quiz');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -149,6 +214,13 @@ export default function App() {
     }));
   };
 
+  const handleSelectRating = (questionId: number, rating: DifficultyRating) => {
+    setRatings((prev) => ({
+      ...prev,
+      [questionId]: rating,
+    }));
+  };
+
   const handleClearAnswer = (questionId: number) => {
     setAnswers((prev) => {
       const next = { ...prev };
@@ -157,37 +229,60 @@ export default function App() {
     });
   };
 
+  const persistSubmission = useCallback(
+    async (payload: QuizSubmissionPayload) => {
+      setSaveStatus({ state: 'saving' });
+      const result = await saveQuizSubmission(payload);
+      if (result.ok) {
+        setSaveStatus({ state: 'saved' });
+        void refreshRemoteHistory();
+      } else if (result.reason === 'not_configured') {
+        setSaveStatus({ state: 'not_configured', message: result.message });
+      } else {
+        setSaveStatus({ state: 'error', message: result.message });
+      }
+    },
+    [refreshRemoteHistory]
+  );
+
   const handleFinishQuiz = () => {
     const total = activeItems.length;
     let correct = 0;
     let wrong = 0;
     let blank = 0;
 
-    for (const item of activeItems) {
-      const selected = answers[item.question.id];
-      if (selected === undefined) {
+    const responses = activeItems.map((item) => {
+      const q = item.question;
+      const selected = answers[q.id];
+      const isBlank = selected === undefined;
+      const isCorrect = !isBlank && selected === q.correctIndex;
+
+      if (isBlank) {
         blank += 1;
-      } else if (selected === item.question.correctIndex) {
+      } else if (isCorrect) {
         correct += 1;
       } else {
         wrong += 1;
       }
-    }
 
-    const score = total > 0 ? Math.round((correct / total) * 100) : 0;
-    const now = new Date();
-    const formattedDate = now.toLocaleDateString('tr-TR', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
+      return {
+        questionId: q.id,
+        questionCategory: q.category,
+        selectedOptionIndex: isBlank ? null : selected,
+        selectedAnswerText: isBlank ? null : q.options[selected],
+        correctOptionIndex: q.correctIndex,
+        correctAnswerText: q.options[q.correctIndex],
+        isCorrect,
+        difficultyRating: ratings[q.id] ?? 'orta',
+      };
     });
 
-    const newAttempt: SavedAttempt = {
+    const score = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+    const newLocalAttempt: SavedAttempt = {
       id: `${Date.now()}`,
       studentName,
-      completedAt: formattedDate,
+      completedAt: formatDateTime(new Date()),
       score,
       correct,
       wrong,
@@ -195,23 +290,45 @@ export default function App() {
       total,
       durationSec: elapsedSec,
       scopeLabel,
+      source: 'local',
     };
 
-    const updatedHistory = [newAttempt, ...history].slice(0, 20);
-    setHistory(updatedHistory);
+    const updatedLocal = [newLocalAttempt, ...localHistory].slice(0, 20);
+    setLocalHistory(updatedLocal);
     try {
-      window.localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(updatedHistory));
+      window.localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(updatedLocal));
     } catch {
       // Ignore storage quota errors
     }
 
+    const submissionPayload: QuizSubmissionPayload = {
+      studentName,
+      scopeLabel,
+      score,
+      correctCount: correct,
+      wrongCount: wrong,
+      blankCount: blank,
+      totalQuestions: total,
+      durationSec: elapsedSec,
+      responses,
+    };
+
+    setLastPayload(submissionPayload);
     setHasCompletedSession(true);
     setView('results');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    void persistSubmission(submissionPayload);
+  };
+
+  const handleRetrySave = () => {
+    if (lastPayload) {
+      void persistSubmission(lastPayload);
+    }
   };
 
   const handleClearHistory = () => {
-    setHistory([]);
+    setLocalHistory([]);
     try {
       window.localStorage.removeItem(STORAGE_KEY_HISTORY);
     } catch {
@@ -235,6 +352,9 @@ export default function App() {
       handleStartFromCategory('Tümü');
     }
   };
+
+  const displayedHistory = remoteHistory !== null ? remoteHistory : localHistory;
+  const isRemoteHistory = remoteHistory !== null;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
@@ -310,10 +430,13 @@ export default function App() {
         {view === 'start' && (
           <StartScreen
             initialStudentName={studentName}
-            history={history}
+            externalNameError={externalNameError}
+            history={displayedHistory}
+            isRemoteHistory={isRemoteHistory}
             onStart={handleStartFromConfig}
             onClearHistory={handleClearHistory}
             onOpenBank={() => setView('bank')}
+            onClearExternalError={() => setExternalNameError(null)}
           />
         )}
 
@@ -321,10 +444,12 @@ export default function App() {
           <QuizStage
             items={activeItems}
             answers={answers}
+            ratings={ratings}
             currentIndex={currentIndex}
             elapsedSec={elapsedSec}
             studentName={studentName}
             onSelectAnswer={handleSelectAnswer}
+            onSelectRating={handleSelectRating}
             onClearAnswer={handleClearAnswer}
             onNavigate={(idx) => {
               setCurrentIndex(idx);
@@ -338,8 +463,11 @@ export default function App() {
           <ResultsReport
             items={activeItems}
             answers={answers}
+            ratings={ratings}
             studentName={studentName}
             durationSec={elapsedSec}
+            saveStatus={saveStatus}
+            onRetrySave={handleRetrySave}
             onRestartAll={() => setView('start')}
             onRetryMissed={handleRetryMissed}
           />

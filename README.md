@@ -1,45 +1,36 @@
 # Python 10/F Değerlendirme Testi
 
-10/F sınıfı soru toplama tablosundaki 33 Python sorusunun tek tek çözülebileceği ve test sonunda doğru, yanlış ve boş yanıtların ayrıntılı olarak gösterildiği web uygulaması.
+10/F sınıfı soru toplama tablosundaki 33 Python sorusunun tek tek çözülebileceği, her soru için **Kolay / Orta / Zor** değerlendirmesi alınabilen ve sonuçların **Supabase** veritabanına kaydedildiği web uygulaması.
 
 ## Özellikler
 
-- **Tek tek soru çözme ekranı:** Soru haritası, süre sayacı, klavye kısayolları (`A–D` / `1–4` ve yön tuşları) ve kod renklendirme.
-- **Konu ve sıra seçenekleri:** Tüm sorular (33) veya konu bazlı (*Döngüler*, *Koşul İfadeleri*, *Temel Girdi/Çıktı ve Operatörler*) seçim, soru ve şık karıştırma.
-- **Test sonu analiz karnesi:** 100 üzerinden puan, doğru/yanlış/boş dağılımı, konu bazlı başarı yüzdeleri, soru bazlı çözüm açıklamaları, yalnızca yanlışları tekrar çözme ve yazdırma desteği.
-- **Soru havuzu görünümü:** Öğretmen ve öğrenciler için cevapları açıp kapatarak tüm soruları inceleme imkânı.
+- **Zorunlu öğrenci adı girişi:** Öğrenciler ad-soyad girmeden teste başlayamaz.
+- **Tek tek soru çözme ve zorluk oylaması:** Her soruda şık seçimi yanında **Kolay / Orta / Zor** zorluk derecesi seçimi zorunludur.
+- **Test sonu analiz karnesi:** 100 üzerinden puan, doğru/yanlış/boş dağılımı, konu bazlı başarı yüzdeleri, soru bazlı çözüm açıklamaları, zorluk değerlendirme özeti ve yazdırma desteği.
+- **Supabase veritabanı kaydı:** Öğrenci adı, toplam puan, doğru/yanlış/boş sayıları, süre, her soruya verilen cevap ve zorluk değerlendirmesi `quiz_attempts` ve `question_responses` tablolarına kaydedilir.
+
+## Supabase Kurulumu
+
+1. [supabase.com](https://supabase.com) üzerinde yeni bir proje oluşturun.
+2. **SQL Editor** ekranını açın ve bu projedeki [`supabase/schema.sql`](supabase/schema.sql) dosyasının içeriğini yapıştırıp **Run** butonuna basın.
+   - Bu komut `quiz_attempts` ve `question_responses` tablolarını, veri doğrulama kurallarını ve Row Level Security (RLS) politikalarını oluşturur.
+3. **Project Settings → API** bölümünden şu iki değeri kopyalayın:
+   - `Project URL` → `VITE_SUPABASE_URL`
+   - `anon public` key → `VITE_SUPABASE_ANON_KEY`
 
 ## Yerel Geliştirme
+
+`.env.example` dosyasını `.env` olarak kopyalayıp Supabase bilgilerinizi girin, ardından çalıştırın:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Üretim derlemesi için:
-
-```bash
-npm run build
-npm run preview
-```
-
 ## GitHub Üzerinden Vercel'de Yayınlama
 
-Proje doğrudan Vercel üzerinde statik Vite uygulaması olarak yayınlanacak şekilde (`vercel.json` dâhil) yapılandırılmıştır. Ek ortam değişkeni (API anahtarı veya veritabanı) gerektirmez.
-
-1. Projeyi GitHub deponuza gönderin:
-   ```bash
-   git init
-   git add .
-   git commit -m "Python 10/F sınav uygulaması"
-   git branch -M main
-   git remote add origin https://github.com/KULLANICI_ADINIZ/DEPO_ADINIZ.git
-   git push -u origin main
-   ```
-2. [vercel.com](https://vercel.com) adresinde GitHub hesabınızla oturum açın ve **Add New → Project** seçeneğine tıklayın.
-3. GitHub deponuzu seçip **Import** butonuna basın.
-4. Vercel, `vercel.json` dosyasını otomatik olarak algılayacaktır:
-   - **Framework Preset:** Vite
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-5. **Deploy** butonuna tıklayın; birkaç saniye içinde öğrencilerle paylaşabileceğiniz canlı URL oluşturulur.
+1. Değişiklikleri GitHub deponuza gönderin.
+2. Vercel projenizde **Settings → Environment Variables** bölümüne şu iki değişkeni ekleyin:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+3. **Deployments** ekranından yeniden dağıtım (**Redeploy**) yapın.

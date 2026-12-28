@@ -128,7 +128,7 @@ export function StartScreen({
             className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 leading-tight mb-3"
             style={{ textWrap: 'balance' }}
           >
-            10/F Python Değerlendirme Testi
+            10/B Python Değerlendirme Testi
           </h1>
 
           <p className="text-slate-600 text-[15px] sm:text-base leading-relaxed max-w-2xl mb-8">
@@ -156,7 +156,7 @@ export function StartScreen({
                 aria-describedby={nameError ? 'student-name-error' : 'student-name-hint'}
                 value={studentName}
                 onChange={(e) => handleNameChange(e.target.value)}
-                placeholder="Örn: Ali Yılmaz — 10/F"
+                placeholder="Örn: Ali Yılmaz — 10/B"
                 maxLength={80}
                 className={`w-full rounded-lg border bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-colors ${
                   nameError

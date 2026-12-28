@@ -367,7 +367,7 @@ export default function App() {
             onClick={() => setView('start')}
             className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer hover:text-sky-800 transition-colors"
           >
-            Python 10/F Sınavı
+            Python 10/B Sınavı
           </button>
 
           {/* Zone 2: Clean Single-Line Nav Links */}
@@ -481,8 +481,8 @@ export default function App() {
       {/* Quiet Footer */}
       <footer className="border-t border-slate-200 bg-white mt-12 no-print">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <span>Python 10/F Öğrenci Soru Toplama Formu Değerlendirme Testi</span>
-          <span className="tabular-nums">33 Soru · Döngüler, Koşullar ve Temel Python</span>
+          <span>Python 10/B Öğrenci Soru Toplama Formu Değerlendirme Testi</span>
+          <span className="tabular-nums">33 Soru · Koşullar, Döngüler ve Temel Bilişim</span>
         </div>
       </footer>
     </div>

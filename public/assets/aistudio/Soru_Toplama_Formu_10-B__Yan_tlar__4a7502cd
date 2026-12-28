@@ -1,0 +1,262 @@
+Zaman damgası,Gönderen Kişiler,1. Gönderdiğin Soru:,2. Gönderdiğin Soru:,3. Gönderdiğin Soru:
+28.12.2026 10:59:16,zeynep gülen 10-b 1248,bilgisayarın  temel donanım  birimleri nelerdir? 3 tane örnek veriniz.,yazılım nedir? yazılım türlerinden  iki tanesini yazınız.,internet güvenligi nedir? internette  güvenli kalmak için nelere dikkat etmeliyiz?
+28.12.2026 10:59:53,caner koçer,"sipariş ücreti 1000 tl den büyükse kargo ücretsiz eğer 500-1000 arası ise kargo ücreti 50 tl 0-500 arası ise 100 tl olarak if elif else kullanarak cevabı yazınız
+
+ucret=int(input('ücreti giriniz'))
+if ucret > 1000:
+    kargo_ucreti = 0
+elif ucret >= 500:
+    kargo_ucreti = 50
+elif ucret > 0:
+    kargo_ucreti = 100
+else:
+    print(""Geçersiz sipariş tutarı girdiniz."")
+    exit()
+
+toplam_tutar = ucret + kargo_ucreti
+
+if kargo_ucreti == 0:
+    print(""Kargo ücretsiz! Toplam tutar:"", toplam_tutar, ""TL"")
+else:
+    print(""Kargo ücreti:"", kargo_ucreti, ""TL"")
+    print(""Toplam tutar:"", toplam_tutar, ""TL"")
+","kullanıcının girdiği yaşa göre bilet fiyatı belirlenecek yaş 18 den küçükse 30 tl 18-50 arası 80 tl 50 üstü 50 tl olarak if elif else kullanarak yapınız
+
+yas=int(input('yaşınızı giriniz'))
+if yas>0 and yas<18:
+    print('genç ücreti 30 tl')
+elif yas>18 and yas<50:
+    print('yetişkin ücreti 80 tl')
+elif yas>50 and yas<200:
+    print('yaşlı ücreti 50 tl')
+else:
+    print('hatalı giriniz')","ekrana 10 kere ismini  yazan programın kodunu while döngüsüne göre yapınız
+
+k+=1k=0
+while k<10:
+    print('berat')"
+28.12.2026 11:00:09,sevın belınay,"GIRILEN IKI SAYININ CARPIMINI EKRANA YAZAN PROGAMAN KODUNU YAZINIZ 
+sayi1=input(""birinci sayıyı giriniz "")
+sayi2=input(""ikinci sayıyı giriniz"")
+carpim=int(sayi1)*int(sayi2)
+print(carpim)
+gırelen ıkı sayının toplamı farkını carpımını ve bolumu ve
+gırılen ıki sınav notunu ve ıkı sozlu notunu  ortalaması bulan porgamın kodunu yazınız
+cevap:","kullancını gırdıgı sıcaklık derecesıne  gore ekranda hava sogukhava ılık,hava sıcak yazan progmanın kodu 
+derece=int(input(""sıcaklık derecesini giriniz""))
+if derece<0:
+   print(""hava soguk"")
+if derece >0 and derece<20:
+    print(""hava ılık "")
+if derece > 20 : 
+    print (""hava sıcak"")
+kullanıcının girdigi ortalamayı göre ekranda kaldıgı,düz geçti,teşşekür aldı,takdir aldı,yazan programın kodunu yazınız
+ortalama=int(input)(""aldıgı puanı giriniz"")
+if ortalama<30:
+   print (""kaldı"")
+if ortalama >50 and ortalama <70:
+   prınt(""duz gecti"")
+if ortalama >50
+cevap:","donguler
+metınsel ifadenın karakterlerinın for dongusu ıle tek tek ekrana yazma 
+""""""for harfler  in ""şevin belinay"":
+    print(harfler)""""""
+for dongusu ıle bırden ona kadar tek sayıları ekranı yazma 
+""""""))for k in ""13579"":
+    print(int(k))""""""
+for dongusu ile bırden ona kadar cıft sayı kullanma 
+""""""for k in ""2468"":
+    print(int(k))""""""
+FOR DONGUSU range foksıyonu ıle kullanımı
+""""""for k in range(10):
+    print(k)
+for kan in range(1,10):
+    print (k)
+for k in range(1,10,1):
+    print(k)"""""""
+28.12.2026 11:01:39,Hayrunnisa Aksu/ Helin ,"k=0 
+toplam=0
+while k<5:
+    k+=1
+    sayi=....... (input(""sayi giriniz""))
+    toplam+=sayi
+print(toplam)
+
+soru: boş bırakılan yere ne gelir
+cevap: int","yas=int(input(""yasinizi giriniz""))
+if yas>=18:
+    ..........(""ehliyet alabilirsin"")
+else:
+    print(""ehliyet alamazsin"")
+
+soru: boş bırakılan yere ne gelir
+cevap: print ","sinav1=input(""1 sinavi giriniz"")
+sinav2=input(""2 sinavi giriniz"")
+sözlü1=input(""1 sözlü giriniz"")
+sözlü2=input(""2 sözlü giriniz"")
+..........=int(sinav1)+int(sinav2)+int(sözlü1)+int(sözlü2)
+print(toplam/4)
+
+soru: boş bırakılan yere ne gelir
+cevap: toplam
+"
+28.12.2026 11:03:10,furkan yunus,"for k in ...............(2,100,2):
+    #print(k)
+
+Boş Bırakılan yere cevabı yazınız:range
+Ne yapıyor:1den 100e kadar çift sayıları ekrana yazıyor.","simdiki_yil=input('simdiki yili giriniz')
+dogum_yili=..............('dogum yilini giriniz')
+yas=int(simdiki_yil)-int(dogum_yili)
+print(yas)
+
+Boş Bırakılan yere cevabı yazınız:input
+Ne yapıyor:kullanıcının girdiği doğum yılına göre yaşını hesaplayıp ekrana yazan programın kodunu yazıyor.","yas=int(input(""yaşınızı giriniz""))
+...  yas>=18:
+    print(""ehliyet alabilirsin"")
+else:
+    print(""ehliyet alamazsın"")
+
+Boş Bırakılan yere cevabı yazınız:if
+Ne Yapıyor:kullanıcın girdiği yaş bilgisine göre ehliyet alabilir veya alamaz ekrana yazan programın kodu yazıyor."
+28.12.2026 11:04:33,Kübra ve şevval,"""""""for k in..............(10):
+    print (k)
+for k in............. (1,10):
+    print (k)
+for k in............(1,10,1):
+    print (k)""""""
+
+soru: verilen boşluğa ne yazılmalı?
+cevap:range","if yaş<18:
+   print(""çocuk"")
+if yaş>17 and yaş<25:
+   print(""genç"")
+if yaş>24 and yaş<50:
+   print(""yetişkin"")
+if yaş>50:
+   print(""yaşlı"")""""""
+
+soru:bu kod ne işe yarıyor?
+cevap:yaş sayısına göre çocuk yada yetiştik olduğunu belirtme","""""""yas=int(input(""yasınızı giriniz""))
+if yas>=18:
+   print(""ehliyet alabilirsin"")
+else:
+   print (""ehliyet alamazsın"")""""""
+
+soru:bu kod ne işe yarıyor?
+cevap:yaş sayısına göre ehliyeti alıp almamayı belirtme"
+28.12.2026 11:04:43,NİSA SUDEM 10/B,"for k in .........(1,100,2):
+    print(k)
+ 
+Soru:Boşluğa ne gelmelidir?
+cevap:""RANGE""","k=2
+while k<100:
+    print(k)
+    k+=2
+Soru:Bu kodun yazılma amacı nedir?
+cevap:1 ile 100 arası çift sayıları ekrana yazma ","yas=int(input(""yaşınızı giriniz""))
+if yas>=18:
+   print(""ehiyet alabilirsin"")
+else:
+   print(""ehliyet alamazsın"")
+Soru:Bu kodun kullanılma amacı ne?
+cevap:kullanıcın girdiği yaş bilgisine göre ehliyet alabilir veya alamaz ekrana yazan programın kodu"
+28.12.2026 11:05:13,yusuf,"ucret=int(input(""ücreti giriniz""))
+if ucret>1000:
+    print(""ücretsiz kargo ücreti"")
+elif ucret>=500 and ucret<=1000:
+    print(""50 tl"")
+elif ucret>0 and ucret<500:
+    print(""kargo ücreti 100 tl"")
+    
+sipariş ücreti 100 tl ise kargo ücreti ne kadardır?
+cevap:100tl","parola=int(input(""parolanızı giriniz""))
+#if parola==4232:
+    #print(""başarılı"")
+#else:
+    #print(""başarısız"")
+parola 2345 diye girilirse ekrana ne yansır? 
+cevap:başarısız parola",".................(""merhaba dünya"")
+boşluğa hangi komut gelirse ekrana merhaba dünya yazılır
+cevap:print
+"
+28.12.2026 11:06:21,ufuk ikisivri,"if ortalama<50:
+   print(""kaldı"")
+if ortalama>50 and ortalama<70:
+    print(""düz geçti"")
+if ortalama>70 and ortalama<85:
+    print(""tesekkür aldı"")
+if ortalama>85:
+   print(""takdir aldı"")
+
+72 alan bir öğrencinin belgesi ne olur ne olur ?
+cevap: teşekkür aldı","if yaş>0 and yaş<18:
+    print(""çocuk"")
+if yaş>=18 and yaş<=28:
+    print(""genç"")
+if yaş<=28 and yaş<=50:
+    print(""yetiskin"")
+if yaş>50:
+    print(""yaşlı"")
+
+29 yaşında olan bir kişi hangi katagoriye girer?
+cevap: yetişkin","if parola==3360:
+    print(""başarılı"")
+else:
+    print(""başarısız"")
+
+3535 şifresini giren biri ekran da ne olrak yazar?
+cevap: başarısız "
+28.12.2026 11:06:27,ECRİN ÖZEN - AZRA ALTEK,"""""""parola=int(input(""parolayı giriniz""))
+if parola==1234:
+    print(""parola doğru"")
+.......
+    print(""parola yanlış"")""""""
+
+Yukaradaki boşluğa ne gelir ve bu kod ne işe yarar?
+CEVAP:Boşluğa ""else"" gelir ve parolayı dogru gırersek basarılı yanlıs ise parola yanlıs denmesi icindir.
+","sifre = input(""Parolanızı girin: "")
+if sifre == ""1234"":
+    print(""Giriş Başarılı"")
+else:
+    print(""Hatalı"")
+ 
+A] Hatalı giriş
+B] giriş başarılı
+C] 1234","ucret = int(input(""Sipariş ücretini giriniz: ""))
+if ucret > 500:
+    print(""kargo ücreti 50 tl"")
+elif ucret > 1000:
+    print(""kargo ücretsiz"")
+elif ucret > 0 and ucret < 500:
+    print(""kargo ücreti 100 tl"")
+else:
+    print(""hatalı giriş"")
+
+Kullanıcı ekrana 1200 yazarsa ne olur?
+CEVAP: kargo ücreti 50 tl (İlk satırdaki 1200 > 500 şartı doğru çıktığı için python alt satırdaki 1000 kontrolüne hiç bakmaz.)"
+28.12.2026 11:09:15,ecrin nur elifsu,"ortalama=int(input(""not ortalamasını giriniz""))
+if ortalama<50:
+    print(""kaldı"")
+if ortalama>50 and ortalama<70:
+    print(""düz geçti"")
+if ortalama>70 and ortalama<85:
+    print(""teşekkür aldı"")
+if ortalama>85:
+    print(""takdir aldı"")
+
+yukarıda kullanıcının girdiği ortalamaya göre ekranda kaldı,düz geçti,teşekkür aldı,taktir aldı yazan programın kodunu yazınız
+CEVAP:kullanıcı eğer 50nin altında aldıysa kalır 70se tesekkür 85 ise takdir alır","yas=int(input(""yaşınızı giriniz""))
+if yas>=18:
+    print(""ehliyet alabilirsin"")
+else:
+    print(""ehliyet alamazsın"")
+soru:bu kodun kullanılma amacı nedir?
+cevap:kullanıcının girdiği yaş bilgisine göre ehliyet alabilir veya alamaz ekrana yazan programın kodu","derece=int(input(""sıcaklık derecesi giriniz""))
+if derece<0:
+    print(""hava soğuk"")
+if de print(rece>0 and derece<20:
+   ""hava ılık"")
+if derece>20:
+  ........(""hava sıcak"")
+soru:boşluga ne gelmelidir
+cevap:print"

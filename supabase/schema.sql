@@ -37,6 +37,11 @@ create index if not exists idx_question_responses_attempt_id
 create index if not exists idx_question_responses_question_id
   on public.question_responses (question_id);
 
+-- Tablo yetkileri (anon ve authenticated roller için yalnızca SELECT ve INSERT)
+grant usage on schema public to anon, authenticated;
+grant select, insert on table public.quiz_attempts to anon, authenticated;
+grant select, insert on table public.question_responses to anon, authenticated;
+
 -- Row Level Security (RLS) Politikaları
 alter table public.quiz_attempts enable row level security;
 alter table public.question_responses enable row level security;
@@ -76,3 +81,6 @@ create policy "Allow anonymous read on question_responses"
   for select
   to anon, authenticated
   using (true);
+
+-- PostgREST şema önbelleğini yenile
+notify pgrst, 'reload schema';

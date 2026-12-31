@@ -57,13 +57,19 @@ function loadStudentName(): string {
 function loadSelectedClass(): ClassId {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY_CLASS);
-    if (saved === '10/D' || saved === '10/G' || saved === '10/F' || saved === '10/B') {
+    if (
+      saved === '10/A' ||
+      saved === '10/D' ||
+      saved === '10/G' ||
+      saved === '10/F' ||
+      saved === '10/B'
+    ) {
       return saved;
     }
   } catch {
     // Ignore storage errors
   }
-  return '10/D';
+  return '10/A';
 }
 
 function isAdminPath(): boolean {
@@ -83,7 +89,7 @@ export default function App() {
   const [ratings, setRatings] = useState<Record<number, DifficultyRating>>({});
   const [currentIndex, setCurrentIndex] = useState(0);
   const [elapsedSec, setElapsedSec] = useState(0);
-  const [scopeLabel, setScopeLabel] = useState('10/D · Tüm Sorular');
+  const [scopeLabel, setScopeLabel] = useState('10/A · Tüm Sorular');
   const [hasCompletedSession, setHasCompletedSession] = useState(false);
 
   const [saveStatus, setSaveStatus] = useState<SaveStatus>({ state: 'idle' });
@@ -453,7 +459,7 @@ export default function App() {
       {/* Quiet Footer with Discreet Teacher Access */}
       <footer className="border-t border-slate-200 bg-white mt-12 no-print">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <span>Python 10/B, 10/D, 10/F &amp; 10/G Öğrenci Değerlendirme Platformu</span>
+          <span>Python 10/A, 10/B, 10/D, 10/F &amp; 10/G Öğrenci Değerlendirme Platformu</span>
           <div className="flex items-center gap-3">
             <span className="tabular-nums">
               {CLASS_LIST.length} Sınıf ·{' '}

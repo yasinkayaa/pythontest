@@ -1,10 +1,10 @@
-# Python 10/B, 10/D, 10/F & 10/G Değerlendirme Platformu
+# Python 10/A, 10/B, 10/D, 10/F & 10/G Değerlendirme Platformu
 
-10/D (24 soru), 10/G (36 soru), 10/B (33 soru) ve 10/F (33 soru) sınıflarının soru toplama tablolarındaki soruların tek tek çözülebileceği, her soru için **Kolay / Orta / Zor** değerlendirmesi alınabilen, sonuçların **Supabase** veritabanına kaydedildiği ve yalnızca yetkili öğretmenin erişebildiği **Yönetici Paneli** içeren web uygulaması.
+10/A (24 soru), 10/D (24 soru), 10/G (36 soru), 10/B (33 soru) ve 10/F (33 soru) sınıflarının soru toplama tablolarındaki soruların tek tek çözülebileceği, her soru için **Kolay / Orta / Zor** değerlendirmesi alınabilen, sonuçların **Supabase** veritabanına kaydedildiği ve yalnızca yetkili öğretmenin erişebildiği **Yönetici Paneli** içeren web uygulaması.
 
 ## Özellikler
 
-- **Çoklu sınıf desteği:** 10/D (24 soru), 10/G (36 soru), 10/B (33 soru) ve 10/F (33 soru) sınıfları için ayrı soru havuzları.
+- **Çoklu sınıf desteği:** 10/A (24 soru), 10/D (24 soru), 10/G (36 soru), 10/B (33 soru) ve 10/F (33 soru) sınıfları için ayrı soru havuzları.
 - **Zorunlu öğrenci adı ve zorluk oylaması:** Öğrenciler ad-soyad girmeden başlayamaz ve her soruyu **Kolay / Orta / Zor** olarak değerlendirir.
 - **Korumalı Yönetici Paneli (`/yonetici`):** Yalnızca Supabase Authentication ile oluşturulan öğretmen hesabıyla giriş yapılarak sınıf durumları, öğrenci sonuçları ve soru bazlı doğruluk/zorluk analizleri görüntülenebilir.
 

@@ -1,0 +1,185 @@
+Zaman damgası,Gönderen Kişiler,1. Gönderdiğin Soru:,2. Gönderdiğin Soru:,3. Gönderdiğin Soru:
+31.12.2026 12:58:04,elifonur,"kullanıcın girdiği parolaya göre parola 1234 e eşitse doğru değilse yanlış ekrana yazan programın kodu nedir?
+
+cevap:parola=(input('parolayı giriniz'))
+if parola=='123on4':
+    print('doğru')
+else:
+    print('yanlış')","kullanıcının girdiği yaşa göre oy kullanabilir ya da kullanamaz ekrana yazan programda boş bırakılan yeri doldurunuz
+
+cevap:yas=int(input('yaşınızı giriniz'))
+if yas>=18:
+    print('.........')
+else:
+    print('oy kullanamaz')","kullanıcın girdiği parolaya göre parola 1234 e eşitse doğru değilse yanlış ekrana yazan programın kodu nedir?
+
+cevap:parola=(input('parolayı giriniz'))
+if parola=='123on4':
+    print('doğru')
+else:
+    print('yanlış')"
+31.12.2026 12:58:48,ASYA eda dağhan ,"sipariş_tutarı=int(input('sipariş tutarını giriniz'))
+if sipariş_tutarı<=500:
+    print('kargo ücreti 120tl')
+elif sipariş_tutarı>=500:
+    ..............('kargo ücreti 60tl')
+if sipariş_tutarı>1000:
+    print('kargo ücreti 0')
+
+
+yukarıda boş bırakılan yere ne yazılması gerekir?
+
+cevap:print","veri türlerini yazınız?
+
+cevap:
+1.Sayısal veri
+2.Metinsel veri
+3.Mantıksal veri
+4.Sıralama verisi
+5.Küme veri türü 
+6.Sözlük veri türü","a:5
+b:15
+a+b işlemin sonucu yazınız.
+
+cevap:20"
+31.12.2026 12:59:21,Zephyr,"#soru: 1 ile 100 arası çift sayıları ekrana yazma
+
+
+cevap:for k in range (2,100,2):
+    print (k)","for k in (........)(1,100,2):
+    print (k)
+
+boş bırakılan yere ne gelmeli?
+
+cevap:range","#1 ile 100 arası tüm sayıların ekrana yazdırın 
+
+cevap:k = 0
+while k<= 100 :
+    print (k)
+    k += 1 "
+31.12.2026 13:00:50,Onur Alp Bay,"#kullanıcının girdiği iki sayının toplamını ekrana yazan programın kodunu yazınız : bu sorunun cevabını yazınız.
+cevap: 
+sayi1=input('birinci sayıyı giriniz')
+sayi2=input('ikinci sayıyı giriniz')
+TOPLAM=int(sayi1)+int(sayi2)
+print(TOPLAM)"," Veri Türlerini Yazınız ( En az 3 tane ).
+cevap: 
+1.SAYISAL VERİ
+2.METİNSEL VERİ
+3.MANTIKSAL VERİ
+4.SIRALAMA VERİSİ
+5.KÜME VERİ TÜRÜ 
+6.SÖZLÜK VERİ TÜRÜ","Aritmetiksel Operatörleri Yazınız.
+cevap:
++TOPLAMA
+-çıkarma
+*çarpma
+/virgüllü bölme
+//tam bölme
+%mod alma
+**üs alma"
+31.12.2026 13:01:12,Ada Sağdıç Muhammet Can Deligöz,"'0 girilene kadar girilen bütün sayıları toplayan programın kodu nasıl yazılır?
+
+
+cevap:
+
+'toplam=0
+sayi=int(input('sayı giriniz')) 
+while sayi !=0:
+    toplam+=sayi
+    sayi=int(input('sayıyı giriniz'))
+print(toplam)
+
+
+","doğru parola girilene kadar parola sormaya devam eden programın kodu nasıl yazılır?
+cevap:
+girilen_parola=int(input('parolayı giriniz'))
+while girilen_parola !=34:
+    girilen_parola=int(input('yanlış parola girdiniz tekrar deneyiniz'))
+print(girilen_parola)
+
+","1 ile 100 arası çift sayıları while döngüsü ile ekrana nasıl yazılır? 
+cevap:
+
+''k=2'
+while k<=100:
+    print(k)
+    k+=2
+
+"
+31.12.2026 13:03:32,Nisa Ela ,"1 ile 100 arası 3'ün katlarını ekrana yazan kodu yazınız
+
+
+Cevap=for k in range (3,100,3):
+print(k)","ekrana 100 kere ismini yazan programın kodunu yazınız
+
+Cevap=for k in range (100):
+    print (""nisaela"")","456 ile 210u toplayıp ekrana yazan programın kodunu ekrana yazınız
+
+Cevap= sayi1=input(456)
+sayi2=input(210)
+toplam=int(456)+int(210)
+print(666)"
+31.12.2026 13:04:17,asmin sahra,"1 ile 100 arası çift sayıları while döngüsü ile ekrana yazdırın
+
+
+cevap:k=2
+while k<=100:
+     print(k)
+     k+=2","while k<5:
+    sayi=..........(input('lütfen sayı giriniz'))
+    toplam+=sayi
+    k+=1
+print(toplam)
+
+yukarıdaki kodu tamamlayınız
+
+cevap:int","ekrana 100 kere ismini yazan programın kodunu yazınız
+
+
+cevap:for(k) in range(100):
+    print('sahra')
+"
+31.12.2026 13:04:34,tuana berat divalar,"#kullanıcının girdiği yaşa göre çocuk, genç, yetişkin veya yaşlı ekrana yazan programın kodunu yazınız 
+
+
+
+
+cevap:
+
+
+
+yas=int(input('Yası giriniz'))
+if yas<=12:
+    print('cocuk')
+if yas>=12 and yas<20:
+    print('genç')
+if yas>=30 and yas<=50:
+    print('yetişkin')
+if yas>50:
+    print('yaşlı')","#girilen 5 sayıyı while döngüsü ile toplama
+toplam=0
+k=0
+....... k<5:
+    sayi=int(input('lütfen sayı giriniz'))
+    toplam+=sayi
+    k+=1
+print(toplam)
+   
+
+soru:
+
+noktalı yere ne gelmelidir
+
+
+
+cevap:
+while","1 ile 100 arası çift sayıları while döngüsü ile ekrana yazın
+
+cevap:
+k=2
+while k<=100:
+    print(k)
+    k+=2
+2 4 6 8 10... 
+"

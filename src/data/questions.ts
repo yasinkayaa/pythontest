@@ -1,4 +1,4 @@
-export type ClassId = '10/D' | '10/G' | '10/B' | '10/F';
+export type ClassId = '10/A' | '10/D' | '10/G' | '10/B' | '10/F';
 
 export type QuestionCategory =
   | 'Döngüler'
@@ -26,6 +26,12 @@ export interface ClassMeta {
 }
 
 export const CLASS_LIST: ClassMeta[] = [
+  {
+    id: '10/A',
+    label: '10/A Sınıfı',
+    subtitle: '24 Soru · Döngüler, Koşullar ve Temel Python',
+    categories: ['Döngüler', 'Koşul İfadeleri', 'Temel Girdi/Çıktı ve Operatörler'],
+  },
   {
     id: '10/D',
     label: '10/D Sınıfı',
@@ -1867,7 +1873,359 @@ export const QUESTIONS_10D: QuizQuestion[] = [
   },
 ];
 
+export const QUESTIONS_10A: QuizQuestion[] = [
+  {
+    id: 1,
+    author: 'Elif & Onur',
+    category: 'Koşul İfadeleri',
+    prompt:
+      'Kullanıcının girdiği parola "1234" değerine eşitse "doğru", değilse "yanlış" yazdıran doğru Python kodu hangisidir?',
+    options: [
+      'parola = input("parolayı giriniz")\nif parola == "1234":\n    print("doğru")\nelse:\n    print("yanlış")',
+      'parola = input("parolayı giriniz")\nif parola != "1234":\n    print("doğru")\nelse:\n    print("yanlış")',
+      'parola = print("parolayı giriniz")\nif parola == "1234":\n    input("doğru")',
+      'for parola in range(1234):\n    print("doğru")',
+    ],
+    correctIndex: 0,
+    isCodeOptions: true,
+    explanation:
+      'input() ile metin olarak alınan parola "1234" ile == operatörüyle karşılaştırılır; eşitse "doğru", aksi durumda else bloğunda "yanlış" yazdırılır.',
+  },
+  {
+    id: 2,
+    author: 'Elif & Onur',
+    category: 'Koşul İfadeleri',
+    prompt:
+      'Kullanıcının girdiği yaşa göre oy kullanabilme durumunu yazdıran aşağıdaki kodda boş bırakılan yere hangisi gelmelidir?',
+    code: 'yas = int(input("yaşınızı giriniz"))\nif yas >= 18:\n    print(".........")\nelse:\n    print("oy kullanamaz")',
+    options: ['oy kullanamaz', 'oy kullanabilir', 'yaşınız 18’den küçük', 'hatalı giriş'],
+    correctIndex: 1,
+    explanation:
+      'yas >= 18 koşulu sağlandığında kişi oy kullanma yaşına ulaşmış demektir; bu yüzden if bloğunda "oy kullanabilir" yazdırılmalıdır.',
+  },
+  {
+    id: 3,
+    author: 'Elif & Onur',
+    category: 'Koşul İfadeleri',
+    prompt:
+      'Aşağıdaki parola kontrol kodunda kullanıcı "4321" girerse ekrana ne yazdırılır?',
+    code: 'parola = input("parolayı giriniz")\nif parola == "1234":\n    print("doğru")\nelse:\n    print("yanlış")',
+    options: ['doğru', '1234', 'yanlış', '4321'],
+    correctIndex: 2,
+    explanation:
+      'Girilen "4321" değeri "1234" ile eşleşmediği için if koşulu False olur ve else bloğundaki "yanlış" çıktısı verilir.',
+  },
+  {
+    id: 4,
+    author: 'Asya, Eda, Dağhan',
+    category: 'Koşul İfadeleri',
+    prompt: 'Aşağıdaki kargo ücreti hesaplama kodunda boş bırakılan yere hangi komut gelmelidir?',
+    code: 'siparis_tutari = int(input("sipariş tutarını giriniz"))\nif siparis_tutari <= 500:\n    print("kargo ücreti 120tl")\nelif siparis_tutari <= 1000:\n    ..............("kargo ücreti 60tl")\nelse:\n    print("kargo ücreti 0")',
+    options: ['input', 'int', 'range', 'print'],
+    correctIndex: 3,
+    isCodeOptions: true,
+    explanation:
+      'Koşul sağlandığında "kargo ücreti 60tl" mesajını ekrana yazdırmak için boşluğa print komutu yazılmalıdır.',
+  },
+  {
+    id: 5,
+    author: 'Asya, Eda, Dağhan',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'Python programlama dilindeki temel veri türleri aşağıdaki seçeneklerin hangisinde eksiksiz verilmiştir?',
+    options: [
+      'Sayısal, Metinsel, Mantıksal, Sıralama, Küme ve Sözlük veri türleri',
+      'Sadece tam sayı ve ondalıklı sayı',
+      'if, elif, else, while, for ve range',
+      'Toplama, Çıkarma, Çarpma, Bölme, Mod ve Üs alma',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Python’da temel veri türleri Sayısal, Metinsel, Mantıksal, Sıralama, Küme ve Sözlük olmak üzere 6 grupta incelenir.',
+  },
+  {
+    id: 6,
+    author: 'Asya, Eda, Dağhan',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt: 'Aşağıdaki Python kodunun ekrana yazdırdığı sonuç kaçtır?',
+    code: 'a = 5\nb = 15\nprint(a + b)',
+    options: ['515', '20', '10', '75'],
+    correctIndex: 1,
+    explanation:
+      'a = 5 ve b = 15 sayısal değerleri toplandığında 5 + 15 = 20 sonucu elde edilir.',
+  },
+  {
+    id: 7,
+    author: 'Zephyr',
+    category: 'Döngüler',
+    prompt:
+      '1 ile 100 arasındaki çift sayıları for döngüsü ile ekrana yazdıran kod hangisidir?',
+    options: [
+      'for k in range(1, 100, 2):\n    print(k)',
+      'for k in range(2, 2, 100):\n    print(k)',
+      'for k in range(2, 100, 2):\n    print(k)',
+      'for k in range(100, 2, 2):\n    print(k)',
+    ],
+    correctIndex: 2,
+    isCodeOptions: true,
+    explanation:
+      'range(2, 100, 2) ifadesi 2’den başlayıp 2’şer artarak 100’den küçük tüm çift sayıları üretir ve ekrana yazar.',
+  },
+  {
+    id: 8,
+    author: 'Zephyr',
+    category: 'Döngüler',
+    prompt: 'Aşağıdaki for döngüsünde boş bırakılan yere hangi fonksiyon gelmelidir?',
+    code: 'for k in ........(1, 100, 2):\n    print(k)',
+    options: ['print', 'input', 'while', 'range'],
+    correctIndex: 3,
+    isCodeOptions: true,
+    explanation:
+      'for döngüsünde belirli başlangıç, bitiş ve adım değeriyle sayı dizisi oluşturmak için range() fonksiyonu kullanılır.',
+  },
+  {
+    id: 9,
+    author: 'Zephyr',
+    category: 'Döngüler',
+    prompt:
+      '0’dan 100’e kadar (100 dahil) tüm sayıları while döngüsü ile ekrana yazdıran doğru Python kodu hangisidir?',
+    options: [
+      'k = 0\nwhile k <= 100:\n    print(k)\n    k += 1',
+      'k = 0\nwhile k >= 100:\n    print(k)\n    k += 1',
+      'k = 0\nwhile k <= 100:\n    print(k)',
+      'k = 100\nwhile k <= 0:\n    print(k)\n    k += 1',
+    ],
+    correctIndex: 0,
+    isCodeOptions: true,
+    explanation:
+      'k = 0 ile başlayıp k <= 100 koşulu sürdükçe k ekrana yazdırılır ve her turda k += 1 ile 1 artırılır.',
+  },
+  {
+    id: 10,
+    author: 'Onur Alp Bay',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'Kullanıcının girdiği iki sayının toplamını ekrana yazdıran doğru Python kodu hangisidir?',
+    options: [
+      'sayi1 = input("birinci sayıyı giriniz")\nsayi2 = input("ikinci sayıyı giriniz")\ntoplam = sayi1 + sayi2\nprint(toplam)',
+      'sayi1 = input("birinci sayıyı giriniz")\nsayi2 = input("ikinci sayıyı giriniz")\ntoplam = int(sayi1) + int(sayi2)\nprint(toplam)',
+      'sayi1 = input("birinci sayıyı giriniz")\nsayi2 = input("ikinci sayıyı giriniz")\ntoplam = int(sayi1) * int(sayi2)\nprint(toplam)',
+      'sayi1 = print("birinci sayıyı giriniz")\nsayi2 = print("ikinci sayıyı giriniz")\ninput(sayi1 + sayi2)',
+    ],
+    correctIndex: 1,
+    isCodeOptions: true,
+    explanation:
+      'input() ile metin olarak alınan değerler int() ile tam sayıya dönüştürülüp toplandıktan sonra print() ile ekrana yazdırılır.',
+  },
+  {
+    id: 11,
+    author: 'Onur Alp Bay',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'Aşağıdaki seçeneklerden hangisinde Python’daki temel veri türlerinden 3 tanesi doğru olarak bir arada verilmiştir?',
+    options: [
+      'print, input, range',
+      'while, for, if',
+      'Sayısal veri, Metinsel veri, Mantıksal veri',
+      'Toplama, Mod alma, Üs alma',
+    ],
+    correctIndex: 2,
+    explanation:
+      'Sayısal (int/float), Metinsel (str) ve Mantıksal (bool) veriler Python’ın temel veri türlerindendir.',
+  },
+  {
+    id: 12,
+    author: 'Onur Alp Bay',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'Python’daki aritmetiksel operatörlerden //, % ve ** sırasıyla hangi işlemleri yapar?',
+    options: [
+      'Virgüllü bölme, çarpma, toplama',
+      'Üs alma, tam bölme, mod alma',
+      'Çıkarma, yüzde hesaplama, iki kez çarpma',
+      'Tam bölme, mod alma (kalan), üs alma',
+    ],
+    correctIndex: 3,
+    explanation:
+      'Python’da // tam bölme, % bölümden kalanı bulma (mod alma) ve ** üs alma işlemlerini gerçekleştirir.',
+  },
+  {
+    id: 13,
+    author: 'Ada Sağdıç, Muhammet Can Deligöz',
+    category: 'Döngüler',
+    prompt:
+      '0 girilene kadar klavyeden girilen bütün sayıları toplayıp ekrana yazdıran doğru Python kodu hangisidir?',
+    options: [
+      'toplam = 0\nsayi = int(input("sayı giriniz"))\nwhile sayi != 0:\n    toplam += sayi\n    sayi = int(input("sayıyı giriniz"))\nprint(toplam)',
+      'toplam = 0\nsayi = int(input("sayı giriniz"))\nwhile sayi == 0:\n    toplam += sayi\nprint(toplam)',
+      'for k in range(0, 10):\n    print(k)',
+      'toplam = 0\nsayi = int(input("sayı giriniz"))\nif sayi != 0:\n    print(sayi)',
+    ],
+    correctIndex: 0,
+    isCodeOptions: true,
+    explanation:
+      'while sayi != 0 döngüsü kullanıcı 0 girene kadar her yeni sayıyı toplam değişkenine ekler ve döngü bitince toplamı ekrana yazar.',
+  },
+  {
+    id: 14,
+    author: 'Ada Sağdıç, Muhammet Can Deligöz',
+    category: 'Döngüler',
+    prompt:
+      'Doğru parola (34) girilene kadar kullanıcıya tekrar parola sormaya devam eden doğru Python kodu hangisidir?',
+    options: [
+      'girilen_parola = int(input("parolayı giriniz"))\nwhile girilen_parola == 34:\n    girilen_parola = int(input("yanlış parola girdiniz tekrar deneyiniz"))\nprint(girilen_parola)',
+      'girilen_parola = int(input("parolayı giriniz"))\nwhile girilen_parola != 34:\n    girilen_parola = int(input("yanlış parola girdiniz tekrar deneyiniz"))\nprint(girilen_parola)',
+      'girilen_parola = int(input("parolayı giriniz"))\nif girilen_parola != 34:\n    print(34)',
+      'for girilen_parola in range(34):\n    print("yanlış parola")',
+    ],
+    correctIndex: 1,
+    isCodeOptions: true,
+    explanation:
+      'girilen_parola != 34 koşulu parola yanlış olduğu sürece kullanıcıdan tekrar parola ister; 34 girilince döngü sonlanır.',
+  },
+  {
+    id: 15,
+    author: 'Ada Sağdıç, Muhammet Can Deligöz',
+    category: 'Döngüler',
+    prompt:
+      '1 ile 100 arasındaki çift sayıları (100 dahil) while döngüsü ile ekrana yazdıran doğru Python kodu hangisidir?',
+    options: [
+      'k = 1\nwhile k <= 100:\n    print(k)\n    k += 2',
+      'k = 2\nwhile k >= 100:\n    print(k)\n    k += 2',
+      'k = 2\nwhile k <= 100:\n    print(k)\n    k += 2',
+      'k = 2\nwhile k <= 100:\n    print(k)\n    k += 1',
+    ],
+    correctIndex: 2,
+    isCodeOptions: true,
+    explanation:
+      'k = 2 başlangıç değeri ve k += 2 artışı ile k <= 100 koşulu altında 2’den 100’e kadar tüm çift sayılar yazdırılır.',
+  },
+  {
+    id: 16,
+    author: 'Nisa Ela',
+    category: 'Döngüler',
+    prompt:
+      '1 ile 100 arasındaki 3’ün katlarını ekrana yazdıran doğru for döngüsü hangisidir?',
+    options: [
+      'for k in range(3, 3, 100):\n    print(k)',
+      'for k in range(1, 100, 3):\n    print(k)',
+      'for k in range(1, 100, 1):\n    print(k)',
+      'for k in range(3, 100, 3):\n    print(k)',
+    ],
+    correctIndex: 3,
+    isCodeOptions: true,
+    explanation:
+      'range(3, 100, 3) 3’ten başlayarak 3’er artar ve 3, 6, 9, ..., 99 şeklinde 1 ile 100 arasındaki tüm 3’ün katlarını yazdırır.',
+  },
+  {
+    id: 17,
+    author: 'Nisa Ela',
+    category: 'Döngüler',
+    prompt: 'Ekrana 100 kere "nisaela" yazdıran doğru Python kodu hangisidir?',
+    options: [
+      'for k in range(100):\n    print("nisaela")',
+      'for k in range(10):\n    print("nisaela")',
+      'if k == 100:\n    print("nisaela")',
+      'while True:\n    print("nisaela")',
+    ],
+    correctIndex: 0,
+    isCodeOptions: true,
+    explanation:
+      'range(100) 0’dan 99’a kadar toplam 100 değer üretir; bu nedenle print("nisaela") satırı tam 100 kez çalışır.',
+  },
+  {
+    id: 18,
+    author: 'Nisa Ela',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      '456 ile 210 sayılarını toplayıp ekrana yazdıran aşağıdaki kodun çıktısı nedir?',
+    code: 'sayi1 = "456"\nsayi2 = "210"\ntoplam = int(sayi1) + int(sayi2)\nprint(toplam)',
+    options: ['456210', '666', '246', '656'],
+    correctIndex: 1,
+    explanation:
+      'int("456") + int("210") işlemi 456 + 210 = 666 sonucunu verir ve ekrana 666 yazdırılır.',
+  },
+  {
+    id: 19,
+    author: 'Asmin, Sahra',
+    category: 'Döngüler',
+    prompt: 'Aşağıdaki while döngüsü ekrana hangi sayıları yazdırır?',
+    code: 'k = 2\nwhile k <= 100:\n    print(k)\n    k += 2',
+    options: [
+      '1’den 100’e kadar tüm tek sayıları',
+      '1’den 100’e kadar tüm sayıları birer birer',
+      '2’den 100’e kadar (100 dahil) olan çift sayıları',
+      'Sadece 2 ve 100 sayılarını',
+    ],
+    correctIndex: 2,
+    explanation:
+      '2’den başlayıp her adımda 2 artarak 100’e kadar (<= 100 olduğu için 100 dahil) tüm çift sayılar ekrana yazdırılır.',
+  },
+  {
+    id: 20,
+    author: 'Asmin, Sahra',
+    category: 'Döngüler',
+    prompt:
+      'Kullanıcıdan alınan sayıları tam sayıya çevirip toplayan bu döngüde boşluğa hangi fonksiyon gelmelidir?',
+    code: 'toplam = 0\nk = 0\nwhile k < 5:\n    sayi = ..........(input("lütfen sayı giriniz"))\n    toplam += sayi\n    k += 1\nprint(toplam)',
+    options: ['print', 'range', 'while', 'int'],
+    correctIndex: 3,
+    isCodeOptions: true,
+    explanation:
+      'input() ile gelen metin değerinin sayısal toplama işlemine girebilmesi için int() ile tam sayıya dönüştürülmesi gerekir.',
+  },
+  {
+    id: 21,
+    author: 'Asmin, Sahra',
+    category: 'Döngüler',
+    prompt:
+      'Ekrana tam 100 kere "sahra" yazdırmak için range parantezinin içine hangi sayı yazılmalıdır?',
+    code: 'for k in range(.....):\n    print("sahra")',
+    options: ['100', '10', '99', '1'],
+    correctIndex: 0,
+    explanation:
+      'range(100) ifadesi 0’dan 99’a kadar tam 100 tekrar yapar ve "sahra" metnini 100 kez ekrana yazdırır.',
+  },
+  {
+    id: 22,
+    author: 'Tuana, Berat (Divalar)',
+    category: 'Koşul İfadeleri',
+    prompt:
+      'Kullanıcının girdiği yaşa göre yaş grubunu belirleyen aşağıdaki kodda 35 girildiğinde ekrana ne yazdırılır?',
+    code: 'yas = int(input("Yaşı giriniz"))\nif yas <= 12:\n    print("çocuk")\nif yas > 12 and yas < 20:\n    print("genç")\nif yas >= 20 and yas <= 50:\n    print("yetişkin")\nif yas > 50:\n    print("yaşlı")',
+    options: ['genç', 'yetişkin', 'çocuk', 'yaşlı'],
+    correctIndex: 1,
+    explanation:
+      '35 değeri 20 ile 50 aralığında (yas >= 20 and yas <= 50) bulunduğu için ekrana "yetişkin" yazdırılır.',
+  },
+  {
+    id: 23,
+    author: 'Tuana, Berat (Divalar)',
+    category: 'Döngüler',
+    prompt:
+      'Klavyeden girilen 5 sayıyı toplayan bu kodda noktalı yere hangi anahtar kelime gelmelidir?',
+    code: 'toplam = 0\nk = 0\n....... k < 5:\n    sayi = int(input("lütfen sayı giriniz"))\n    toplam += sayi\n    k += 1\nprint(toplam)',
+    options: ['if', 'for', 'while', 'else'],
+    correctIndex: 2,
+    isCodeOptions: true,
+    explanation:
+      'k < 5 koşulu doğru olduğu sürece bloğu tekrar çalıştıran döngü yapısı while anahtar kelimesiyle kurulur.',
+  },
+  {
+    id: 24,
+    author: 'Tuana, Berat (Divalar)',
+    category: 'Döngüler',
+    prompt: 'Aşağıdaki while döngüsünün ekrana yazdıracağı ilk 5 sayı hangisidir?',
+    code: 'k = 2\nwhile k <= 100:\n    print(k)\n    k += 2',
+    options: ['1, 2, 3, 4, 5', '0, 2, 4, 6, 8', '1, 3, 5, 7, 9', '2, 4, 6, 8, 10'],
+    correctIndex: 3,
+    explanation:
+      'k = 2 ile başlayıp her turda 2 arttığı için ekrana yazdırılan ilk 5 sayı sırasıyla 2, 4, 6, 8, 10 olur.',
+  },
+];
+
 export const QUESTIONS_BY_CLASS: Record<ClassId, QuizQuestion[]> = {
+  '10/A': QUESTIONS_10A,
   '10/D': QUESTIONS_10D,
   '10/G': QUESTIONS_10G,
   '10/B': QUESTIONS_10B,
@@ -1889,6 +2247,7 @@ export function inferClassId(
   responseCategories?: string[]
 ): ClassId {
   const scope = scopeLabel.toLowerCase();
+  if (scope.startsWith('10/a') || scope.startsWith('10-a')) return '10/A';
   if (scope.startsWith('10/d') || scope.startsWith('10-d')) return '10/D';
   if (scope.startsWith('10/g') || scope.startsWith('10-g')) return '10/G';
   if (scope.startsWith('10/b') || scope.startsWith('10-b')) return '10/B';
@@ -1904,6 +2263,7 @@ export function inferClassId(
   }
 
   const name = studentName.toLowerCase();
+  if (/\b10[\s/-]*a\b/.test(name)) return '10/A';
   if (/\b10[\s/-]*d\b/.test(name)) return '10/D';
   if (/\b10[\s/-]*g\b/.test(name)) return '10/G';
   if (/\b10[\s/-]*b\b/.test(name)) return '10/B';

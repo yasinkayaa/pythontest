@@ -48,7 +48,7 @@ export function QuestionBankView({
             {selectedClass} Tablosundaki Sorular
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Her iki sınıfın gönderdiği tüm soruları sınıf ve konu bazlı inceleyebilirsiniz.
+            Tüm sınıfların gönderdiği soruları sınıf ve konu bazlı inceleyebilirsiniz.
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export function QuestionBankView({
 
       {/* Class + Category Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg self-start">
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-200/70 rounded-lg self-start">
           {CLASS_LIST.map((cls) => (
             <button
               key={cls.id}

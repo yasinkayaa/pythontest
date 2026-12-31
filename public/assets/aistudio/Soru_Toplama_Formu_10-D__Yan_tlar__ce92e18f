@@ -1,0 +1,152 @@
+Zaman damgası,Gönderen Kişiler,1. Gönderdiğin Soru:,2. Gönderdiğin Soru:,3. Gönderdiğin Soru:
+31.12.2026 11:01:34,ezgiveyağmur,"#klavyeden 0 girilene kadar girilen bütün sayıları while döngüsü ile nasıl toplanır?
+cevap:
+""""""toplam=0
+sayi=int(input(""sayı giriniz""))
+while sayi!=0:
+    toplam+=sayi
+    sayi=int(input(""sayı giriniz""))
+print(toplam)""""""
+","#1 ile 100 arası sayıları while döngüsü ile ekrana nasıl yazılır?
+cevap:
+""""""k=1
+while k<100:
+    print(k)
+    k+=1""""""","#1 ile 100 arası çift sayıları while döngüsü ile ekrana nasıl yazılır?
+cevap:
+""""""k=2
+while k<100:
+    print(k)
+    k+=2"""""""
+31.12.2026 11:03:59,ozan aykut,"input komutu ne işe yarar?
+
+
+
+cevap:input komutu kulanıcıdan veri almak için kulandıgımız komutur","print en çok kullanılan phyton ide leri?
+
+
+cevap:print(""en çok kullanılan python IDE leri şunlardır :"")
+#Thonny Spyder Jupyter Notebook Visual Studio Code PyCharm","range fonksiyonunun içinde bir sayı varsa döngü hangi sayıdan başlar
+
+
+cevap:  0(sıfır) (:
+"
+31.12.2026 11:04:20,begüm naz ,"doğru parola girilene kadar kullanıcıdan parola girişi isteyen programın kodunu aşağıya yazınız
+cevap:
+parola=4
+parola=int(input(""parola giriniz""))
+while parola!=1234:
+    print(""hatalı parola"")
+    parola=int(input(""parola giriniz""))
+print(""doğru"")
+    ","python nedir
+cevap:
+web geliştirme, veri bilimi, yapay zeka ve otomasyon gibi pek çok alanda kullanılan, ücretsiz ve açık kaynaklı bir yüksek seviyeli programlama dilidir","1 ile 100 arası çift sayıları while döngüsü ile ekrana yazınız
+cevap:
+k=2
+while k<100:
+    print(k)
+    k+=2"
+31.12.2026 11:05:15,zümra nur görgün,"Veri türleri nelerdir?
+
+
+cevap:
+1 SAYISAL VERİ
+2 METİNSEL VERİ
+3 MANTIKSAL VERİ
+4 SIRALAMA VERİ TÜRLERİ
+5 KÜME VERİ TÜRÜ
+6 SÖZLÜK VERİ TÜRÜ","Kullanıcının girdiği yaşa göre ekrana oy kullanabilir veya oy kullanamaz yazan programın kodu nasıl yazılır?
+
+cevap:yas=int(input(""yaşınızı giriniz""))  
+if yas>=18:
+     print(""oy kullanabilirsiniz"")
+else: 
+     print(""oy kullanamazsın"")","For döngüsü ile birden ona kadar tek sayıları yazmak için hangi kod kullanılır?
+
+cevap:for k in ""13579"":
+  print(k)"
+31.12.2026 11:07:37,irem kübra divalar,"parola=int(input(""parola giriniz""))
+while parol!=1234:
+print(""hatalı parola"")
+parola=int(input(""parolayı giriniz"")) parola=1234
+print(""doğru parola"")
+print(""basarılı giris"")
+#doğru parola girilene kadar kullanıcıdan parola girişi isteyen  programın kodunu yazınız","""""""toplam=0
+sayi=int(input(""sayı giriniz""))
+while sayi!=0:
+    toplam+=sayi
+    sayi=int(input(""sayi giriniz""))
+print(toplam)""""""
+#klavyeden 0 girilene kadar girilen bütün sayıları while döngüsü ile toplama ","""""""k=0
+toplam=0
+while k<5:
+    k+=1
+    sayi=int(input(""sayı giriniz""))
+    toplam+=sayi
+print(toplam)""""""
+klavyeden girilen 5 sayıyı while döngüsü ile toplama "
+31.12.2026 11:09:35,Elif kaya ,"derece=int (input(""sıcaklık derecesi giriniz""))
+
+
+
+15
+ ","for döngüsü ne işe yarar
+
+ cevap =bir kod bloğunu belirli bir sayıda veya bir dizi/liste üzerindeki elemanlar boyunca tekrar çalıştırmak için kullanılan kontrol yapısıdır.
+","sayı=........(input(parolayı giriniz)
+
+aşagıda boşluk bırakılan yere ne gelir 
+
+cevap= int "
+31.12.2026 11:10:39,azra yagmur,"kullanıcının girdiği sıcaklık bilgisine göre ekranda hava soğuk, hava ılık veya hava sıcak yazan programın kodu nasıl yazılır?
+cevap:
+derece=int(input(""sıcaklık derecesi giriniz""))
+if derece<0:
+    print(""hava soğuk"")
+if derece>0 and derece<20:
+    print(""hava ılık"")
+if derece>20:
+    print(""hava sıcak"")","kullanıcının girdiği ortalamaya göre takdir aldı,teşekkür aldı,düz geçti veya kaldı ekrana yazan programın kodu nasıl yazılır?
+cevap:
+ortalama=int(input(""ortalama giriniz""))
+if ortalama>85:
+    print(""takdir aldı"")
+if ortalama<85 and ortalama<70:
+    print(""teşekkür aldı"")
+if ortlama<70 and ortalama>=50:
+    print(""düz geçti"")
+if ortalama<50:
+    print(""kaldı"")","0 ile 10 arasındakı sayıları while döngüsü ile ekrana yazınız
+cevap:
+""""""k=0
+while True
+print(k):"""""""
+31.12.2026 11:13:22,erke luka,"k=...
+toplam=...
+while k<5:
+    k+=...
+    sayi=int(input('sayıyı giriniz'))
+    toplam+=sayi
+print(toplam)
+
+klavyeden girilen 5 sayıyı while döngüsü ile toplamak için boşluklara ne getirilmelidir?
+
+cevap: 1.  0
+             2.  0
+             3.  1
+   ","HANGİSİ MANTIKSAL OPERATARÖRLERLE İLGİLİDİR?
+
+A.değişkenin veri türünü gösterir
+B.anıcıdan veri almak için kullandığımız komuttur
+C.print komutu ekrana bir şeyler yazmak için kullandığımız komuttur.
+D.İki koşulunda true olması durumunda sonuç true olur diğer durumlarda sonuç false olur
+
+","HANGİSİ VERİ TÜRLERİNDEN BİRİ DEĞİLDİR?
+1.sayısal veri
+2.metinsel veri
+3.mantıksal veri
+4.sarılama veri türleri
+5.fonksiyonel veri
+6.sözel veri
+"

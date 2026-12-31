@@ -85,7 +85,7 @@ export function AdminDashboard() {
 
   const [activeTab, setActiveTab] = useState<AdminTab>('classes');
   const [classFilter, setClassFilter] = useState<ClassId | 'Tümü'>('Tümü');
-  const [questionClass, setQuestionClass] = useState<ClassId>('10/G');
+  const [questionClass, setQuestionClass] = useState<ClassId>('10/D');
 
   const [searchQuery, setSearchQuery] = useState('');
   const [studentSort, setStudentSort] = useState<StudentSort>('newest');
@@ -588,7 +588,7 @@ export function AdminDashboard() {
             Yönetici Paneli
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            10/G, 10/B ve 10/F sınıflarının sınav sonuçlarını, öğrenci bazlı cevaplarını ve soru
+            10/D, 10/G, 10/B ve 10/F sınıflarının sınav sonuçlarını, öğrenci bazlı cevaplarını ve soru
             zorluk analizlerini inceleyin.
           </p>
         </div>
@@ -770,7 +770,7 @@ export function AdminDashboard() {
 
       {/* TAB 1: CLASS OVERVIEW */}
       {!loading && activeTab === 'classes' && (
-        <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {classSummaries
             .filter((s) => classFilter === 'Tümü' || s.meta.id === classFilter)
             .map((summary) => {

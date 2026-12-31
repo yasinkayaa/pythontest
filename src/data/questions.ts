@@ -1,4 +1,4 @@
-export type ClassId = '10/G' | '10/B' | '10/F';
+export type ClassId = '10/D' | '10/G' | '10/B' | '10/F';
 
 export type QuestionCategory =
   | 'Döngüler'
@@ -26,6 +26,12 @@ export interface ClassMeta {
 }
 
 export const CLASS_LIST: ClassMeta[] = [
+  {
+    id: '10/D',
+    label: '10/D Sınıfı',
+    subtitle: '24 Soru · Döngüler, Koşullar ve Temel Python',
+    categories: ['Döngüler', 'Koşul İfadeleri', 'Temel Girdi/Çıktı ve Operatörler'],
+  },
   {
     id: '10/G',
     label: '10/G Sınıfı',
@@ -1487,7 +1493,382 @@ export const QUESTIONS_10G: QuizQuestion[] = [
   },
 ];
 
+export const QUESTIONS_10D: QuizQuestion[] = [
+  {
+    id: 1,
+    author: 'Ezgi ve Yağmur',
+    category: 'Döngüler',
+    prompt:
+      'Klavyeden 0 girilene kadar girilen bütün sayıları while döngüsü ile toplayan doğru Python kodu hangisidir?',
+    options: [
+      'toplam = 0\nsayi = int(input("sayı giriniz"))\nwhile sayi != 0:\n    toplam += sayi\n    sayi = int(input("sayı giriniz"))\nprint(toplam)',
+      'toplam = 0\nsayi = int(input("sayı giriniz"))\nwhile sayi == 0:\n    toplam += sayi\nprint(toplam)',
+      'for sayi in range(0, 100):\n    toplam = sayi\nprint(toplam)',
+      'toplam = 0\nwhile True:\n    sayi = int(input("sayı giriniz"))\n    print(sayi)',
+    ],
+    correctIndex: 0,
+    isCodeOptions: true,
+    explanation:
+      'sayi != 0 koşulu kullanıcı 0 girene kadar döngünün çalışmasını sağlar; her adımda girilen sayı toplama eklenir ve yeni sayı istenir.',
+  },
+  {
+    id: 2,
+    author: 'Ezgi ve Yağmur',
+    category: 'Döngüler',
+    prompt:
+      '1’den 100’e kadar (100 hariç) sayıları while döngüsü ile ekrana yazdıran doğru Python kodu hangisidir?',
+    options: [
+      'k = 1\nwhile k > 100:\n    print(k)\n    k += 1',
+      'k = 1\nwhile k < 100:\n    print(k)\n    k += 1',
+      'k = 1\nwhile k < 100:\n    print(k)',
+      'k = 100\nwhile k < 1:\n    print(k)\n    k += 1',
+    ],
+    correctIndex: 1,
+    isCodeOptions: true,
+    explanation:
+      'k = 1 ile başlayıp k < 100 koşulu sağlandığı sürece k yazdırılır ve her adımda k += 1 ile 1 artırılır.',
+  },
+  {
+    id: 3,
+    author: 'Ezgi ve Yağmur',
+    category: 'Döngüler',
+    prompt:
+      '1 ile 100 arasındaki çift sayıları while döngüsü ile ekrana yazdıran doğru Python kodu hangisidir?',
+    options: [
+      'k = 1\nwhile k < 100:\n    print(k)\n    k += 2',
+      'k = 2\nwhile k > 100:\n    print(k)\n    k += 2',
+      'k = 2\nwhile k < 100:\n    print(k)\n    k += 2',
+      'k = 2\nwhile k < 100:\n    print(k)\n    k += 1',
+    ],
+    correctIndex: 2,
+    isCodeOptions: true,
+    explanation:
+      'İlk çift sayı olan 2’den başlayarak her adımda k += 2 ile 2 artırıldığında 1 ile 100 arasındaki çift sayılar yazdırılır.',
+  },
+  {
+    id: 4,
+    author: 'Ozan Aykut',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt: 'Python’da input() komutu ne işe yarar?',
+    options: [
+      'Ekrana metin veya değişken değeri yazdırmak için kullanılır',
+      'Bir kod bloğunu belirli sayıda tekrarlamak için kullanılır',
+      'Bir sayıyı ondalıklı sayıya dönüştürmek için kullanılır',
+      'Kullanıcıdan klavye aracılığıyla veri almak için kullanılır',
+    ],
+    correctIndex: 3,
+    explanation:
+      'input() fonksiyonu program çalışırken kullanıcıdan klavye yoluyla veri girişi almak için kullanılır.',
+  },
+  {
+    id: 5,
+    author: 'Ozan Aykut',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'En çok kullanılan Python geliştirme ortamları (IDE) aşağıdaki seçeneklerin hangisinde doğru verilmiştir?',
+    options: [
+      'Thonny, Spyder, Jupyter Notebook, Visual Studio Code ve PyCharm',
+      'Excel, Word, PowerPoint, Paint ve Notepad',
+      'Chrome, Safari, Firefox, Edge ve Opera',
+      'Windows, Linux, macOS, Android ve iOS',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Thonny, Spyder, Jupyter Notebook, Visual Studio Code ve PyCharm Python kodu yazmak ve çalıştırmak için en yaygın kullanılan IDE ve editörlerdir.',
+  },
+  {
+    id: 6,
+    author: 'Ozan Aykut',
+    category: 'Döngüler',
+    prompt:
+      'range() fonksiyonunun içine tek bir sayı yazıldığında döngü varsayılan olarak hangi sayıdan başlar?',
+    code: 'for k in range(10):\n    print(k)',
+    options: ['1', '0', '10', '-1'],
+    correctIndex: 1,
+    explanation:
+      'range(n) tek parametreyle kullanıldığında varsayılan başlangıç değeri 0’dır ve n - 1’e kadar birer birer artar.',
+  },
+  {
+    id: 7,
+    author: 'Begüm Naz',
+    category: 'Döngüler',
+    prompt:
+      'Doğru parola (1234) girilene kadar kullanıcıdan tekrar parola girişi isteyen doğru Python kodu hangisidir?',
+    options: [
+      'parola = int(input("parola giriniz"))\nif parola != 1234:\n    print("doğru")',
+      'parola = int(input("parola giriniz"))\nwhile parola == 1234:\n    print("hatalı parola")\n    parola = int(input("parola giriniz"))\nprint("doğru")',
+      'parola = int(input("parola giriniz"))\nwhile parola != 1234:\n    print("hatalı parola")\n    parola = int(input("parola giriniz"))\nprint("doğru")',
+      'for parola in range(1234):\n    print("hatalı parola")',
+    ],
+    correctIndex: 2,
+    isCodeOptions: true,
+    explanation:
+      'parola != 1234 koşulu parola yanlış olduğu sürece kullanıcıyı uyarıp yeniden giriş ister; 1234 girildiğinde döngü biter ve "doğru" yazdırılır.',
+  },
+  {
+    id: 8,
+    author: 'Begüm Naz',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt: 'Python programlama dili hakkında aşağıdaki tanımlardan hangisi doğrudur?',
+    options: [
+      'Sadece mobil oyun yapmak için kullanılan ücretli bir işletim sistemidir',
+      'Yalnızca donanım parçalarını birbirine bağlayan bir kablo standardıdır',
+      'Sadece web tarayıcılarında resim düzenlemeye yarayan bir eklentidir',
+      'Web geliştirme, veri bilimi, yapay zeka ve otomasyon gibi pek çok alanda kullanılan, ücretsiz ve açık kaynaklı, yüksek seviyeli bir programlama dilidir',
+    ],
+    correctIndex: 3,
+    explanation:
+      'Python; web geliştirme, veri bilimi, yapay zeka ve otomasyon dahil pek çok alanda kullanılan, açık kaynaklı ve yüksek seviyeli bir programlama dilidir.',
+  },
+  {
+    id: 9,
+    author: 'Begüm Naz',
+    category: 'Döngüler',
+    prompt:
+      '1 ile 100 arasındaki çift sayıları while döngüsü ile ekrana yazdırmak için noktalı yere hangi artış değeri yazılmalıdır?',
+    code: 'k = 2\nwhile k < 100:\n    print(k)\n    k += ...',
+    options: ['2', '1', '3', '10'],
+    correctIndex: 0,
+    explanation:
+      '2’den başlayan k değişkeni her adımda 2 artırıldığında (k += 2) sırasıyla 2, 4, 6, ..., 98 çift sayıları ekrana yazdırılır.',
+  },
+  {
+    id: 10,
+    author: 'Zümra Nur Görgün',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'Python’daki temel veri türleri aşağıdaki seçeneklerin hangisinde doğru olarak sıralanmıştır?',
+    options: [
+      'Toplama, Çıkarma, Çarpma, Bölme, Mod ve Üs alma',
+      'Sayısal, Metinsel, Mantıksal, Sıralama, Küme ve Sözlük veri türleri',
+      'if, elif, else, while, for ve range',
+      'print, input, int, float, len ve type',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Python’da veriler Sayısal, Metinsel, Mantıksal, Sıralama, Küme ve Sözlük olmak üzere 6 temel veri türü grubunda toplanır.',
+  },
+  {
+    id: 11,
+    author: 'Zümra Nur Görgün',
+    category: 'Koşul İfadeleri',
+    prompt:
+      'Kullanıcının girdiği yaşa göre ekrana "oy kullanabilirsiniz" veya "oy kullanamazsın" yazan doğru Python kodu hangisidir?',
+    options: [
+      'yas = int(input("yaşınızı giriniz"))\nif yas < 18:\n    print("oy kullanabilirsiniz")\nelse:\n    print("oy kullanamazsın")',
+      'yas = input("yaşınızı giriniz")\nwhile yas >= 18:\n    print("oy kullanabilirsiniz")',
+      'yas = int(input("yaşınızı giriniz"))\nif yas >= 18:\n    print("oy kullanabilirsiniz")\nelse:\n    print("oy kullanamazsın")',
+      'for yas in range(18):\n    print("oy kullanabilirsiniz")',
+    ],
+    correctIndex: 2,
+    isCodeOptions: true,
+    explanation:
+      'Yaş değeri int() ile tam sayıya çevrildikten sonra yas >= 18 koşulu kontrol edilir; şart sağlanıyorsa "oy kullanabilirsiniz", aksi halde "oy kullanamazsın" yazdırılır.',
+  },
+  {
+    id: 12,
+    author: 'Zümra Nur Görgün',
+    category: 'Döngüler',
+    prompt:
+      'for döngüsü ile 1’den 10’a kadar olan tek sayıları (1, 3, 5, 7, 9) ekrana yazdıran kod hangisidir?',
+    options: [
+      'for k in "02468":\n    print(k)',
+      'for k in range(2, 10, 2):\n    print(k)',
+      'for k in "12345":\n    print(k)',
+      'for k in "13579":\n    print(k)',
+    ],
+    correctIndex: 3,
+    isCodeOptions: true,
+    explanation:
+      'for k in "13579" ifadesi metnin her karakterini sırayla (1, 3, 5, 7, 9) k değişkenine atar ve ekrana yazdırır.',
+  },
+  {
+    id: 13,
+    author: 'İrem Kübra (Divalar)',
+    category: 'Döngüler',
+    prompt:
+      'Doğru parola (1234) girilene kadar kullanıcıdan parola istemeye devam eden bu kodda boşluğa hangi koşul gelmelidir?',
+    code: 'parola = int(input("parola giriniz"))\nwhile ............:\n    print("hatalı parola")\n    parola = int(input("parolayı giriniz"))\nprint("doğru parola")\nprint("başarılı giriş")',
+    options: ['parola != 1234', 'parola == 1234', 'parola > 1234', 'parola < 1234'],
+    correctIndex: 0,
+    isCodeOptions: true,
+    explanation:
+      'Döngünün yalnızca girilen parola 1234’e eşit olmadığı sürece tekrar etmesi için != (eşit değil) operatörü kullanılmalıdır.',
+  },
+  {
+    id: 14,
+    author: 'İrem Kübra (Divalar)',
+    category: 'Döngüler',
+    prompt: 'Aşağıdaki Python kodu ne iş yapmaktadır?',
+    code: 'toplam = 0\nsayi = int(input("sayı giriniz"))\nwhile sayi != 0:\n    toplam += sayi\n    sayi = int(input("sayı giriniz"))\nprint(toplam)',
+    options: [
+      'Klavyeden girilen ilk iki sayıyı çarpar',
+      'Klavyeden 0 girilene kadar girilen bütün sayıları while döngüsü ile toplar',
+      '0’dan 100’e kadar olan sayıları ekrana yazdırır',
+      'Yalnızca 0 sayısını ekrana yazdırır',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Kullanıcı 0 girene kadar her yeni sayı toplam değişkenine eklenir; 0 girildiğinde döngü sonlanır ve toplam ekrana yazdırılır.',
+  },
+  {
+    id: 15,
+    author: 'İrem Kübra (Divalar)',
+    category: 'Döngüler',
+    prompt: 'Aşağıdaki while döngüsü ne iş yapmaktadır?',
+    code: 'k = 0\ntoplam = 0\nwhile k < 5:\n    k += 1\n    sayi = int(input("sayı giriniz"))\n    toplam += sayi\nprint(toplam)',
+    options: [
+      '1’den 5’e kadar olan sayıları ekrana yazdırır',
+      'Kullanıcı 5 girene kadar döngüyü sürdürür',
+      'Klavyeden girilen 5 sayıyı while döngüsü ile toplar ve sonucu yazdırır',
+      'Klavyeden girilen 5 sayının en büyüğünü bulur',
+    ],
+    correctIndex: 2,
+    explanation:
+      'k değişkeni 0’dan 5’e kadar 5 kez döner; her adımda kullanıcıdan bir sayı alıp toplam değişkenine ekler ve sonunda toplamı yazdırır.',
+  },
+  {
+    id: 16,
+    author: 'Elif Kaya',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'Aşağıdaki satır çalıştırıldığında kullanıcı klavyeden 15 girerse derece değişkeninin değeri ve veri türü ne olur?',
+    code: 'derece = int(input("sıcaklık derecesi giriniz"))',
+    options: [
+      '"15" (metinsel / str)',
+      '15.0 (ondalıklı / float)',
+      'True (mantıksal / bool)',
+      '15 (tam sayı / int)',
+    ],
+    correctIndex: 3,
+    explanation:
+      'input() ile metin olarak alınan "15" değeri int() fonksiyonuyla tam sayıya dönüştürülür ve derece değişkeni int türünde 15 değerini alır.',
+  },
+  {
+    id: 17,
+    author: 'Elif Kaya',
+    category: 'Döngüler',
+    prompt: 'Python’da for döngüsü ne işe yarar?',
+    options: [
+      'Bir kod bloğunu belirli bir sayıda veya bir dizi/liste üzerindeki elemanlar boyunca tekrar çalıştırmak için kullanılan kontrol yapısıdır',
+      'Yalnızca kullanıcıdan metin girişi almak için kullanılan bir komuttur',
+      'Sadece iki sayıyı bir kez karşılaştırıp programı sonlandıran yapıdır',
+      'Programdaki tüm değişkenleri silmek için kullanılan fonksiyondur',
+    ],
+    correctIndex: 0,
+    explanation:
+      'for döngüsü, bir kod bloğunu belirli sayıda (ör. range ile) veya bir koleksiyonun tüm elemanları üzerinde sırayla tekrarlamak için kullanılır.',
+  },
+  {
+    id: 18,
+    author: 'Elif Kaya',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'Kullanıcıdan alınan metin değerini tam sayıya dönüştürmek için aşağıdaki boşluğa hangi komut gelmelidir?',
+    code: 'sayi = ........(input("parolayı giriniz"))',
+    options: ['print', 'int', 'while', 'range'],
+    correctIndex: 1,
+    isCodeOptions: true,
+    explanation:
+      'input() her zaman metin (str) döndürür; girilen değeri tam sayıya çevirmek için boşluğa int yazılmalıdır.',
+  },
+  {
+    id: 19,
+    author: 'Azra Yağmur',
+    category: 'Koşul İfadeleri',
+    prompt:
+      'Kullanıcının girdiği sıcaklık bilgisine göre ekranda "hava soğuk", "hava ılık" veya "hava sıcak" yazan doğru Python kodu hangisidir?',
+    options: [
+      'derece = input("sıcaklık derecesi giriniz")\nif derece < 0:\n    print("hava sıcak")\nif derece > 20:\n    print("hava soğuk")',
+      'for derece in range(0, 20):\n    print("hava ılık")',
+      'derece = int(input("sıcaklık derecesi giriniz"))\nif derece < 0:\n    print("hava soğuk")\nif derece > 0 and derece < 20:\n    print("hava ılık")\nif derece > 20:\n    print("hava sıcak")',
+      'derece = int(input("sıcaklık derecesi giriniz"))\nwhile derece < 0:\n    print("hava soğuk")',
+    ],
+    correctIndex: 2,
+    isCodeOptions: true,
+    explanation:
+      'Sıcaklık int() ile sayıya çevrildikten sonra 0’dan küçükse "hava soğuk", 0 ile 20 arasındaysa "hava ılık", 20’den büyükse "hava sıcak" yazdırılır.',
+  },
+  {
+    id: 20,
+    author: 'Azra Yağmur',
+    category: 'Koşul İfadeleri',
+    prompt:
+      'Kullanıcının girdiği ortalamaya göre "takdir aldı", "teşekkür aldı", "düz geçti" veya "kaldı" yazan doğru Python kodu hangisidir?',
+    options: [
+      'ortalama = int(input("ortalama giriniz"))\nif ortalama > 85:\n    print("kaldı")\nif ortalama < 50:\n    print("takdir aldı")',
+      'ortalama = int(input("ortalama giriniz"))\nif ortalama < 85 and ortalama < 70:\n    print("takdir aldı")',
+      'for ortalama in range(50, 85):\n    print("düz geçti")',
+      'ortalama = int(input("ortalama giriniz"))\nif ortalama > 85:\n    print("takdir aldı")\nif ortalama >= 70 and ortalama <= 85:\n    print("teşekkür aldı")\nif ortalama >= 50 and ortalama < 70:\n    print("düz geçti")\nif ortalama < 50:\n    print("kaldı")',
+    ],
+    correctIndex: 3,
+    isCodeOptions: true,
+    explanation:
+      'Her başarı aralığı (> 85, 70–85, 50–70 ve < 50) çakışmayacak şekilde doğru karşılaştırma operatörleri ile kontrol edilmelidir.',
+  },
+  {
+    id: 21,
+    author: 'Azra Yağmur',
+    category: 'Döngüler',
+    prompt:
+      '0 ile 10 arasındaki sayıları while döngüsü ile ekrana yazdıran doğru Python kodu hangisidir?',
+    options: [
+      'k = 0\nwhile k <= 10:\n    print(k)\n    k += 1',
+      'k = 0\nwhile True:\n    print(k)',
+      'k = 0\nwhile k > 10:\n    print(k)\n    k += 1',
+      'k = 10\nwhile k <= 10:\n    print(k)\n    k += 1',
+    ],
+    correctIndex: 0,
+    isCodeOptions: true,
+    explanation:
+      'k = 0’dan başlayarak k <= 10 koşulu sağlandığı sürece k yazdırılır ve k += 1 ile artırılır; böylece 0’dan 10’a kadar sayılar yazdırılıp döngü sonlanır.',
+  },
+  {
+    id: 22,
+    author: 'Erke Luka',
+    category: 'Döngüler',
+    prompt:
+      'Klavyeden girilen 5 sayıyı while döngüsü ile toplamak için aşağıdaki boşluklara sırasıyla hangi sayılar gelmelidir?',
+    code: 'k = ...(1)...\ntoplam = ...(2)...\nwhile k < 5:\n    k += ...(3)...\n    sayi = int(input("sayıyı giriniz"))\n    toplam += sayi\nprint(toplam)',
+    options: ['1, 1, 5', '0, 0, 1', '5, 0, 1', '0, 5, 2'],
+    correctIndex: 1,
+    explanation:
+      'Sayaç k = 0 ve toplam = 0 olarak başlatılır; döngünün tam 5 kez dönmesi için her adımda k += 1 artırılır.',
+  },
+  {
+    id: 23,
+    author: 'Erke Luka',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt: 'Aşağıdakilerden hangisi mantıksal operatörlerle (and) ilgilidir?',
+    options: [
+      'Değişkenin veri türünü gösterir',
+      'Kullanıcıdan veri almak için kullandığımız komuttur',
+      'İki koşulun da True olması durumunda sonuç True olur, diğer durumlarda sonuç False olur',
+      'Ekrana bir şeyler yazdırmak için kullandığımız komuttur',
+    ],
+    correctIndex: 2,
+    explanation:
+      'Mantıksal "and" operatörü yalnızca her iki koşul da True olduğunda True sonucunu üretir; diğer tüm durumlarda False döner.',
+  },
+  {
+    id: 24,
+    author: 'Erke Luka',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt: 'Aşağıdakilerden hangisi Python’daki temel veri türlerinden biri DEĞİLDİR?',
+    options: [
+      'Sayısal veri',
+      'Metinsel veri',
+      'Mantıksal veri',
+      'Fonksiyonel veri',
+    ],
+    correctIndex: 3,
+    explanation:
+      'Sayısal, metinsel ve mantıksal veriler Python’ın temel veri türleri arasındadır; "fonksiyonel veri" diye bir temel veri türü grubu yoktur.',
+  },
+];
+
 export const QUESTIONS_BY_CLASS: Record<ClassId, QuizQuestion[]> = {
+  '10/D': QUESTIONS_10D,
   '10/G': QUESTIONS_10G,
   '10/B': QUESTIONS_10B,
   '10/F': QUESTIONS_10F,
@@ -1508,6 +1889,7 @@ export function inferClassId(
   responseCategories?: string[]
 ): ClassId {
   const scope = scopeLabel.toLowerCase();
+  if (scope.startsWith('10/d') || scope.startsWith('10-d')) return '10/D';
   if (scope.startsWith('10/g') || scope.startsWith('10-g')) return '10/G';
   if (scope.startsWith('10/b') || scope.startsWith('10-b')) return '10/B';
   if (scope.startsWith('10/f') || scope.startsWith('10-f')) return '10/F';
@@ -1522,6 +1904,7 @@ export function inferClassId(
   }
 
   const name = studentName.toLowerCase();
+  if (/\b10[\s/-]*d\b/.test(name)) return '10/D';
   if (/\b10[\s/-]*g\b/.test(name)) return '10/G';
   if (/\b10[\s/-]*b\b/.test(name)) return '10/B';
   if (/\b10[\s/-]*f\b/.test(name)) return '10/F';

@@ -49,17 +49,17 @@ function highlightLine(line: string): React.ReactNode[] {
       parts.push(line.slice(lastIndex, index));
     }
 
-    let className = 'text-slate-100';
+    let className = 'text-slate-100 print:text-slate-900';
     if (token.startsWith('#')) {
-      className = 'text-slate-400 italic';
+      className = 'text-slate-400 italic print:text-slate-500';
     } else if (token.startsWith('"') || token.startsWith("'")) {
-      className = 'text-emerald-300';
+      className = 'text-emerald-300 print:text-emerald-800';
     } else if (/^\d/.test(token)) {
-      className = 'text-amber-300';
+      className = 'text-amber-300 print:text-amber-800';
     } else if (PYTHON_KEYWORDS.has(token)) {
-      className = 'text-sky-300 font-medium';
+      className = 'text-sky-300 font-medium print:text-sky-800 print:font-semibold';
     } else if (PYTHON_BUILTINS.has(token)) {
-      className = 'text-cyan-200';
+      className = 'text-cyan-200 print:text-indigo-800';
     }
 
     parts.push(
@@ -82,11 +82,11 @@ export function CodeBlock({ code, compact = false }: CodeBlockProps) {
 
   return (
     <div
-      className={`rounded-lg bg-[#0F172A] border border-slate-800 overflow-x-auto ${
+      className={`rounded-lg bg-[#0F172A] border border-slate-800 overflow-x-auto print:bg-slate-50 print:border-slate-300 ${
         compact ? 'px-3.5 py-2.5' : 'px-4 py-3.5'
       }`}
     >
-      <pre className="font-mono text-[13px] sm:text-sm leading-relaxed text-slate-100 m-0">
+      <pre className="font-mono text-[13px] sm:text-sm leading-relaxed text-slate-100 print:text-slate-900 m-0">
         <code>
           {lines.map((line, idx) => (
             <div key={idx} className="flex gap-4">

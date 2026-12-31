@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
+  FileText,
   AlertCircle,
 } from 'lucide-react';
 import {
@@ -25,6 +26,7 @@ interface StartScreenProps {
   externalNameError?: string | null;
   onStart: (config: QuizConfig) => void;
   onOpenBank: () => void;
+  onOpenGuide: () => void;
   onClearExternalError?: () => void;
 }
 
@@ -35,6 +37,7 @@ export function StartScreen({
   externalNameError,
   onStart,
   onOpenBank,
+  onOpenGuide,
   onClearExternalError,
 }: StartScreenProps) {
   const [studentName, setStudentName] = useState(initialStudentName);
@@ -113,7 +116,7 @@ export function StartScreen({
             className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 leading-tight mb-3"
             style={{ textWrap: 'balance' }}
           >
-            {selectedClass} Python Değerlendirme Testi
+            Python Sınavı Çalışma Platformu
           </h1>
 
           <p className="text-slate-600 text-[15px] sm:text-base leading-relaxed max-w-2xl mb-7">
@@ -241,11 +244,20 @@ export function StartScreen({
 
               <button
                 type="button"
+                onClick={onOpenGuide}
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
+              >
+                <FileText className="w-4 h-4 text-slate-500" />
+                <span>Konu Özeti (PDF)</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={onOpenBank}
                 className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
               >
                 <BookOpen className="w-4 h-4 text-slate-500" />
-                <span>Soru Havuzunu İncele</span>
+                <span>Soru Havuzu</span>
               </button>
             </div>
           </form>

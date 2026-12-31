@@ -10,6 +10,7 @@ import { StartScreen, type QuizConfig } from './components/StartScreen';
 import { QuizStage, type ActiveQuizItem } from './components/QuizStage';
 import { ResultsReport, type SaveStatus } from './components/ResultsReport';
 import { QuestionBankView } from './components/QuestionBankView';
+import { StudyGuideView } from './components/StudyGuideView';
 import { AdminDashboard } from './components/AdminDashboard';
 import {
   saveQuizSubmission,
@@ -17,7 +18,7 @@ import {
   type QuizSubmissionPayload,
 } from './lib/supabase';
 
-type AppView = 'start' | 'quiz' | 'results' | 'bank' | 'admin';
+type AppView = 'start' | 'quiz' | 'results' | 'bank' | 'guide' | 'admin';
 
 const STORAGE_KEY_STUDENT = 'python_10f_student_name_v1';
 const STORAGE_KEY_CLASS = 'python_selected_class_v1';
@@ -83,8 +84,17 @@ function isAdminPath(): boolean {
   return path === '/yonetici' || path === '/admin';
 }
 
+function isGuidePath(): boolean {
+  const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  return path === '/konu-ozeti' || path === '/ozet';
+}
+
 export default function App() {
-  const [view, setView] = useState<AppView>(() => (isAdminPath() ? 'admin' : 'start'));
+  const [view, setView] = useState<AppView>(() => {
+    if (isAdminPath()) return 'admin';
+    if (isGuidePath()) return 'guide';
+    return 'start';
+  });
   const [selectedClass, setSelectedClass] = useState<ClassId>(() => loadSelectedClass());
   const [studentName, setStudentName] = useState<string>(() => loadStudentName());
   const [externalNameError, setExternalNameError] = useState<string | null>(null);
@@ -103,7 +113,12 @@ export default function App() {
 
   const navigateView = useCallback((nextView: AppView) => {
     setView(nextView);
-    const targetPath = nextView === 'admin' ? '/yonetici' : '/';
+    const targetPath =
+      nextView === 'admin'
+        ? '/yonetici'
+        : nextView === 'guide'
+          ? '/konu-ozeti'
+          : '/';
     if (window.location.pathname !== targetPath) {
       window.history.pushState(null, '', targetPath);
     }
@@ -114,8 +129,10 @@ export default function App() {
     const handlePopState = () => {
       if (isAdminPath()) {
         setView('admin');
+      } else if (isGuidePath()) {
+        setView('guide');
       } else {
-        setView((prev) => (prev === 'admin' ? 'start' : prev));
+        setView((prev) => (prev === 'admin' || prev === 'guide' ? 'start' : prev));
       }
     };
     window.addEventListener('popstate', handlePopState);
@@ -328,9 +345,9 @@ export default function App() {
           <button
             type="button"
             onClick={() => navigateView('start')}
-            className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer hover:text-sky-800 transition-colors"
+            className="font-display text-base sm:text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer hover:text-sky-800 transition-colors"
           >
-            Python Sınavı
+            Python Sınavı Çalışma Platformu
           </button>
 
           {/* Zone 2: Clean Single-Line Nav Links */}
@@ -348,6 +365,17 @@ export default function App() {
               }`}
             >
               Sınav Girişi
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateView('guide')}
+              className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer py-1 ${
+                view === 'guide'
+                  ? 'text-slate-900 underline underline-offset-8 decoration-2 decoration-sky-700'
+                  : 'hover:text-slate-900'
+              }`}
+            >
+              Konu Özeti
             </button>
             <button
               type="button"
@@ -402,6 +430,7 @@ export default function App() {
             externalNameError={externalNameError}
             onStart={handleStartFromConfig}
             onOpenBank={() => navigateView('bank')}
+            onOpenGuide={() => navigateView('guide')}
             onClearExternalError={() => setExternalNameError(null)}
           />
         )}
@@ -447,13 +476,17 @@ export default function App() {
           />
         )}
 
+        {view === 'guide' && (
+          <StudyGuideView onStartQuiz={() => navigateView('start')} />
+        )}
+
         {view === 'admin' && <AdminDashboard />}
       </main>
 
       {/* Quiet Footer with Discreet Teacher Access */}
       <footer className="border-t border-slate-200 bg-white mt-12 no-print">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <span>Python 10/A, 10/B, 10/C, 10/D, 10/F &amp; 10/G Öğrenci Değerlendirme Platformu</span>
+          <span>Python Sınavı Çalışma Platformu</span>
           <div className="flex items-center gap-3">
             <span className="tabular-nums">
               {CLASS_LIST.length} Sınıf ·{' '}

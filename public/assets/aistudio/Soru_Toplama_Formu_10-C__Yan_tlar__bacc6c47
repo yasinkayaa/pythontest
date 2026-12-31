@@ -1,0 +1,209 @@
+Zaman damgası,Gönderen Kişiler,1. Gönderdiğin Soru:,2. Gönderdiğin Soru:,3. Gönderdiğin Soru:
+31.12.2026 14:30:39,EGE ARIEL,"kullanıcının girdiği iki notun ortalaması bulan programı yazınız
+cevap:not1=int(input(""öğrencinin birinci notu giriniz:""))
+not2=int(input(""öğrencinin ikinci notu giriniz:""))
+ortalama=(not1+not2)/2
+print(ortalama)","1 ile 100 arası tek sayıları for döngüsü ile ekrana yazdırma 
+kodu yazınız
+cevap:for k in range (1,100,2):
+    print (k)","0 girilene kadar girilen tüm sayıları while dögüsü ile toplama yapınız
+toplam=0
+sayi=int(input(""sayi giriniz"")) 
+while sayi!=0:
+    ..................
+    sayi=int(input(""sayi giriniz""))
+    print(toplam)
+boşluğa ne gelir
+cevap:toplam+=sayi"
+31.12.2026 14:30:50,Ozan ve Kaan,"ucret=int(input(""sipariş tutarını giriniz""))
+if ucret<=500 and ucret>0:
+    print(""kargo ücreti 120TL"")
+.... ucret>=500 and ucret<=1000 :
+  print(""kargo ücreti 60TL"")
+elif ucret>1000 :
+   print(""kargo ücretsiz"")
+
+
+..... yere ne gelmeli
+cevap:elif","for .... in range(5,10):
+    print(k)
+""""""
+.... yere ne gelmelidir 
+cevap:k","0 girilene kadar girilen tüm sayıları while döngüsü ile toplma.
+
+cevap:toplam=0
+sayı=int(input(""sayi giriniz""))
+while sayı!=0:
+  toplam+=sayı
+  sayı=int(input(""sayi girniz""))
+print(toplam)"
+31.12.2026 14:31:37,azra alsaç,"""""""
+sayi1=int(input(""birinci sayiyi giriniz""))
+sayi2=int(input(""ikinci sayiyi giriniz""))
+...........................
+print(toplam)
+""""""
+
+yukarıdaki boşluk yerine ne gelmelidir?
+cevap:toplam=sayi1+sayi2","""""""
+yas=int(input(""yaşınızı giriniz""))
+if yas>0 and yas<=18:
+    print(""bilet fiyatınız 50tl"")
+elif yas>18 and yas<=50:
+    print(""bilet fiyatı 100tl"")
+elif yas>50:
+    print(""bilet fiyatı 75tl"")
+""""""
+
+elifin yaşı 19 ise bilet fiyatı kaç Tldir?
+cevap:50tl","""""""
+for k in range(2,100,2):
+    print(...)
+""""""
+
+yukarıdaki boşluğa ne gelmelidir
+cevap:k"
+31.12.2026 14:32:06,"Hafsa, Duygu ve Ecrin","kullanıcının girdiği 2 notun ortalamasını bulan programın kodunu yazınız
+
+cevap: not1=int(input(""birinci notu giriniz:""))
+not2=int(input(""ikinci notu giriniz:""))
+ortalama=(not1+not2)/2
+print(ortalama)","siparis_tutari=int(input(""siparış tutarını giriniz:""))
+if siparis_tutari>=0 and siparis_tutari<=500:
+    print(""kargo ücretiniz 120 TL"")
+elif siparis_tutari>=501 and siparis_tutari<=999:
+    print(""kargo ücretiniz 60 TL"")
+........... siparis_tutari>=1000:
+    print(""kargo ücretsiz"")
+
+Yukarıda boş bırakılan noktalı yere ne yazılmalıdır?
+
+cevap: elif","parola=int(input(""parolayı giriniz""))
+while parola!=231111:
+    print(""yanlış tekrar dene"")
+    parola=int(input(""parolayı giriniz""))
+print:(""giriş başarılı"")
+
+Yukarıda verilen kod, yanlış bir koddur. Bu koddaki yanlışlığı bulup düzeltiniz.
+
+cevap: : (Print'in yanındaki iki nokta.)"
+31.12.2026 14:34:17,asya ipek,"yas=int(input(""yaşınızı giriniz""))
+if yas>0 and yas<=18:
+      print(""bilet fiyatınız 50tl"")
+elif yas>18 and yas<=50:
+    print(""bilet fiyatı 100tl"")
+elif yas>=50:
+    print(""bilet fiyatı 75tl "")
+
+
+bu koda göre yaş 40 ise ekranda gösterilcek yazıyı yazın
+cevap:bilet fiyatı 100","kullanıcının girdiği yaşa göre ekrana oy kullanabilir veya oy kullanamaz yazan programın kodunu yazınız
+
+cevap:
+yas=int(input(""yaşınızı giriniz.""))
+if yas>=18:
+    print(""oy kullanabilir"")
+else:
+    print(""oy kullanayamazsın"")","1 ile 100 arası çift sayıları while döngüsü ile ekrana yazdırma
+k=1
+while k<=100:
+    print(k)
+    k+=1
+
+yukarıda verilen koddaki hatayı bulup düzeltiniz
+
+cevap:
+k=2
+while k<=100:
+    print(k)
+    k+=2"""
+31.12.2026 14:36:01,HüseyinBuğraYerlikayaAtmaca,"''yas=int(input('yaşınızı giriniz'))
+if yas>0 and yas<=18:
+    print('bilet fiyatınız 50 tl')
+elif yas>18 and yas<=50:
+    print('bilet fiyatı 100 tl')
+elif yas>=50:
+    print('bilet fiyatı 75 tl')'''
+
+Soru: Buradaki kodların açıklamasını yapınız.
+Cevap: bize yaşımızı girmemizi ve ne kadar bilet parası ödeyeceğimizi gösterir 18 yaşımızdan büyük ve 50 yaşından küçüksek bilet 100 tl 50den büyüksek 75 tl 18 den küçüksek 50 tl","ort=int(input('ortalamayı giriniz'))
+if ort<50:
+    print('kaldı')
+if ort>=50 and ort<70:
+    print('düz geçti')
+if ort>=70 and ort<85:
+    print('teşekkür aldı')
+if ort>=85 and ort<=100:
+    print('takdir aldı')
+
+Soru:Burdaki kodları açıklayınız.
+Cevap:kullanıcının girdiği ortalamaya göre kaldı, düz geçti, teşekkür aldı veya takdir aldığını gösteren kodlardır.
+","yas=int(input('yaşınızı giriniz'))
+if yas>=18:
+    print('oy kullanabilirsin')
+else:
+    print('oy kullanamassın')
+
+Soru:Buradaki Kodlar ne yapmayı amaçlamıştır?
+Cevap:kullanıcının girdiği yaşa göre ekrana oy kullanabilir veya oy kullanamaz yazmasını sağlayan program kodlarıdır.
+
+"
+31.12.2026 14:36:34,Ali Yiğit Öztürk-Rüzgar Erdal Boyoğlu,"yas=int(input(""yaşınızı giriniz""))
+if yas>0 and yas<=18:
+    print (""bilet fiyatınız 50 türk lirası"")
+elif yas>18 and yas<=50:
+    print (""bilet fiyatınız 100 türk lirası"")
+elif yas>50:
+    print(""bilet fiyatınız 75 türk lirası "")
+
+Eğer bilet almak isteyen kişi 25 yaşında ise bu kod ekrana ne yazdırır?
+Cevap:Bu kod ekrana ""bilet fiyatınız 100 türk lirası"" yazdırır.","toplam=0
+k=0
+......... k<4:
+    sayi=int(input(""notu giriniz""))
+    toplam+=sayi
+    k+=1
+print (toplam)
+Bu girilen 5 sayıyı while döngüsü ile toplama kodunda boşluğa ne yazılmalıdır?
+Cevap:While ","derece=int(input(""sıcaklık derecesini giriniz"")
+if derece<10:
+    print(""hava soğuk"")
+if derece>=10 and derece<25:
+    print(""hava ılık"")
+if derece>=25:
+    print(""hava sıcak"")
+
+Yukarıdaki koda göre eğer havanın derecesi 30 derece ise bu kod ekrana ne yazdırır
+Cevap:""hava sıcak"" "
+31.12.2026 14:36:36,"Berra Bayrak, Medine Yurt","yas=int(input(""yaşınızı giriniz""))
+.... yas>0 and yas<18:
+   print(""bilet fiyatı 50 TL"")
+elif yas>18 and yas<=50:
+   print(""bilet fiyatı 100 TL"")
+elif yas>50:
+   print(""bilet fiyatı 75 TL"")
+
+Yukarıda verilen kodda boşluk bırakılan yere hangi ifade gelmelidir?
+cevap: if ","for harfler in 'dede':
+    print(harfler)
+
+Yukarıda verilen kod çalıştığında ekrana ne yazar?
+cevap: d, e, d, e","Soru 3:1 ile 100 arası üçün katlarını for döngüsü ile ekrana yazdırma.
+
+cevap: for c in range(3,100,3):
+    print(c)"
+31.12.2026 14:37:54,mina /pelin,"yas=int(input(""yaşınızı giriniz""))
+if yas>0 and yas<=18:
+    print(""bilet fiyatınız 50 tl"")
+elif yas>18 and yas<=50:
+    print(""bilet fiyatı 100 tl"")
+elif yas>50:
+    print(""bilet fiyatı 75 tl"") olduğuna göre yaş 18'den küçükse  bilet fiyatı kaç olur
+cevap:50 TL","yas=int(input(""yasınızı giriniz""))
+if yas>=18:
+    print(""oy kullanabilirsin"")
+else:
+    print(""oy kullanamazsın"") ise yaşı 23 olursa ekranda ne yazar
+cevap:oy kullanabilirsin","300den 1e geriye doğru sayıları for döngüsüyle ekrana yazınız
+cevap:for k in range(300,0,-1):
+    print(k)"

@@ -1,4 +1,4 @@
-export type ClassId = '10/A' | '10/D' | '10/G' | '10/B' | '10/F';
+export type ClassId = '10/C' | '10/A' | '10/D' | '10/G' | '10/B' | '10/F';
 
 export type QuestionCategory =
   | 'Döngüler'
@@ -26,6 +26,12 @@ export interface ClassMeta {
 }
 
 export const CLASS_LIST: ClassMeta[] = [
+  {
+    id: '10/C',
+    label: '10/C Sınıfı',
+    subtitle: '27 Soru · Koşullar, Döngüler ve Temel Python',
+    categories: ['Koşul İfadeleri', 'Döngüler', 'Temel Girdi/Çıktı ve Operatörler'],
+  },
   {
     id: '10/A',
     label: '10/A Sınıfı',
@@ -2224,7 +2230,413 @@ export const QUESTIONS_10A: QuizQuestion[] = [
   },
 ];
 
+export const QUESTIONS_10C: QuizQuestion[] = [
+  {
+    id: 1,
+    author: 'Ege Ariel',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'Kullanıcının girdiği iki notun ortalamasını hesaplayıp ekrana yazdıran doğru Python kodu hangisidir?',
+    options: [
+      'not1 = int(input("öğrencinin birinci notu giriniz:"))\nnot2 = int(input("öğrencinin ikinci notu giriniz:"))\nortalama = (not1 + not2) / 2\nprint(ortalama)',
+      'not1 = input("öğrencinin birinci notu giriniz:")\nnot2 = input("öğrencinin ikinci notu giriniz:")\nortalama = not1 + not2 / 2\nprint(ortalama)',
+      'not1 = int(input("öğrencinin birinci notu giriniz:"))\nnot2 = int(input("öğrencinin ikinci notu giriniz:"))\nortalama = (not1 * not2) / 2\nprint(ortalama)',
+      'not1 = print("öğrencinin birinci notu giriniz:")\nnot2 = print("öğrencinin ikinci notu giriniz:")\nprint(not1 + not2)',
+    ],
+    correctIndex: 0,
+    isCodeOptions: true,
+    explanation:
+      'İki not int(input(...)) ile tam sayı olarak alınır, parantez içinde toplanıp 2’ye bölünür ve ortalama print() ile ekrana yazdırılır.',
+  },
+  {
+    id: 2,
+    author: 'Ege Ariel',
+    category: 'Döngüler',
+    prompt:
+      '1 ile 100 arasındaki tek sayıları for döngüsü ile ekrana yazdıran doğru Python kodu hangisidir?',
+    options: [
+      'for k in range(2, 100, 2):\n    print(k)',
+      'for k in range(1, 100, 2):\n    print(k)',
+      'for k in range(1, 100, 1):\n    print(k)',
+      'for k in range(100, 1, 2):\n    print(k)',
+    ],
+    correctIndex: 1,
+    isCodeOptions: true,
+    explanation:
+      'range(1, 100, 2) 1’den başlayıp 2’şer artarak 1, 3, 5, ..., 99 şeklinde 1 ile 100 arasındaki tüm tek sayıları üretir.',
+  },
+  {
+    id: 3,
+    author: 'Ege Ariel',
+    category: 'Döngüler',
+    prompt:
+      '0 girilene kadar girilen tüm sayıları toplayan aşağıdaki while döngüsünde boşluğa hangi ifade gelmelidir?',
+    code: 'toplam = 0\nsayi = int(input("sayı giriniz"))\nwhile sayi != 0:\n    ..................\n    sayi = int(input("sayı giriniz"))\nprint(toplam)',
+    options: ['toplam = sayi', 'sayi += 1', 'toplam += sayi', 'toplam -= sayi'],
+    correctIndex: 2,
+    isCodeOptions: true,
+    explanation:
+      'Girilen her sayıyı önceki toplama eklemek için toplam += sayi (yani toplam = toplam + sayi) ifadesi kullanılır.',
+  },
+  {
+    id: 4,
+    author: 'Ozan ve Kaan',
+    category: 'Koşul İfadeleri',
+    prompt:
+      'Sipariş tutarına göre kargo ücreti belirleyen aşağıdaki kodda boşluğa hangi anahtar kelime gelmelidir?',
+    code: 'ucret = int(input("sipariş tutarını giriniz"))\nif ucret > 0 and ucret <= 500:\n    print("kargo ücreti 120TL")\n.... ucret > 500 and ucret <= 1000:\n    print("kargo ücreti 60TL")\nelif ucret > 1000:\n    print("kargo ücretsiz")',
+    options: ['else', 'while', 'for', 'elif'],
+    correctIndex: 3,
+    isCodeOptions: true,
+    explanation:
+      'İlk if koşulu sağlanmadığında yeni bir koşul kontrolü yapmak için elif anahtar kelimesi kullanılır.',
+  },
+  {
+    id: 5,
+    author: 'Ozan ve Kaan',
+    category: 'Döngüler',
+    prompt: 'Aşağıdaki for döngüsünün doğru çalışması için noktalı yere hangi değişken adı gelmelidir?',
+    code: 'for .... in range(5, 10):\n    print(k)',
+    options: ['k', 'range', 'print', '10'],
+    correctIndex: 0,
+    isCodeOptions: true,
+    explanation:
+      'Döngü gövdesinde print(k) yazıldığı için for döngüsünün sayaç değişkeni de k olmalıdır.',
+  },
+  {
+    id: 6,
+    author: 'Ozan ve Kaan',
+    category: 'Döngüler',
+    prompt:
+      '0 girilene kadar klavyeden girilen tüm sayıları while döngüsü ile toplayan doğru Python kodu hangisidir?',
+    options: [
+      'toplam = 0\nsayi = int(input("sayı giriniz"))\nwhile sayi == 0:\n    toplam += sayi\nprint(toplam)',
+      'toplam = 0\nsayi = int(input("sayı giriniz"))\nwhile sayi != 0:\n    toplam += sayi\n    sayi = int(input("sayı giriniz"))\nprint(toplam)',
+      'for sayi in range(0, 10):\n    toplam = sayi\nprint(toplam)',
+      'toplam = 0\nwhile True:\n    sayi = int(input("sayı giriniz"))\n    print(sayi)',
+    ],
+    correctIndex: 1,
+    isCodeOptions: true,
+    explanation:
+      'sayi != 0 koşulu kullanıcı 0 girene kadar her sayıyı toplam değişkenine ekler ve 0 girildiğinde döngüyü bitirip toplamı yazar.',
+  },
+  {
+    id: 7,
+    author: 'Azra Alsaç',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'İki sayının toplamını hesaplayıp ekrana yazdıran aşağıdaki kodda boşluk yerine hangi satır gelmelidir?',
+    code: 'sayi1 = int(input("birinci sayıyı giriniz"))\nsayi2 = int(input("ikinci sayıyı giriniz"))\n...........................\nprint(toplam)',
+    options: [
+      'toplam = sayi1 * sayi2',
+      'toplam = sayi1 - sayi2',
+      'toplam = sayi1 + sayi2',
+      'sayi1 = sayi2',
+    ],
+    correctIndex: 2,
+    isCodeOptions: true,
+    explanation:
+      'print(toplam) satırının iki sayının toplamını gösterebilmesi için önce toplam = sayi1 + sayi2 işlemi yapılmalıdır.',
+  },
+  {
+    id: 8,
+    author: 'Azra Alsaç',
+    category: 'Koşul İfadeleri',
+    prompt: 'Aşağıdaki bilet fiyatı hesaplama koduna göre Elif’in yaşı 19 ise ekrana ne yazdırılır?',
+    code: 'yas = int(input("yaşınızı giriniz"))\nif yas > 0 and yas <= 18:\n    print("bilet fiyatınız 50tl")\nelif yas > 18 and yas <= 50:\n    print("bilet fiyatı 100tl")\nelif yas > 50:\n    print("bilet fiyatı 75tl")',
+    options: [
+      'bilet fiyatınız 50tl',
+      'bilet fiyatı 75tl',
+      'Hiçbir şey yazmaz',
+      'bilet fiyatı 100tl',
+    ],
+    correctIndex: 3,
+    explanation:
+      '19 yaşı 18’den büyük ve 50’den küçük-eşit olduğu için elif yas > 18 and yas <= 50 bloğu çalışır ve "bilet fiyatı 100tl" yazdırılır.',
+  },
+  {
+    id: 9,
+    author: 'Azra Alsaç',
+    category: 'Döngüler',
+    prompt:
+      '2’den 100’e kadar olan çift sayıları ekrana yazdırmak için aşağıdaki boşluğa ne gelmelidir?',
+    code: 'for k in range(2, 100, 2):\n    print(...)',
+    options: ['k', '2', '100', 'range'],
+    correctIndex: 0,
+    isCodeOptions: true,
+    explanation:
+      'Her adımda değişen döngü değerini ekrana yazdırmak için print() içine döngü değişkeni olan k yazılmalıdır.',
+  },
+  {
+    id: 10,
+    author: 'Hafsa, Duygu ve Ecrin',
+    category: 'Temel Girdi/Çıktı ve Operatörler',
+    prompt:
+      'İki notun ortalamasını bulan aşağıdaki kodda birinci not 70, ikinci not 90 girilirse ekrana kaç yazdırılır?',
+    code: 'not1 = int(input("birinci notu giriniz:"))\nnot2 = int(input("ikinci notu giriniz:"))\nortalama = (not1 + not2) / 2\nprint(ortalama)',
+    options: ['160', '80.0', '75.0', '85.0'],
+    correctIndex: 1,
+    explanation:
+      '(70 + 90) / 2 = 160 / 2 = 80.0 sonucunu verir; Python’da / operatörü ondalıklı (float) sonuç döndürür.',
+  },
+  {
+    id: 11,
+    author: 'Hafsa, Duygu ve Ecrin',
+    category: 'Koşul İfadeleri',
+    prompt:
+      'Aşağıdaki kargo hesaplama kodunda boş bırakılan noktalı yere hangi ifade yazılmalıdır?',
+    code: 'siparis_tutari = int(input("sipariş tutarını giriniz:"))\nif siparis_tutari >= 0 and siparis_tutari <= 500:\n    print("kargo ücretiniz 120 TL")\nelif siparis_tutari >= 501 and siparis_tutari <= 999:\n    print("kargo ücretiniz 60 TL")\n........... siparis_tutari >= 1000:\n    print("kargo ücretsiz")',
+    options: ['else', 'while', 'elif', 'for'],
+    correctIndex: 2,
+    isCodeOptions: true,
+    explanation:
+      'Yanında siparis_tutari >= 1000 koşulu bulunduğu için else değil elif kullanılmalıdır.',
+  },
+  {
+    id: 12,
+    author: 'Hafsa, Duygu ve Ecrin',
+    category: 'Döngüler',
+    prompt: 'Aşağıdaki Python kodundaki yazım hatası nedir?',
+    code: 'parola = int(input("parolayı giriniz"))\nwhile parola != 231111:\n    print("yanlış tekrar dene")\n    parola = int(input("parolayı giriniz"))\nprint:("giriş başarılı")',
+    options: [
+      'while satırının sonunda iki nokta (:) olmamalıdır',
+      'int(input(...)) ifadesi hatalıdır',
+      '!= operatörü Python’da kullanılmaz',
+      'Son satırdaki print kelimesinin yanında fazladan iki nokta (:) vardır',
+    ],
+    correctIndex: 3,
+    explanation:
+      'Fonksiyon çağrısında fonksiyon adı ile parantez arasına : konulmaz; son satır print("giriş başarılı") şeklinde düzeltilmelidir.',
+  },
+  {
+    id: 13,
+    author: 'Asya İpek',
+    category: 'Koşul İfadeleri',
+    prompt: 'Aşağıdaki bilet fiyatı koduna göre yaş 40 girilirse ekranda ne gösterilir?',
+    code: 'yas = int(input("yaşınızı giriniz"))\nif yas > 0 and yas <= 18:\n    print("bilet fiyatınız 50tl")\nelif yas > 18 and yas <= 50:\n    print("bilet fiyatı 100tl")\nelif yas > 50:\n    print("bilet fiyatı 75tl")',
+    options: [
+      'bilet fiyatı 100tl',
+      'bilet fiyatınız 50tl',
+      'bilet fiyatı 75tl',
+      '40',
+    ],
+    correctIndex: 0,
+    explanation:
+      '40 değeri 18’den büyük ve 50’den küçük-eşit olduğu için ikinci blok çalışır ve "bilet fiyatı 100tl" yazdırılır.',
+  },
+  {
+    id: 14,
+    author: 'Asya İpek',
+    category: 'Koşul İfadeleri',
+    prompt:
+      'Kullanıcının girdiği yaşa göre ekrana "oy kullanabilir" veya "oy kullanamazsın" yazan doğru Python kodu hangisidir?',
+    options: [
+      'yas = int(input("yaşınızı giriniz."))\nif yas < 18:\n    print("oy kullanabilir")\nelse:\n    print("oy kullanamazsın")',
+      'yas = int(input("yaşınızı giriniz."))\nif yas >= 18:\n    print("oy kullanabilir")\nelse:\n    print("oy kullanamazsın")',
+      'yas = input("yaşınızı giriniz.")\nwhile yas >= 18:\n    print("oy kullanabilir")',
+      'for yas in range(18):\n    print("oy kullanabilir")',
+    ],
+    correctIndex: 1,
+    isCodeOptions: true,
+    explanation:
+      'Yaş int() ile sayıya dönüştürülür; 18 ve üzeri için if yas >= 18 bloğu, 18 altı için else bloğu çalışır.',
+  },
+  {
+    id: 15,
+    author: 'Asya İpek',
+    category: 'Döngüler',
+    prompt:
+      '1 ile 100 arasındaki çift sayıları while döngüsü ile yazdırmak için yazılan aşağıdaki hatalı kod nasıl düzeltilmelidir?',
+    code: 'k = 1\nwhile k <= 100:\n    print(k)\n    k += 1',
+    options: [
+      'while k >= 100 yapılmalıdır',
+      'k = 1 kalmalı ve k += 2 yapılmalıdır',
+      'k = 2 ile başlamalı ve artış k += 2 olmalıdır',
+      'print(k) satırı döngünün dışına alınmalıdır',
+    ],
+    correctIndex: 2,
+    explanation:
+      'Mevcut kod 1’den 100’e kadar tüm sayıları yazdırır; yalnızca çift sayılar için k = 2 başlangıç değeri ve k += 2 artışı kullanılmalıdır.',
+  },
+  {
+    id: 16,
+    author: 'Hüseyin Buğra Yerlikaya, Atmaca',
+    category: 'Koşul İfadeleri',
+    prompt: 'Aşağıdaki Python kodu ne iş yapmaktadır?',
+    code: 'yas = int(input("yaşınızı giriniz"))\nif yas > 0 and yas <= 18:\n    print("bilet fiyatınız 50 tl")\nelif yas > 18 and yas <= 50:\n    print("bilet fiyatı 100 tl")\nelif yas > 50:\n    print("bilet fiyatı 75 tl")',
+    options: [
+      'Kullanıcının doğum yılını hesaplayıp ekrana yazar',
+      '1’den 50’ye kadar olan sayıları toplar',
+      'Kullanıcının oy kullanıp kullanamayacağını kontrol eder',
+      'Kullanıcının girdiği yaş aralığına göre ödeyeceği bilet fiyatını (50 TL, 100 TL veya 75 TL) ekrana yazar',
+    ],
+    correctIndex: 3,
+    explanation:
+      'Kod, girilen yaşa göre 1–18 yaş için 50 TL, 19–50 yaş için 100 TL ve 50 yaş üzeri için 75 TL bilet ücretini ekrana yazdırır.',
+  },
+  {
+    id: 17,
+    author: 'Hüseyin Buğra Yerlikaya, Atmaca',
+    category: 'Koşul İfadeleri',
+    prompt: 'Aşağıdaki Python kodunun amacı nedir?',
+    code: 'ort = int(input("ortalamayı giriniz"))\nif ort < 50:\n    print("kaldı")\nif ort >= 50 and ort < 70:\n    print("düz geçti")\nif ort >= 70 and ort < 85:\n    print("teşekkür aldı")\nif ort >= 85 and ort <= 100:\n    print("takdir aldı")',
+    options: [
+      'Kullanıcının girdiği not ortalamasına göre kaldı, düz geçti, teşekkür aldı veya takdir aldı durumunu ekrana yazdırmak',
+      'Kullanıcının girdiği 4 sayının ortalamasını hesaplamak',
+      '50’den 100’e kadar tüm sayıları ekrana yazdırmak',
+      'Kullanıcının kargo ücretini hesaplamak',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Kod, girilen ortalamayı dört farklı aralıkta kontrol ederek öğrencinin geçme ve belge durumunu ekrana yazar.',
+  },
+  {
+    id: 18,
+    author: 'Hüseyin Buğra Yerlikaya, Atmaca',
+    category: 'Koşul İfadeleri',
+    prompt: 'Aşağıdaki kod ne yapmayı amaçlamıştır?',
+    code: 'yas = int(input("yaşınızı giriniz"))\nif yas >= 18:\n    print("oy kullanabilirsin")\nelse:\n    print("oy kullanamazsın")',
+    options: [
+      'Kullanıcının 18 yaşına kaç yıl kaldığını hesaplamak',
+      'Kullanıcının girdiği yaşa göre oy kullanabilir veya oy kullanamaz bilgisini ekrana yazdırmak',
+      '18 kişiden yaş bilgisi alıp toplamak',
+      'Kullanıcının bilet fiyatını hesaplamak',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Girilen yaş 18 veya üzerindeyse "oy kullanabilirsin", 18’den küçükse "oy kullanamazsın" çıktısını üretir.',
+  },
+  {
+    id: 19,
+    author: 'Ali Yiğit Öztürk - Rüzgar Erdal Boyoğlu',
+    category: 'Koşul İfadeleri',
+    prompt:
+      'Bilet almak isteyen kişi 25 yaşında ise aşağıdaki kod ekrana ne yazdırır?',
+    code: 'yas = int(input("yaşınızı giriniz"))\nif yas > 0 and yas <= 18:\n    print("bilet fiyatınız 50 türk lirası")\nelif yas > 18 and yas <= 50:\n    print("bilet fiyatınız 100 türk lirası")\nelif yas > 50:\n    print("bilet fiyatınız 75 türk lirası")',
+    options: [
+      'bilet fiyatınız 50 türk lirası',
+      'bilet fiyatınız 75 türk lirası',
+      'bilet fiyatınız 100 türk lirası',
+      '25',
+    ],
+    correctIndex: 2,
+    explanation:
+      '25 yaşı 18 < 25 <= 50 aralığında yer aldığı için ikinci blok çalışır ve "bilet fiyatınız 100 türk lirası" yazdırılır.',
+  },
+  {
+    id: 20,
+    author: 'Ali Yiğit Öztürk - Rüzgar Erdal Boyoğlu',
+    category: 'Döngüler',
+    prompt:
+      'Girilen 5 notu döngü ile toplayan aşağıdaki kodda boşluğa hangi anahtar kelime yazılmalıdır?',
+    code: 'toplam = 0\nk = 0\n......... k < 5:\n    sayi = int(input("notu giriniz"))\n    toplam += sayi\n    k += 1\nprint(toplam)',
+    options: ['if', 'for', 'elif', 'while'],
+    correctIndex: 3,
+    isCodeOptions: true,
+    explanation:
+      'k < 5 koşulu doğru olduğu sürece döngüyü tekrar eden yapı while anahtar kelimesi ile yazılır.',
+  },
+  {
+    id: 21,
+    author: 'Ali Yiğit Öztürk - Rüzgar Erdal Boyoğlu',
+    category: 'Koşul İfadeleri',
+    prompt:
+      'Havanın sıcaklığı 30 derece olarak girildiğinde aşağıdaki kod ekrana ne yazdırır?',
+    code: 'derece = int(input("sıcaklık derecesini giriniz"))\nif derece < 10:\n    print("hava soğuk")\nif derece >= 10 and derece < 25:\n    print("hava ılık")\nif derece >= 25:\n    print("hava sıcak")',
+    options: ['hava sıcak', 'hava ılık', 'hava soğuk', '30'],
+    correctIndex: 0,
+    explanation:
+      '30 >= 25 koşulu doğru olduğundan son if bloğu çalışır ve ekrana "hava sıcak" yazdırılır.',
+  },
+  {
+    id: 22,
+    author: 'Berra Bayrak, Medine Yurt',
+    category: 'Koşul İfadeleri',
+    prompt: 'Aşağıdaki kodda boşluk bırakılan yere hangi ifade gelmelidir?',
+    code: 'yas = int(input("yaşınızı giriniz"))\n.... yas > 0 and yas <= 18:\n    print("bilet fiyatı 50 TL")\nelif yas > 18 and yas <= 50:\n    print("bilet fiyatı 100 TL")\nelif yas > 50:\n    print("bilet fiyatı 75 TL")',
+    options: ['elif', 'if', 'else', 'while'],
+    correctIndex: 1,
+    isCodeOptions: true,
+    explanation:
+      'Koşullu karar yapıları her zaman if anahtar kelimesiyle başlar; sonraki alternatif koşullar elif ile yazılır.',
+  },
+  {
+    id: 23,
+    author: 'Berra Bayrak, Medine Yurt',
+    category: 'Döngüler',
+    prompt: 'Aşağıdaki for döngüsü çalıştırıldığında ekrana sırasıyla ne yazdırılır?',
+    code: 'for harfler in "dede":\n    print(harfler)',
+    options: [
+      '4 defa "dede"',
+      'Yalnızca "d"',
+      'Alt alta d, e, d, e harfleri',
+      '1, 2, 3, 4 sayıları',
+    ],
+    correctIndex: 2,
+    explanation:
+      'for döngüsü "dede" metninin her karakterini tek tek harfler değişkenine atar ve her adımda bir harf (d, e, d, e) yazdırır.',
+  },
+  {
+    id: 24,
+    author: 'Berra Bayrak, Medine Yurt',
+    category: 'Döngüler',
+    prompt:
+      '1 ile 100 arasındaki 3’ün katlarını for döngüsü ile ekrana yazdıran kod hangisidir?',
+    options: [
+      'for c in range(1, 100, 3):\n    print(c)',
+      'for c in range(3, 3, 100):\n    print(c)',
+      'for c in range(0, 3, 1):\n    print(c)',
+      'for c in range(3, 100, 3):\n    print(c)',
+    ],
+    correctIndex: 3,
+    isCodeOptions: true,
+    explanation:
+      'range(3, 100, 3) 3’ten başlayıp 3’er artarak 3, 6, 9, ..., 99 şeklinde 1 ile 100 arasındaki 3’ün katlarını yazdırır.',
+  },
+  {
+    id: 25,
+    author: 'Mina / Pelin',
+    category: 'Koşul İfadeleri',
+    prompt:
+      'Aşağıdaki koda göre yaş 18’den küçük (örneğin 15) girilirse bilet fiyatı kaç TL olur?',
+    code: 'yas = int(input("yaşınızı giriniz"))\nif yas > 0 and yas <= 18:\n    print("bilet fiyatınız 50 tl")\nelif yas > 18 and yas <= 50:\n    print("bilet fiyatı 100 tl")\nelif yas > 50:\n    print("bilet fiyatı 75 tl")',
+    options: ['50 TL', '100 TL', '75 TL', 'Ücretsiz'],
+    correctIndex: 0,
+    explanation:
+      '0 < yaş <= 18 aralığındaki tüm yaşlar için ilk if bloğu çalışır ve bilet fiyatı 50 TL olarak yazdırılır.',
+  },
+  {
+    id: 26,
+    author: 'Mina / Pelin',
+    category: 'Koşul İfadeleri',
+    prompt: 'Aşağıdaki kodda yaş olarak 23 girilirse ekranda ne yazar?',
+    code: 'yas = int(input("yaşınızı giriniz"))\nif yas >= 18:\n    print("oy kullanabilirsin")\nelse:\n    print("oy kullanamazsın")',
+    options: ['oy kullanamazsın', 'oy kullanabilirsin', '23', '18'],
+    correctIndex: 1,
+    explanation:
+      '23 >= 18 koşulu doğru olduğu için if bloğu çalışır ve ekranda "oy kullanabilirsin" yazar.',
+  },
+  {
+    id: 27,
+    author: 'Mina / Pelin',
+    category: 'Döngüler',
+    prompt:
+      '300’den 1’e kadar geriye doğru tüm sayıları for döngüsüyle ekrana yazdıran doğru Python kodu hangisidir?',
+    options: [
+      'for k in range(1, 300, -1):\n    print(k)',
+      'for k in range(300, 0, 1):\n    print(k)',
+      'for k in range(300, 0, -1):\n    print(k)',
+      'for k in range(300, 1, 1):\n    print(k)',
+    ],
+    correctIndex: 2,
+    isCodeOptions: true,
+    explanation:
+      'Geriye doğru saymak için başlangıç 300, bitiş 0 (1 dahil olsun diye) ve artış adımı -1 olmalıdır: range(300, 0, -1).',
+  },
+];
+
 export const QUESTIONS_BY_CLASS: Record<ClassId, QuizQuestion[]> = {
+  '10/C': QUESTIONS_10C,
   '10/A': QUESTIONS_10A,
   '10/D': QUESTIONS_10D,
   '10/G': QUESTIONS_10G,
@@ -2247,6 +2659,7 @@ export function inferClassId(
   responseCategories?: string[]
 ): ClassId {
   const scope = scopeLabel.toLowerCase();
+  if (scope.startsWith('10/c') || scope.startsWith('10-c')) return '10/C';
   if (scope.startsWith('10/a') || scope.startsWith('10-a')) return '10/A';
   if (scope.startsWith('10/d') || scope.startsWith('10-d')) return '10/D';
   if (scope.startsWith('10/g') || scope.startsWith('10-g')) return '10/G';
@@ -2263,6 +2676,7 @@ export function inferClassId(
   }
 
   const name = studentName.toLowerCase();
+  if (/\b10[\s/-]*c\b/.test(name)) return '10/C';
   if (/\b10[\s/-]*a\b/.test(name)) return '10/A';
   if (/\b10[\s/-]*d\b/.test(name)) return '10/D';
   if (/\b10[\s/-]*g\b/.test(name)) return '10/G';

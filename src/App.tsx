@@ -22,26 +22,31 @@ type AppView = 'start' | 'quiz' | 'results' | 'bank' | 'admin';
 const STORAGE_KEY_STUDENT = 'python_10f_student_name_v1';
 const STORAGE_KEY_CLASS = 'python_selected_class_v1';
 
+function randomIndex(maxExclusive: number): number {
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    const arr = new Uint32Array(1);
+    crypto.getRandomValues(arr);
+    return arr[0] % maxExclusive;
+  }
+  return Math.floor(Math.random() * maxExclusive);
+}
+
 function shuffleArray<T>(list: T[]): T[] {
   const copy = [...list];
   for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = randomIndex(i + 1);
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
 }
 
-function buildActiveItems(
-  questions: QuizQuestion[],
-  shuffleQuestions: boolean,
-  shuffleOptions: boolean
-): ActiveQuizItem[] {
-  const orderedQuestions = shuffleQuestions ? shuffleArray(questions) : [...questions];
+function buildActiveItems(questions: QuizQuestion[]): ActiveQuizItem[] {
+  const orderedQuestions = shuffleArray(questions);
   return orderedQuestions.map((question) => {
     const indices = question.options.map((_, i) => i);
     return {
       question,
-      optionOrder: shuffleOptions ? shuffleArray(indices) : indices,
+      optionOrder: shuffleArray(indices),
     };
   });
 }
@@ -139,8 +144,6 @@ export default function App() {
     options: {
       classId: ClassId;
       name: string;
-      shuffleQuestions: boolean;
-      shuffleOptions: boolean;
       label: string;
     }
   ) => {
@@ -162,11 +165,7 @@ export default function App() {
       // Ignore storage quota errors
     }
 
-    const built = buildActiveItems(
-      questions,
-      options.shuffleQuestions,
-      options.shuffleOptions
-    );
+    const built = buildActiveItems(questions);
     setActiveItems(built);
     setAnswers({});
     setRatings({});
@@ -189,8 +188,6 @@ export default function App() {
     startQuizSession(filtered, {
       classId: config.classId,
       name: config.studentName,
-      shuffleQuestions: config.shuffleQuestions,
-      shuffleOptions: config.shuffleOptions,
       label: config.category === 'Tümü' ? 'Tüm Sorular' : config.category,
     });
   };
@@ -208,8 +205,6 @@ export default function App() {
     startQuizSession(filtered, {
       classId,
       name: studentName,
-      shuffleQuestions: false,
-      shuffleOptions: true,
       label: category === 'Tümü' ? 'Tüm Sorular' : category,
     });
   };
@@ -311,8 +306,6 @@ export default function App() {
     startQuizSession(missedQuestions, {
       classId: activeClass,
       name: studentName,
-      shuffleQuestions: false,
-      shuffleOptions: true,
       label: `Tekrar (${missedQuestions.length} Soru)`,
     });
   };

@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
-  Shuffle,
-  ListOrdered,
   AlertCircle,
 } from 'lucide-react';
 import {
@@ -18,8 +16,6 @@ export interface QuizConfig {
   classId: ClassId;
   studentName: string;
   category: QuestionCategory | 'Tümü';
-  shuffleQuestions: boolean;
-  shuffleOptions: boolean;
 }
 
 interface StartScreenProps {
@@ -44,8 +40,6 @@ export function StartScreen({
   const [studentName, setStudentName] = useState(initialStudentName);
   const [nameError, setNameError] = useState<string | null>(null);
   const [category, setCategory] = useState<QuestionCategory | 'Tümü'>('Tümü');
-  const [shuffleQuestions, setShuffleQuestions] = useState(false);
-  const [shuffleOptions, setShuffleOptions] = useState(true);
   const nameInputRef = useRef<HTMLInputElement>(null);
 
   const classQuestions = getQuestionsForClass(selectedClass);
@@ -97,8 +91,6 @@ export function StartScreen({
       classId: selectedClass,
       studentName: trimmed,
       category,
-      shuffleQuestions,
-      shuffleOptions,
     });
   };
 
@@ -238,53 +230,7 @@ export function StartScreen({
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setShuffleQuestions((prev) => !prev)}
-                className={`flex items-center justify-between px-4 py-3 rounded-lg border text-left transition-colors cursor-pointer ${
-                  shuffleQuestions
-                    ? 'border-sky-600 bg-sky-50/60 text-slate-900'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                }`}
-              >
-                <span className="flex items-center gap-2.5 text-sm font-medium">
-                  {shuffleQuestions ? (
-                    <Shuffle className="w-4 h-4 text-sky-700 shrink-0" />
-                  ) : (
-                    <ListOrdered className="w-4 h-4 text-slate-500 shrink-0" />
-                  )}
-                  <span>Soru Sırası</span>
-                </span>
-                <span className="text-xs font-semibold text-slate-600 whitespace-nowrap">
-                  {shuffleQuestions ? 'Karışık' : 'Tablo Sırası'}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setShuffleOptions((prev) => !prev)}
-                className={`flex items-center justify-between px-4 py-3 rounded-lg border text-left transition-colors cursor-pointer ${
-                  shuffleOptions
-                    ? 'border-sky-600 bg-sky-50/60 text-slate-900'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                }`}
-              >
-                <span className="flex items-center gap-2.5 text-sm font-medium">
-                  <Shuffle
-                    className={`w-4 h-4 shrink-0 ${
-                      shuffleOptions ? 'text-sky-700' : 'text-slate-500'
-                    }`}
-                  />
-                  <span>Şıkları Karıştır</span>
-                </span>
-                <span className="text-xs font-semibold text-slate-600 whitespace-nowrap">
-                  {shuffleOptions ? 'Açık' : 'Kapalı'}
-                </span>
-              </button>
-            </div>
-
-            <div className="pt-2 flex flex-wrap items-center gap-3">
+            <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-3">
               <button
                 type="submit"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 whitespace-nowrap cursor-pointer"
@@ -345,8 +291,8 @@ export function StartScreen({
             <ol className="space-y-2.5 text-sm text-slate-600 leading-relaxed list-decimal list-inside">
               <li>Teste başlamadan önce kendi sınıfınızı seçin ve ad-soyadınızı girin.</li>
               <li>
-                Sorular tek tek ekrana gelir; sağdaki soru haritasından istediğiniz soruya
-                dönebilirsiniz.
+                Her sınav başlangıcında sorular ve şıklar otomatik olarak karıştırılır; sağdaki
+                soru haritasından istediğiniz soruya dönebilirsiniz.
               </li>
               <li>
                 Her soruda cevabınızı seçtikten sonra soruyu{' '}
